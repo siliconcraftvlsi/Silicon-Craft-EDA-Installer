@@ -1,0 +1,14 @@
+# Local builds, archives and EDA outputs
+/dist/
+/cache/
+/releases/
+/logs/
+/objects/
+/reports/
+/results/
+examples/**/runs/
+*.vcd
+*.fst
+*.log
+*.gds
+*.odb
