@@ -4,9 +4,11 @@
 
 ## What’s free
 
-Students, colleges and companies can use the complete installer, examples, verification checks and documentation under the [MIT License](LICENSE). Silicon Craft charges no per-seat fee, requires no registration and puts no installer features behind a subscription. Each downloaded tool and PDK keeps its own license.
+Individuals, colleges and companies can use the complete installer, examples, verification checks and documentation for education, independent R&D and commercial work under the [MIT License](LICENSE). Silicon Craft requires no registration, subscription or per-seat fee. Each downloaded tool and PDK retains its own license.
 
-For example, a college can [set up a lab](README.md#lab-setup-and-dependencies) on 40 machines using its own staff and run [both reference designs](README.md#first-lab) without buying a service. The college can also hire Silicon Craft to handle deployment or train instructors.
+Start with the [free counter lesson](examples/counter/README.md). It includes a working design, a testbench, expected results and a deliberate fault to diagnose. You can teach it in a classroom or work through it on your own.
+
+A college can [set up a lab](README.md#lab-setup-and-dependencies) on 40 machines using its own staff and run [both reference designs](README.md#sky130hd-and-asap7-layouts) without buying a service. The college can also hire Silicon Craft to handle deployment or train instructors.
 
 ## Community help
 
@@ -16,29 +18,40 @@ Keep personal details, credentials, private designs, licensed PDK files and unre
 
 ## Optional paid services
 
-Silicon Craft VLSI, part of Silicic Innova Technologies Pvt Ltd in Chennai, quotes separately for work requested by an institution or engineering team.
+[Silicon Craft VLSI](https://silicon-craft.com/about.html) is a training division of **Silicic Innova Technologies Pvt Ltd, Chennai**. Individuals and institutions can request a quote for the services below. Fees cover instructor time, engineering work and the agreed deliverables. You keep access to the same free tools and lessons after a course or support agreement ends.
 
 | Service | Example scope | What you receive |
 | --- | --- | --- |
+| Professional training | Choose a skill such as RTL verification, synthesis or timing analysis | Instructor-led practice, a review of your design and feedback on how to improve it |
 | Lab deployment | Pilot a workstation, roll out selected tools and PDKs, then run agreed checks | A machine-by-machine verification report and setup guide for lab staff |
 | Faculty development | Prepare instructors to teach simulation, synthesis, timing or physical design | Guided exercises, instructor notes and a troubleshooting session |
 | Student workshops | Take a design from RTL to GDSII or simulate a SKY130 circuit | A guided lab with design files and a review of results |
 | Custom engineering | Adapt a flow to a course, project or campus network | Agreed scripts, tests and operating instructions |
 | Maintenance and support | Review upgrades, reproduce failures and plan recurring support | A support plan specifying covered systems, contact channels and response targets |
 
-The quote defines the deliverables, fees and schedule for the work you choose. Ending a service arrangement does not change the MIT license for the installer. Separate course materials and custom deliverables may have their own terms.
+For example, you can complete the counter lesson for free. In a paid verification workshop, you could bring your own testbench, work with an instructor to identify a missed reset condition and add a check that catches it.
+
+## Billing and payment
+
+Before enrolling or booking a service, request a written quote from **Silicic Innova Technologies Pvt Ltd, Chennai**. Check the scope, deliverables, schedule and total fee. Ask about any separate terms for course materials or custom work.
+
+Pay only for the services you order. Use the payment details on the official invoice from **Silicic Innova Technologies Pvt Ltd**. If the beneficiary name differs from the company name or the payment details change, confirm them through the [official contact page](https://silicon-craft.com/contact.html) before paying. Keep invoices, bank details and payment receipts out of public GitHub issues.
 
 ## Request a quote
 
 [Email Silicon Craft VLSI](mailto:contact@silicon-craft.com?subject=EDA%20services%20quote) at **contact@silicon-craft.com** or visit the [contact page](https://silicon-craft.com/contact.html). Include what you know from the list below.
 
-- Institution or company, city and preferred contact
+- Your name or organization, city and preferred way to reach you
 - Service requested and the result you want
 - Number of workstations or participants and their experience level
 - Operating system, selected tools or PDKs and any network restrictions
 - Preferred dates and remote or on-site delivery
 
-Example request
+**Example for an individual**
+
+> I can simulate the counter and would like help writing checks for my own RTL. Please quote for a remote session with an instructor and a review of my testbench.
+
+**Example for a college**
 
 > We’re preparing a 40-seat Ubuntu 24.04 lab for next semester. Please quote separately for SKY130 and ASAP7 deployment, verification on each machine and a faculty workshop on the RTL-to-GDSII flow.
 
