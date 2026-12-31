@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # Silicon Craft VLSI | Silicic Innova Technologies Pvt Ltd, Chennai
-# Dr. K. Swaminathan | EDA installer 3.0
+# Dr. K. Swaminathan | Open-source EDA installer
 # Builds run as the invoking user. Only the Ubuntu package transaction uses sudo.
 set -Eeuo pipefail
 umask 022
 
-version=3.0
+version=3.1.0-dev
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 note() { printf '\n==> %s\n' "$*"; }
 usage() {
+    printf 'Silicon Craft VLSI | Silicic Innova Technologies Pvt Ltd, Chennai\n'
+    printf 'Dr. K. Swaminathan • EDA installer %s • Ubuntu 24.04 x86-64\n' "$version"
     cat <<'HELP'
-Silicon Craft VLSI | Silicic Innova Technologies Pvt Ltd, Chennai
-Dr. K. Swaminathan • EDA installer 3.0 • Ubuntu 24.04 x86-64
-Usage: bash install.sh [groups...] [options]
+Usage: bash sc-eda.sh [groups...] [options]
   --native     Digital, analog, physical, timing, RISC-V, SKY130 and ASAP7 (default)
   --all        Native suite plus the OpenLane 2 container
   --digital    Icarus, Verilator, GTKWave, Yosys, ABC, SymbiYosys and solvers
@@ -25,12 +25,14 @@ Usage: bash install.sh [groups...] [options]
   --openlane   OpenLane 2, rootless Podman and SKY130 (requires user namespaces)
 Options:
   --dry-run    Print plan and dependencies only. No writes, sudo or downloads.
+  --check-deps Check Ubuntu package status only. No writes, sudo or downloads.
   --deps-only  Install Ubuntu dependencies only, including build prerequisites.
   --no-apt     Require all Ubuntu prerequisites to be installed already.
   --verify     Recheck an installed selection without sudo or downloads.
   --prefix DIR Private installation root (default ~/.local/share/silicon-craft-eda)
   --cache DIR  Reuse downloaded archives after checking their hashes.
   --jobs N     Build parallelism (default capped using RAM and CPUs).
+  --version    Print the installer version.
   --help       Show this help.
 Groups can be combined. Use the same groups with --verify.
 ASAP7 is predictive and for education/research. No commercial 7 nm process is supplied.
@@ -54,94 +56,106 @@ has() { [[ -v selected[$1] ]]; }
 
 root=$HOME/.local/share/silicon-craft-eda
 cache=
-dry=0 verify=0 deps_only=0 no_apt=0
-jobs=$(nproc)
-(( jobs <= 4 )) || jobs=4
-ram_jobs=$(awk '/^MemAvailable:/ {print int($2/2097152)}' /proc/meminfo)
-(( jobs <= ram_jobs )) || jobs=$ram_jobs
-(( jobs > 0 )) || jobs=1
-while (( $# )); do
-    case $1 in
-        --all|--native|--digital|--analog|--physical|--timing|--riscv|--sky130|--asap7|--openlane)
-            select_group "${1#--}" ;;
-        --help|-h) usage; exit 0 ;;
-        --dry-run) dry=1 ;;
-        --verify) verify=1 ;;
-        --no-apt) no_apt=1 ;;
-        --deps-only) deps_only=1 ;;
-        --jobs|--prefix|--cache)
-            [[ $# -ge 2 && -n $2 && $2 != -* ]] || die "Missing value for $1"
-            case $1 in
-                --jobs) jobs=$2 ;;
-                --prefix) root=$2 ;;
-                --cache) cache=$2 ;;
-            esac
-            shift ;;
-        *) die "Unknown argument $1. Use --help." ;;
-    esac
-    shift
-done
-(( ${#selected[@]} )) || select_group native
-[[ $jobs =~ ^[1-9][0-9]{0,2}$ ]] || die '--jobs must be a positive integer (1–999).'
-(( !deps_only || (!no_apt && !verify) )) || die '--deps-only conflicts with --no-apt and --verify.'
-root=$(realpath -m -- "$root")
-cache=$(realpath -m -- "${cache:-$root/cache}")
-[[ $root =~ ^/[a-zA-Z0-9_./+-]+$ && $root != "$HOME" ]] || die 'Use a dedicated prefix without spaces or special characters.'
-[[ $cache != / ]] || die 'Use a dedicated archive directory.'
+dry=0 verify=0 deps_only=0 check_deps=0 no_apt=0
+parse_options() {
+    local ram_jobs
+    jobs=$(nproc)
+    (( jobs <= 4 )) || jobs=4
+    ram_jobs=$(awk '/^MemAvailable:/ {print int($2/2097152)}' /proc/meminfo)
+    (( jobs <= ram_jobs )) || jobs=$ram_jobs
+    (( jobs > 0 )) || jobs=1
+    while (( $# )); do
+        case $1 in
+            --all|--native|--digital|--analog|--physical|--timing|--riscv|--sky130|--asap7|--openlane)
+                select_group "${1#--}" ;;
+            --help|-h) usage; exit 0 ;;
+            --version) printf '%s\n' "$version"; exit 0 ;;
+            --dry-run) dry=1 ;;
+            --check-deps) check_deps=1 ;;
+            --verify) verify=1 ;;
+            --no-apt) no_apt=1 ;;
+            --deps-only) deps_only=1 ;;
+            --jobs|--prefix|--cache)
+                [[ $# -ge 2 && -n $2 && $2 != -* ]] || die "Missing value for $1"
+                case $1 in
+                    --jobs) jobs=$2 ;;
+                    --prefix) root=$2 ;;
+                    --cache) cache=$2 ;;
+                esac
+                shift ;;
+            *) die "Unknown argument $1. Use --help." ;;
+        esac
+        shift
+    done
+    (( ${#selected[@]} )) || select_group native
+    [[ $jobs =~ ^[1-9][0-9]{0,2}$ ]] || die '--jobs must be a positive integer (1–999).'
+    (( !deps_only || (!no_apt && !verify) )) || die '--deps-only conflicts with --no-apt and --verify.'
+    (( !check_deps || (!deps_only && !verify && !no_apt) )) ||
+        die '--check-deps is a standalone check. Combine it only with groups and planning options.'
+    root=$(realpath -m -- "$root")
+    cache=$(realpath -m -- "${cache:-$root/cache}")
+    [[ $root =~ ^/[a-zA-Z0-9_./+-]+$ && $root != "$HOME" ]] || die 'Use a dedicated prefix without spaces or special characters.'
+    [[ $cache != / && $cache != "$root" && $cache != "$HOME" ]] || die 'Use a dedicated archive directory.'
+}
 
 # Ubuntu installs transitive library dependencies through APT. Keep explicit
 # headers and runtime programs here, even when the development host has them.
-packages=(ca-certificates curl tar gzip coreutils findutils util-linux)
-if has digital; then
-    packages+=(build-essential python3 iverilog verilator gtkwave klayout graphviz xdot
-               z3 libstdc++6 libatomic1 perl make pkg-config)
-fi
-if has sky130; then packages+=(zstd); fi
-if has orfs; then packages+=(git); fi
-if has analog; then
-    packages+=(build-essential m4 autoconf automake libtool flex bison gawk
-               git tcl tcl-dev tk tk-dev tcllib tcsh libcairo2-dev libx11-dev
-               libxpm-dev libxaw7-dev libxrender-dev libxext-dev libxft-dev libxt-dev
-               libfontconfig1-dev libreadline-dev libncurses-dev libglu1-mesa-dev
-               freeglut3-dev mesa-common-dev libgl-dev libjpeg-dev libpng-dev zlib1g-dev
-               pkg-config python3 python3-tk xterm ngspice klayout irsim)
-fi
-if has physical; then
-    packages+=(make time git tcl tcllib python3 python3-venv python3-dev python3-pip
-               unzip jq gawk bc ruby klayout rsync file patch libx11-xcb1 libx11-6
-               libsm6 libice6 libxcb-cursor0 libxcb-icccm4 libxcb-image0
-               libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0
-               libxcb-sync1 libxcb-xfixes0 libxcb-xkb1 libdbus-1-3 libfontconfig1
-               libxkbcommon-x11-0 libgl1 libegl1 libgl1-mesa-dri fonts-dejavu-core)
-fi
-if has timing; then
-    packages+=(build-essential git cmake pkg-config bison flex swig zlib1g-dev
-               tcl tcl-dev libeigen3-dev libreadline-dev autoconf automake libtool
-               libboost-dev libfmt-dev libfl-dev)
-fi
-if has riscv; then packages+=(gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf); fi
-if has openlane; then packages+=(podman uidmap slirp4netns fuse-overlayfs passt); fi
-mapfile -t packages < <(printf '%s\n' "${packages[@]}" | LC_ALL=C sort -u)
+resolve_packages() {
+    packages=(ca-certificates curl tar gzip coreutils findutils util-linux)
+    if has digital; then
+        packages+=(build-essential python3 iverilog verilator gtkwave klayout graphviz xdot
+                   z3 libstdc++6 libatomic1 perl make pkg-config)
+    fi
+    if has sky130; then packages+=(zstd); fi
+    if has orfs; then packages+=(git); fi
+    if has analog; then
+        packages+=(build-essential m4 autoconf automake libtool flex bison gawk
+                   git tcl tcl-dev tk tk-dev tcllib tcsh libcairo2-dev libx11-dev
+                   libxpm-dev libxaw7-dev libxrender-dev libxext-dev libxft-dev libxt-dev
+                   libfontconfig1-dev libreadline-dev libncurses-dev libglu1-mesa-dev
+                   freeglut3-dev mesa-common-dev libgl-dev libjpeg-dev libpng-dev zlib1g-dev
+                   pkg-config python3 python3-tk xterm ngspice klayout irsim)
+    fi
+    if has physical; then
+        packages+=(make time git tcl tcllib python3 python3-venv python3-dev python3-pip
+                   unzip jq gawk bc ruby klayout rsync file patch libx11-xcb1 libx11-6
+                   libsm6 libice6 libxcb-cursor0 libxcb-icccm4 libxcb-image0
+                   libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0
+                   libxcb-sync1 libxcb-xfixes0 libxcb-xkb1 libdbus-1-3 libfontconfig1
+                   libxkbcommon-x11-0 libgl1 libegl1 libgl1-mesa-dri fonts-dejavu-core)
+    fi
+    if has timing; then
+        packages+=(build-essential git cmake pkg-config bison flex swig zlib1g-dev
+                   tcl tcl-dev libeigen3-dev libreadline-dev autoconf automake libtool
+                   libboost-dev libfmt-dev libfl-dev)
+    fi
+    if has riscv; then packages+=(gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf); fi
+    if has openlane; then packages+=(podman uidmap slirp4netns fuse-overlayfs passt); fi
+    mapfile -t packages < <(printf '%s\n' "${packages[@]}" | LC_ALL=C sort -u)
+}
 
-printf 'Silicon Craft VLSI | Silicic Innova Technologies Pvt Ltd, Chennai\nDr. K. Swaminathan | EDA installer %s\n' "$version"
-printf 'Components: %s\nPrefix: %s\nCache: %s\nBuild jobs: %s\n' "${!selected[*]}" "$root" "$cache" "$jobs"
-printf 'Ubuntu dependencies (%s): %s\n' "${#packages[@]}" "${packages[*]}"
-if has asap7; then echo 'ASAP7 r1p7 is a predictive 7 nm academic kit for education and research.'; fi
-if (( verify )); then echo 'Verification only. No package installs or downloads.'
-elif (( no_apt )); then echo 'APT disabled. Checking prerequisites before installation.'
-else echo 'APT will refresh package indexes and install the listed packages and their dependencies.'
-fi
-if (( deps_only )); then echo 'Ubuntu dependencies only.'; fi
-if (( dry )); then echo 'Dry run complete. Nothing changed.'; exit 0; fi
-(( EUID != 0 )) || die 'Run as your regular user. The installer uses sudo only for APT.'
-[[ $(uname -m) == x86_64 && -r /etc/os-release ]] || die 'Requires Ubuntu 24.04 x86-64.'
-# shellcheck disable=SC1091
-. /etc/os-release
-[[ $ID == ubuntu && $VERSION_ID == 24.04 ]] || die 'Supported host: Ubuntu 24.04 (including WSL2 and VMs).'
+print_plan() {
+    printf 'Silicon Craft VLSI | Silicic Innova Technologies Pvt Ltd, Chennai\nDr. K. Swaminathan | EDA installer %s\n' "$version"
+    printf 'Components: %s\nPrefix: %s\nCache: %s\nBuild jobs: %s\n' "${!selected[*]}" "$root" "$cache" "$jobs"
+    printf 'Ubuntu dependencies (%s): %s\n' "${#packages[@]}" "${packages[*]}"
+    if has asap7; then echo 'ASAP7 r1p7 is a predictive 7 nm academic kit for education and research.'; fi
+    if (( check_deps )); then echo 'Checking Ubuntu package status only. No package installs or downloads.'
+    elif (( verify )); then echo 'Verification only. No package installs or downloads.'
+    elif (( no_apt )); then echo 'APT disabled. Checking prerequisites before installation.'
+    else echo 'APT will refresh package indexes and install the listed packages and their dependencies.'
+    fi
+    if (( deps_only )); then echo 'Ubuntu dependencies only.'; fi
+}
+
+check_host() {
+    (( check_deps || EUID != 0 )) || die 'Run as your regular user. The installer uses sudo only for APT.'
+    [[ $(uname -m) == x86_64 && -r /etc/os-release ]] || die 'Requires Ubuntu 24.04 x86-64.'
+    # shellcheck disable=SC1091
+    . /etc/os-release
+    [[ $ID == ubuntu && $VERSION_ID == 24.04 ]] || die 'Supported host: Ubuntu 24.04 (including WSL2 and VMs).'
+}
 
 install_deps() {
-    local pkg
-    local -a missing=()
     if (( !no_apt )); then
         command -v sudo >/dev/null || die 'Ask an administrator to install sudo or provision the --dry-run package list.'
         sudo apt-get -o Acquire::Retries=3 -o APT::Update::Error-Mode=any update
@@ -149,10 +163,18 @@ install_deps() {
             die 'APT could not resolve the list. Check Ubuntu main and universe, your mirrors and held packages.'
         sudo apt-get -o Acquire::Retries=3 -y --no-remove install "${packages[@]}"
     fi
+    check_packages
+}
+
+check_packages() {
+    local pkg
+    local -a missing=()
     for pkg in "${packages[@]}"; do
         [[ $(dpkg-query -W -f='${db:Status-Status}' "$pkg" 2>/dev/null) == installed ]] || missing+=("$pkg")
     done
-    (( !${#missing[@]} )) || die "Missing packages: ${missing[*]}. Run --deps-only with the same groups."
+    if (( ${#missing[@]} )); then
+        die "Missing Ubuntu packages (${#missing[@]}): ${missing[*]}. Run --deps-only with the same groups."
+    fi
 }
 
 # Content pins for the Linux x86-64 downloads. For ORFS the full Git object ID
@@ -299,10 +321,8 @@ install_native() {
     fi
 }
 
-publish_launchers() {
-    local name
-    mkdir -p "$root/bin"
-    cat > "$work/env.sh" <<'ENV'
+publish_environment() {
+    cat > "$work/activate" <<'ENV'
 # shellcheck shell=bash
 # Silicon Craft VLSI | Source in Bash to activate the private tools for this shell.
 export SC_EDA_ROOT
@@ -324,12 +344,17 @@ if [[ -d $SC_EDA_ROOT/orfs/flow ]]; then
 fi
 if [[ -d $SC_EDA_ROOT/asap7 ]]; then export ASAP7_PDK="$SC_EDA_ROOT/asap7"; fi
 ENV
-    mv -fT "$work/env.sh" "$root/env.sh"
+    mv -fT "$work/activate" "$root/activate"
+}
+
+publish_launchers() {
+    local name
+    mkdir -p "$root/bin"
     cat > "$work/launcher" <<'LAUNCH'
 #!/usr/bin/env bash
 set -euo pipefail
 # shellcheck disable=SC1091
-source "$(dirname "$0")/../env.sh"
+source "$(dirname "$0")/../activate"
 case ${0##*/} in
     magic-sky130|xschem-sky130)
         [[ $PDK == sky130A || $PDK == sky130B ]] || { echo 'Use SC_SKY130_VARIANT=sky130A or sky130B.' >&2; exit 2; }
@@ -382,54 +407,51 @@ install_openlane() {
     mv -fT "$work/openlane-image" "$root/openlane-image"
 }
 
-# Each test runs outside the source tree. Check the managed executables
-# directly so a user's previous installation cannot hide a failed build.
-verify_installation() (
-    local variant tech platform tool lib
-    cd "$work"
-    check_file "$root/env.sh"
-    # shellcheck disable=SC1091
-    source "$root/env.sh"
-    if has sky130; then
-        note 'SKY130A and SKY130B models, layout, schematics, LVS and timing'
-        for variant in sky130A sky130B; do
-            tech="$root/pdks/$variant/libs.tech"
-            lib="$root/pdks/$variant/libs.ref"
-            check_file "$tech/magic/$variant.magicrc"
-            check_file "$tech/xschem/xschemrc"
-            check_file "$tech/netgen/${variant}_setup.tcl"
-            check_file "$tech/ngspice/sky130.lib.spice"
-            check_file "$tech/openlane/config.tcl"
-            check_file "$lib/sky130_fd_pr/lef/sky130_fd_pr.lef"
-            check_file "$lib/sky130_fd_io/gds/sky130_fd_io.gds"
-            check_file "$lib/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
-            check_file "$lib/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds"
-        done
-    fi
-    if has asap7; then
-        note 'ASAP7 predictive kit, model corners and 7.5-track library'
-        for variant in TT FF SS; do check_file "$root/asap7/models/hspice/7nm_$variant.pm"; done
-        check_file "$root/asap7/docs/asap7_drm_201207a.pdf"
-        [[ $(git -C "$root/orfs" rev-parse HEAD) == "$orfs_rev" ]] || die 'Unexpected ORFS revision'
-        platform=$root/orfs/flow/platforms/asap7
-        check_file "$platform/lef/asap7_tech_1x_201209.lef"
-        check_file "$platform/lef/asap7sc7p5t_28_R_1x_220121a.lef"
-        check_file "$platform/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib.gz"
-        check_file "$platform/gds/asap7sc7p5t_28_R_220121a.gds"
-    fi
-    if has digital; then
-        note 'RTL simulation, lint and synthesis'
-        for tool in iverilog vvp verilator gtkwave yosys yosys-abc sby z3; do check_bin "$root/oss/bin/$tool"; done
-        "$root/oss/bin/yosys" -V
-        "$root/oss/bin/verilator" --version
-        "$root/oss/bin/sby" --version
-        "$root/oss/bin/z3" --version
-        cat > gate.v <<'RTL'
+verify_sky130() {
+    local variant tech lib
+    note 'SKY130A and SKY130B models, layout, schematics, LVS and timing'
+    for variant in sky130A sky130B; do
+        tech="$root/pdks/$variant/libs.tech"
+        lib="$root/pdks/$variant/libs.ref"
+        check_file "$tech/magic/$variant.magicrc"
+        check_file "$tech/xschem/xschemrc"
+        check_file "$tech/netgen/${variant}_setup.tcl"
+        check_file "$tech/ngspice/sky130.lib.spice"
+        check_file "$tech/openlane/config.tcl"
+        check_file "$lib/sky130_fd_pr/lef/sky130_fd_pr.lef"
+        check_file "$lib/sky130_fd_io/gds/sky130_fd_io.gds"
+        check_file "$lib/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"
+        check_file "$lib/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds"
+    done
+}
+
+verify_asap7() {
+    local variant platform
+    note 'ASAP7 predictive kit, model corners and 7.5-track library'
+    for variant in TT FF SS; do check_file "$root/asap7/models/hspice/7nm_$variant.pm"; done
+    check_file "$root/asap7/docs/asap7_drm_201207a.pdf"
+    [[ $(git -C "$root/orfs" rev-parse HEAD) == "$orfs_rev" ]] || die 'Unexpected ORFS revision'
+    platform=$root/orfs/flow/platforms/asap7
+    check_file "$platform/lef/asap7_tech_1x_201209.lef"
+    check_file "$platform/lef/asap7sc7p5t_28_R_1x_220121a.lef"
+    check_file "$platform/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib.gz"
+    check_file "$platform/gds/asap7sc7p5t_28_R_220121a.gds"
+}
+
+verify_digital() {
+    local tool
+    note 'RTL simulation, lint and synthesis'
+    for tool in iverilog vvp verilator gtkwave yosys yosys-abc sby z3; do check_bin "$root/oss/bin/$tool"; done
+    "$root/oss/bin/yosys" -V
+    "$root/oss/bin/verilator" --version
+    "$root/oss/bin/sby" --version
+    "$root/oss/bin/z3" --version
+    cat > gate.v <<'RTL'
 module gate(input a, b, output y);
   assign y = a & b;
 endmodule
 RTL
-        cat > tb.v <<'TB'
+    cat > tb.v <<'TB'
 module tb;
   reg a, b; wire y;
   gate dut(a,b,y);
@@ -440,40 +462,42 @@ module tb;
   end
 endmodule
 TB
-        "$root/oss/bin/iverilog" -g2012 -o sim gate.v tb.v
-        "$root/oss/bin/vvp" sim | grep -F RTL_PASS
-        "$root/oss/bin/verilator" --lint-only gate.v
-        "$root/oss/bin/yosys" -q -p 'read_verilog gate.v; synth -top gate; check -assert; write_json gate.json'
-        check_file gate.json
-    fi
-    if has analog; then
-        note 'SKY130 Magic, Xschem, KLayout, transistor simulation and Netgen LVS'
-        for tool in ngspice klayout irsim; do check_bin "/usr/bin/$tool"; done
-        /usr/bin/klayout -v
-        "$root/magic/bin/magic" --version
-        "$root/bin/xschem-sky130" --version
-        cat > xschem-test.tcl <<'TCL'
+    "$root/oss/bin/iverilog" -g2012 -o sim gate.v tb.v
+    "$root/oss/bin/vvp" sim | grep -F RTL_PASS
+    "$root/oss/bin/verilator" --lint-only gate.v
+    "$root/oss/bin/yosys" -q -p 'read_verilog gate.v; synth -top gate; check -assert; write_json gate.json'
+    check_file gate.json
+}
+
+verify_analog() {
+    local tool variant
+    note 'SKY130 Magic, Xschem, KLayout, transistor simulation and Netgen LVS'
+    for tool in ngspice klayout irsim; do check_bin "/usr/bin/$tool"; done
+    /usr/bin/klayout -v
+    "$root/magic/bin/magic" --version
+    "$root/bin/xschem-sky130" --version
+    cat > xschem-test.tcl <<'TCL'
 set out [open xschem-libs.txt w]
 puts $out $XSCHEM_LIBRARY_PATH
 close $out
 TCL
-        for variant in sky130A sky130B; do
-            HOME="$work" SC_SKY130_VARIANT="$variant" timeout 30 "$root/bin/xschem-sky130" \
-                -x --command "source $work/xschem-test.tcl; exit"
-            grep -Fq "$root/pdks/$variant/libs.tech/xschem" xschem-libs.txt ||
-                die "Xschem did not load $variant"
-            echo "XSCHEM_PASS $variant"
-        done
-        cat > tech.tcl <<'TCL'
+    for variant in sky130A sky130B; do
+        HOME="$work" SC_SKY130_VARIANT="$variant" timeout 30 "$root/bin/xschem-sky130" \
+            -x --command "source $work/xschem-test.tcl; exit"
+        grep -Fq "$root/pdks/$variant/libs.tech/xschem" xschem-libs.txt ||
+            die "Xschem did not load $variant"
+        echo "XSCHEM_PASS $variant"
+    done
+    cat > tech.tcl <<'TCL'
 puts "MAGIC_TECH=[tech name]"
 quit -noprompt
 TCL
-        for variant in sky130A sky130B; do
-            HOME="$work" SC_SKY130_VARIANT="$variant" timeout 45 "$root/bin/magic-sky130" \
-                -dnull -noconsole tech.tcl >magic.log 2>&1
-            grep -F "MAGIC_TECH=$variant" magic.log || { cat magic.log; die "Magic did not load $variant"; }
-        done
-        cat > fet.sp <<SPICE
+    for variant in sky130A sky130B; do
+        HOME="$work" SC_SKY130_VARIANT="$variant" timeout 45 "$root/bin/magic-sky130" \
+            -dnull -noconsole tech.tcl >magic.log 2>&1
+        grep -F "MAGIC_TECH=$variant" magic.log || { cat magic.log; die "Magic did not load $variant"; }
+    done
+    cat > fet.sp <<SPICE
 Silicon Craft SKY130 DC test
 .lib "$root/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
 Vd d 0 1.8
@@ -488,39 +512,43 @@ quit
 .endc
 .end
 SPICE
-        timeout 180 /usr/bin/ngspice -n -b fet.sp >spice.log 2>&1 || { tail -30 spice.log; die 'Ngspice failed'; }
-        grep -F SC_FET_PASS spice.log || { tail -30 spice.log; die 'SKY130 transistor current check failed'; }
-        printf '.subckt pair a b\nR1 a b 1000\n.ends pair\n' > layout.sp
-        cp layout.sp schematic.sp
-        timeout 45 "$root/netgen/bin/netgen" -batch lvs 'layout.sp pair' 'schematic.sp pair' \
-            "$root/pdks/sky130A/libs.tech/netgen/sky130A_setup.tcl" lvs.out >netgen.log 2>&1 ||
-            { tail -30 netgen.log; die 'Netgen failed'; }
-        grep -i 'circuits match' lvs.out || { tail -30 netgen.log; die 'LVS comparison failed'; }
-    fi
-    if has timing; then
-        note 'Standalone timing engines'
-        "$root/sta/bin/sta" -version
-        "$root/timer/bin/ot-shell" --version
-        printf 'help\nexit\n' | timeout 30 "$root/timer/bin/ot-shell" > timer.log
-        grep -q 'read_celllib' timer.log || { cat timer.log; die 'OpenTimer command check failed'; }
-    fi
-    if has riscv; then
-        note 'Bare-metal RISC-V compilation'
-        /usr/bin/riscv64-unknown-elf-gcc -dumpfullversion
-        echo 'int add(int a, int b) { return a+b; }' | /usr/bin/riscv64-unknown-elf-gcc \
-            -march=rv32i -mabi=ilp32 -ffreestanding -x c -c -o add.o -
-        /usr/bin/riscv64-unknown-elf-objdump -f add.o | grep -F 'elf32-littleriscv'
-    fi
-    if has physical; then
-        note 'Loading the digital libraries into OpenROAD'
-        "$root/openroad/bin/openroad" -version
-        "$root/python/bin/python3" -m pip check
-        "$root/python/bin/python3" -c 'import klayout.db, yaml, numpy, pandas'
-        check_file "$root/orfs/flow/platforms/sky130hd/rcx_patterns.rules"
-        check_file "$root/orfs/flow/platforms/asap7/rcx_patterns.rules"
-        check_file "$root/orfs/flow/designs/src/gcd/gcd.v"
-        check_bin "$root/bin/sc-gcd"
-        cat > read.tcl <<'TCL'
+    timeout 180 /usr/bin/ngspice -n -b fet.sp >spice.log 2>&1 || { tail -30 spice.log; die 'Ngspice failed'; }
+    grep -F SC_FET_PASS spice.log || { tail -30 spice.log; die 'SKY130 transistor current check failed'; }
+    printf '.subckt pair a b\nR1 a b 1000\n.ends pair\n' > layout.sp
+    cp layout.sp schematic.sp
+    timeout 45 "$root/netgen/bin/netgen" -batch lvs 'layout.sp pair' 'schematic.sp pair' \
+        "$root/pdks/sky130A/libs.tech/netgen/sky130A_setup.tcl" lvs.out >netgen.log 2>&1 ||
+        { tail -30 netgen.log; die 'Netgen failed'; }
+    grep -i 'circuits match' lvs.out || { tail -30 netgen.log; die 'LVS comparison failed'; }
+}
+
+verify_timing() {
+    note 'Standalone timing engines'
+    "$root/sta/bin/sta" -version
+    "$root/timer/bin/ot-shell" --version
+    printf 'help\nexit\n' | timeout 30 "$root/timer/bin/ot-shell" > timer.log
+    grep -q 'read_celllib' timer.log || { cat timer.log; die 'OpenTimer command check failed'; }
+}
+
+verify_riscv() {
+    note 'Bare-metal RISC-V compilation'
+    /usr/bin/riscv64-unknown-elf-gcc -dumpfullversion
+    echo 'int add(int a, int b) { return a+b; }' | /usr/bin/riscv64-unknown-elf-gcc \
+        -march=rv32i -mabi=ilp32 -ffreestanding -x c -c -o add.o -
+    /usr/bin/riscv64-unknown-elf-objdump -f add.o | grep -F 'elf32-littleriscv'
+}
+
+verify_physical() {
+    local platform
+    note 'Loading the digital libraries into OpenROAD'
+    "$root/openroad/bin/openroad" -version
+    "$root/python/bin/python3" -m pip check
+    "$root/python/bin/python3" -c 'import klayout.db, yaml, numpy, pandas'
+    check_file "$root/orfs/flow/platforms/sky130hd/rcx_patterns.rules"
+    check_file "$root/orfs/flow/platforms/asap7/rcx_patterns.rules"
+    check_file "$root/orfs/flow/designs/src/gcd/gcd.v"
+    check_bin "$root/bin/sc-gcd"
+    cat > read.tcl <<'TCL'
 set p $::env(SC_PLATFORM)
 if {[file tail $p] eq "asap7"} {
   read_lef $p/lef/asap7_tech_1x_201209.lef
@@ -534,39 +562,76 @@ if {[file tail $p] eq "asap7"} {
 if {[llength [get_lib_cells *]] == 0} {error "No library cells found"}
 puts "LIBRARY_PASS [file tail $p]"
 TCL
-        for platform in sky130hd asap7; do
-            SC_PLATFORM="$root/orfs/flow/platforms/$platform" "$root/openroad/bin/openroad" \
-                -no_init -exit read.tcl > "$platform.log" 2>&1 || { tail -30 "$platform.log"; die "Cannot read $platform"; }
-            grep -F "LIBRARY_PASS $platform" "$platform.log"
-        done
-    fi
-    if has openlane; then
-        note 'OpenLane 2 image'
-        [[ $(<"$root/openlane-image") == "$ol_image" ]] || die 'Unexpected OpenLane image'
-        podman run --rm --pull=never --network=none --userns=keep-id -e HOME=/tmp "$ol_image" openlane --version
-    fi
+    for platform in sky130hd asap7; do
+        SC_PLATFORM="$root/orfs/flow/platforms/$platform" "$root/openroad/bin/openroad" \
+            -no_init -exit read.tcl > "$platform.log" 2>&1 || { tail -30 "$platform.log"; die "Cannot read $platform"; }
+        grep -F "LIBRARY_PASS $platform" "$platform.log"
+    done
+}
+
+verify_openlane() {
+    note 'OpenLane 2 image'
+    check_bin "$root/bin/sc-openlane"
+    check_file "$root/openlane-image"
+    [[ $(<"$root/openlane-image") == "$ol_image" ]] || die 'Unexpected OpenLane image'
+    podman run --rm --pull=never --network=none --userns=keep-id -e HOME=/tmp "$ol_image" openlane --version
+}
+
+# Each test runs outside the source tree. Check the managed executables
+# directly so a user's previous installation cannot hide a failed build.
+verify_installation() (
+    local group
+    cd "$work"
+    check_file "$activation"
+    # shellcheck source=/dev/null
+    source "$activation"
+    for group in sky130 asap7 digital analog timing riscv physical openlane; do
+        if has "$group"; then "verify_$group"; fi
+    done
 )
 
-# Never adopt a directory containing someone else's files. Tests use their
-# own scratch directory and never build or change a user's work tree.
-if (( deps_only )); then
-    install_deps
-    note 'Ubuntu dependency checks passed.'
-    exit 0
-fi
-if (( verify )); then
-    [[ -f $root/.sc-eda ]] || die "No Silicon Craft installation at $root"
-    work=$(mktemp -d /tmp/sc-eda-verify.XXXXXXXX)
-else
-    mkdir -p "$root"
-    [[ -O $root && -w $root ]] || die "Use a private, writable prefix owned by your user."
-    if [[ ! -f $root/.sc-eda ]]; then
-        [[ -z $(ls -A "$root") ]] || die "Refusing to adopt nonempty directory: $root"
-        printf 'SiliconCraft-V3\n' > "$root/.sc-eda"
+cleanup() {
+    local result=$?
+    if (( result != 0 )); then
+        printf 'Installation or verification failed (status %d). Check the first error above.\n' "$result" >&2
+        if [[ -n ${log:-} ]]; then printf 'See %s\n' "$log" >&2; fi
     fi
-    [[ $(<"$root/.sc-eda") == SiliconCraft-V3 ]] || die 'Unexpected installation marker'
-    exec 9<"$root/.sc-eda"
-    flock -n 9 || die 'Another installer is running for this prefix.'
+    rm -rf -- "$work"
+}
+
+lock_prefix() {
+    local marker="$root/.sc-eda"
+    if (( verify )); then
+        [[ -d $root && -f $marker ]] || die "No Silicon Craft installation at $root"
+    else
+        mkdir -p "$root"
+        [[ -w $root ]] || die 'Use a writable prefix.'
+    fi
+    [[ -O $root ]] || die 'Use a private prefix owned by your user.'
+    if [[ ! -e $marker && ! -L $marker ]]; then
+        [[ -z $(ls -A "$root") ]] || die "Refusing to adopt nonempty directory: $root"
+        (set -C; printf 'SiliconCraft-V3\n' > "$marker")
+    fi
+    [[ -f $marker && ! -L $marker && -O $marker && $(<"$marker") == SiliconCraft-V3 ]] ||
+        die 'Unexpected installation marker'
+    exec 9<"$marker"
+    if (( verify )); then
+        flock -sn 9 || die 'Another installer is running for this prefix.'
+    else
+        flock -n 9 || die 'Another installer or verification is running for this prefix.'
+    fi
+}
+
+prepare_workspace() {
+    local free_mb
+    lock_prefix
+    activation=$root/activate
+    if (( verify )); then
+        # Existing v3.0.0 installations used env.sh.
+        if [[ ! -e $activation && -f $root/env.sh ]]; then activation=$root/env.sh; fi
+        work=$(mktemp -d /tmp/sc-eda-verify.XXXXXXXX)
+        return
+    fi
     mkdir -p "$root"/{logs,releases} "$cache"
     log="$root/logs/install-$(date +%Y%m%d-%H%M%S)-$$.log"
     exec > >(tee -a "$log") 2>&1
@@ -577,29 +642,41 @@ else
         echo 'Warning: reserve at least 15 GiB for a fresh native installation and more for OpenLane.'
     fi
     work=$(mktemp -d "$root/work.XXXXXXXX")
-fi
-cleanup() {
-    local result=$?
-    if (( result != 0 )); then
-        printf 'Installation or verification failed (status %d). Check the first error above.\n' "$result" >&2
-        if [[ -n ${log:-} ]]; then printf 'See %s\n' "$log" >&2; fi
-    fi
-    rm -rf -- "$work"
 }
-trap cleanup EXIT
-trap 'exit 130' INT
-trap 'exit 143' TERM
-if (( !verify )); then
-    install_deps
-    dpkg-query -W -f='${Package}\t${Version}\n' "${packages[@]}" > "$log.packages"
-    # Avoid mixing tool or Python environments from a previous EDA installation.
+
+main() {
+    parse_options "$@"
+    resolve_packages
+    print_plan
+    if (( dry )); then echo 'Dry run complete. Nothing changed.'; return; fi
+    check_host
+    if (( check_deps || deps_only )); then
+        if (( check_deps )); then check_packages; else install_deps; fi
+        note 'Ubuntu dependency checks passed.'
+        return
+    fi
+
+    prepare_workspace
+    trap cleanup EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    if (( !verify )); then
+        install_deps
+        dpkg-query -W -f='${Package}\t${Version}\n' "${packages[@]}" > "$log.packages"
+    fi
+    # Use the selected prefix even if a different EDA setup was already active.
     unset PYTHONHOME PYTHONPATH VIRTUAL_ENV VERILATOR_ROOT
     export PATH=/usr/bin:/bin:/usr/sbin:/sbin
-    install_native
-    publish_launchers
-    if has openlane; then install_openlane; publish_launchers; fi
-fi
-verify_installation
-note 'All requested verification checks passed.'
-printf 'Activate in Bash with: source %q/env.sh\n' "$root"
-if has physical; then echo 'In your project directory, run sc-gcd sky130hd or sc-gcd asap7.'; fi
+    if (( !verify )); then
+        install_native
+        publish_environment
+        publish_launchers
+        if has openlane; then install_openlane; publish_launchers; fi
+    fi
+    verify_installation
+    note 'All requested verification checks passed.'
+    printf 'Activate in Bash with: source %q\n' "$activation"
+    if has physical; then echo 'In your project directory, run sc-gcd sky130hd or sc-gcd asap7.'; fi
+}
+
+main "$@"

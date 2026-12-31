@@ -1,20 +1,47 @@
-# Silicon Craft VLSI · Installer 3.0 validation
+# Silicon Craft VLSI · Installer validation
 
-**Silicic Innova Technologies Pvt Ltd, Chennai**
+**Dr. K. Swaminathan** · Silicic Innova Technologies Pvt Ltd, Chennai
 
-**Dr. K. Swaminathan**
+## Development branch
 
-The native tests ran as an unprivileged student in a disposable Ubuntu 24.04.5 LTS x86-64 container. The OpenLane image ran separately under rootless Podman. No EDA packages were installed into the host operating system.
+The following checks cover the single [sc-eda.sh](sc-eda.sh) installer, version `3.1.0-dev`. The full physical-design results below were measured with v3.0.0.
+
+| Check | Result |
+| --- | --- |
+| Installer structure | One tracked shell script. Bash parsing and ShellCheck 0.9.0 passed for the installer and the generated activation and launcher code. |
+| Offline tests | Seven tests passed with Python 3.12.3 and Icarus Verilog 12.0, including the prefix lock, invalid options and missing dependencies. |
+| Profile compatibility | The ten profiles select the same components and packages as v3.0.0. The four former shortcut commands matched the [new combinations](README.md#combine-tool-groups). |
+| Package resolution | APT simulated all 103 named packages in a fresh Ubuntu 24.04.5 x86-64 container. The plan added 584 packages, upgraded six and removed none. Counts depend on the starting image and package mirrors. |
+| RISC-V installation | The package check identified four missing prerequisites. After provisioning in the container, the unprivileged install, standalone verification and repeat install all passed. GCC 13.2.0 produced an RV32I ELF32 object. |
+| Digital and SKY130 verification | A temporary prefix used existing local OSS CAD Suite and SKY130 files. Yosys 0.67+24, Verilator 5.051 development, SymbiYosys 0.67 and Z3 4.15.5 ran. Both SKY130 variants passed the file checks. |
+| Fresh PDK installation | `--sky130 --asap7 --no-apt` fetched all five pinned archives and the ORFS commit. Both PDKs passed verification. A second run reused the three installed components. |
+| Counter lab | The expected design passed. The testbench caught the deliberate asynchronous reset at 2582 ns. |
+| Inverter lab | Ngspice 42 produced 181 samples with SKY130A at the typical corner, 1.8 V and 27 °C. Increasing PMOS width from 2 to 4 µm moved the crossing from 0.869827 V to 0.905816 V. |
+
+The development checks did not repeat the full native build, OpenLane flow or both GDS runs. Use the baseline measurements below as a reference for those flows.
 
 ## Reproduction
 
+Run the offline tests from the project root. The counter test skips when Icarus Verilog is missing. The prefix test requires an ordinary Ubuntu 24.04 x86-64 account.
+
 ```bash
-bash tests/cli.sh
-bash install.sh --all --deps-only
-bash install.sh --native --no-apt
-source "$HOME/.local/share/silicon-craft-eda/env.sh"
-bash install.sh --verify
+python3 tests/test_eda.py
+bash sc-eda.sh --all --dry-run
 ```
+
+To prepare and check a native installation, use a regular account with sudo access. The first step installs system packages.
+
+```bash
+bash sc-eda.sh --native --deps-only
+bash sc-eda.sh --native --check-deps
+bash sc-eda.sh --native --no-apt
+source "$HOME/.local/share/silicon-craft-eda/activate"
+bash sc-eda.sh --native --verify
+```
+
+## v3.0.0 baseline
+
+The native tests ran as an unprivileged student in a disposable Ubuntu 24.04.5 LTS x86-64 container. The OpenLane image ran separately under rootless Podman. No EDA packages were installed into the host operating system.
 
 The clean Ubuntu APT transaction resolved all 103 named packages. It installed 581 new packages including dependencies and upgraded six in that test image. Counts will vary with existing packages and mirror updates. Components were installed in groups, then the native suite was rerun against the same prefix. The installer reused 12 components and verified them again.
 

@@ -12,3 +12,4 @@ examples/**/runs/
 *.log
 *.gds
 *.odb
+__pycache__/

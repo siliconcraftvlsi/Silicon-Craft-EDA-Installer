@@ -6,19 +6,19 @@
 
 Individuals, colleges and companies can use the complete installer, examples, verification checks and documentation for education, independent R&D and commercial work under the [MIT License](LICENSE). Silicon Craft requires no registration, subscription or per-seat fee. Each downloaded tool and PDK retains its own license.
 
-Start with the [free counter lesson](examples/counter/README.md). It includes a working design, a testbench, expected results and a deliberate fault to diagnose. You can teach it in a classroom or work through it on your own.
+Start with the [free counter lesson](examples/counter/README.md) or [measure a SKY130 inverter](README.md#sky130-inverter). The counter lesson includes a working design, a testbench, expected results and a deliberate fault to diagnose. You can teach it in a classroom or work through it on your own.
 
 A college can [set up a lab](README.md#lab-setup-and-dependencies) on 40 machines using its own staff and run [both reference designs](README.md#sky130hd-and-asap7-layouts) without buying a service. The college can also hire Silicon Craft to handle deployment or train instructors.
 
 ## Community help
 
-Check the [validation report](VALIDATION.md) and [troubleshooting steps](README.md#recovery-and-verification) first. If the problem persists, [search existing issues](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/issues) or open a public bug report. Include the installer version, Ubuntu version, selected profile and first relevant error. Community responses depend on availability.
+Check the [validation report](VALIDATION.md) and [troubleshooting steps](README.md#recovery-and-verification) first. If the problem persists, [search existing issues](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/issues) or [report an installer problem](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/issues/new/choose). Include the output of `bash sc-eda.sh --version`, Ubuntu version, selected profile and first relevant error. Community responses depend on availability.
 
-Keep personal details, credentials, private designs, licensed PDK files and unredacted logs out of public issues.
+Keep personal details, credentials, private designs, licensed PDK files and unredacted logs out of issues.
 
 ## Optional paid services
 
-[Silicon Craft VLSI](https://silicon-craft.com/about.html) is a training division of **Silicic Innova Technologies Pvt Ltd, Chennai**. Individuals and institutions can request a quote for the services below. Fees cover instructor time, engineering work and the agreed deliverables. You keep access to the same free tools and lessons after a course or support agreement ends.
+[Silicon Craft VLSI](https://silicon-craft.com/about.html) is a training division of **Silicic Innova Technologies Pvt Ltd, Chennai**. Individuals and institutions can request a quote for the services below. Fees cover instructor time, engineering work and the agreed deliverables. You keep access to the free installer and lessons after a course or support agreement ends.
 
 | Service | Example scope | What you receive |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ For example, you can complete the counter lesson for free. In a paid verificatio
 
 Before enrolling or booking a service, request a written quote from **Silicic Innova Technologies Pvt Ltd, Chennai**. Check the scope, deliverables, schedule and total fee. Ask about any separate terms for course materials or custom work.
 
-Pay only for the services you order. Use the payment details on the official invoice from **Silicic Innova Technologies Pvt Ltd**. If the beneficiary name differs from the company name or the payment details change, confirm them through the [official contact page](https://silicon-craft.com/contact.html) before paying. Keep invoices, bank details and payment receipts out of public GitHub issues.
+Pay only for the services you order. Use the payment details on the official invoice from **Silicic Innova Technologies Pvt Ltd**. If the beneficiary name differs from the company name or the payment details change, confirm them through the [official contact page](https://silicon-craft.com/contact.html) before paying. Keep invoices, bank details and payment receipts out of GitHub issues.
 
 ## Request a quote
 
