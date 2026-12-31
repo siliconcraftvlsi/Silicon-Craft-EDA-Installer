@@ -6,6 +6,10 @@
 
 One Bash script installs a per-user EDA environment on **Ubuntu 24.04 LTS, x86-64**. It includes SKY130A/B for schematic capture, simulation, layout and verification, plus the SKY130HD and ASAP7 platforms for digital implementation.
 
+**Free software, optional paid services.** The complete installer, examples and checks are [free under MIT](LICENSE), including for institutional and commercial use. You can [install it yourself](#install) or [request a quote](SUPPORT.md#request-a-quote) for lab deployment, faculty training, workshops, customization or ongoing support.
+
+[Report a bug for free](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/issues/new/choose) · [Compare support options](SUPPORT.md#optional-paid-services)
+
 **ASAP7 is a predictive academic 7 nm FinFET kit.** Use it for coursework, design experiments and comparisons. It does not provide a production foundry process or commercial Calibre decks. PDK checks and sample GDS generation do not constitute tape-out sign-off.
 
 ## Install

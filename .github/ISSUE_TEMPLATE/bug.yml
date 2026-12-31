@@ -1,0 +1,30 @@
+name: Installer bug
+description: Report a reproducible installation or verification problem for free.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Remove account names, personal information, credentials and confidential design data.
+        For paid services, [request a quote privately](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/blob/main/SUPPORT.md#request-a-quote).
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the installer version, Ubuntu version and whether you use native Linux, WSL2 or a VM.
+      placeholder: v3.0.0, Ubuntu 24.04, native x86-64
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Which installer options did you use, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: Include just the first relevant error or a short, redacted log excerpt.
+    validations:
+      required: true
