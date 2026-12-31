@@ -1,8 +1,8 @@
-# Silicon Craft VLSI · Open-source EDA installer
+# Silicon Craft VLSI · Open-source EDA installer 3.1.0
 
 **Dr. K. Swaminathan** · Silicic Innova Technologies Pvt Ltd, Chennai
 
-[Install](#install) · [Choose tools](#choose-a-profile) · [Free labs](#first-lab) · [Test results](VALIDATION.md) · [Training and support](SUPPORT.md)
+[Download v3.1.0](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/tag/v3.1.0) · [Install](#install) · [Choose tools](#choose-a-profile) · [Free labs](#first-lab) · [Test results](VALIDATION.md) · [Training and support](SUPPORT.md)
 
 **One installer for Ubuntu 24.04 LTS on x86-64.** Use [sc-eda.sh](sc-eda.sh) to set up a Verilog workstation, a SKY130 analog lab or an RTL-to-GDSII flow with SKY130HD and predictive ASAP7. You can combine tool groups in one command.
 
@@ -14,10 +14,20 @@ We aim to earn the VLSI community’s trust by sharing working designs, practica
 
 ## Install
 
-Use a regular Ubuntu account with sudo access for APT. Start in the repository directory. For a new checkout, use Git with an account that has repository access.
+Use a regular Ubuntu 24.04 x86-64 account with sudo access for APT. Choose one way to get the project, then run the installer from the extracted or cloned directory.
+
+**Download the installer and labs.** Save the [v3.1.0 archive](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/download/v3.1.0/Silicon-Craft-EDA-Installer-3.1.0.tar.gz) and [SHA256SUMS](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/download/v3.1.0/SHA256SUMS) in the same directory. Check the archive before extracting it.
 
 ```bash
-git clone --depth 1 https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer.git
+grep '  Silicon-Craft-EDA-Installer-3.1.0.tar.gz$' SHA256SUMS | sha256sum --check - &&
+  tar -xzf Silicon-Craft-EDA-Installer-3.1.0.tar.gz &&
+  cd Silicon-Craft-EDA-Installer-3.1.0
+```
+
+**Or clone the release with Git.**
+
+```bash
+git clone --depth 1 --branch v3.1.0 https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer.git
 cd Silicon-Craft-EDA-Installer
 ```
 
@@ -43,7 +53,7 @@ source "$HOME/.local/share/silicon-craft-eda/activate"
 
 Run the `source` line in each new Bash session. To recheck installed tools, repeat your installation command with `--verify`, for example `bash sc-eda.sh --digital --verify`. Run `bash sc-eda.sh --help` for all options.
 
-**Version note.** These commands follow the development branch (`3.1.0-dev`). The [v3.0.0 release](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/tag/v3.0.0) has its own [installation instructions](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/blob/v3.0.0/README.md). Existing 3.0 prefixes can still be verified. A new install or rerun generates `activate`.
+**Upgrading from v3.0.0** — Use `sc-eda.sh` for new commands. You can verify an existing installation with its original prefix. Running the installer again creates the new `activate` file. Source it in new Bash sessions.
 
 ### System requirements
 
@@ -166,7 +176,7 @@ SPICE
 head "$lab/transfer.dat"
 ```
 
-The [reference run](VALIDATION.md#development-branch) produced 181 samples. The output fell from about 1.8 V to nearly 0 V. Input and output were equal near 0.87 V. Try doubling the PMOS width from 2 to 4 µm. Which way does the crossing move? Compare both runs at the same supply voltage and model corner.
+The [reference run](VALIDATION.md#release-checks) produced 181 samples. The output fell from about 1.8 V to nearly 0 V. Input and output were equal near 0.87 V. Try doubling the PMOS width from 2 to 4 µm. Which way does the crossing move? Compare both runs at the same supply voltage and model corner.
 
 ### SKY130 analog tools
 

@@ -2,9 +2,9 @@
 
 **Dr. K. Swaminathan** · Silicic Innova Technologies Pvt Ltd, Chennai
 
-## Development branch
+## Release checks
 
-The following checks cover the single [sc-eda.sh](sc-eda.sh) installer, version `3.1.0-dev`. The full physical-design results below were measured with v3.0.0.
+The following checks cover the single [sc-eda.sh](sc-eda.sh) installer, version `3.1.0`. The full physical-design results below were measured with v3.0.0.
 
 | Check | Result |
 | --- | --- |
@@ -18,7 +18,7 @@ The following checks cover the single [sc-eda.sh](sc-eda.sh) installer, version 
 | Counter lab | The expected design passed. The testbench caught the deliberate asynchronous reset at 2582 ns. |
 | Inverter lab | Ngspice 42 produced 181 samples with SKY130A at the typical corner, 1.8 V and 27 °C. Increasing PMOS width from 2 to 4 µm moved the crossing from 0.869827 V to 0.905816 V. |
 
-The development checks did not repeat the full native build, OpenLane flow or both GDS runs. Use the baseline measurements below as a reference for those flows.
+The v3.1.0 checks did not repeat the full native build, OpenLane flow or both GDS runs. Use the baseline measurements below as a reference for those flows.
 
 ## Reproduction
 

@@ -5,7 +5,7 @@
 set -Eeuo pipefail
 umask 022
 
-version=3.1.0-dev
+version=3.1.0
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 note() { printf '\n==> %s\n' "$*"; }
 usage() {
