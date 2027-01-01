@@ -228,7 +228,7 @@ asset sky130_fd_io.tar.zst 209dc12c8375ba98465713bd85200db76e003da578c2b54fa3be2
 asset sky130_fd_sc_hd.tar.zst 0612e9d8f5bab0a9d44fc429e31920302ef483b3e7832639fc23442970384013 "$sky_base/sky130_fd_sc_hd.tar.zst"
 
 check_file() { [[ -s $1 ]] || die "Missing or empty file: $1"; }
-check_bin() { [[ -x $1 && -f $1 ]] || die "Missing executable: $1"; }
+check_bin() { [[ -x $1 && -f $1 && -s $1 ]] || die "Missing or empty executable: $1"; }
 valid_hash() { [[ $(sha256sum < "$1") == "$2  -" ]]; }
 unpack() {
     local key=$1 target=$2 strip=${3:-1} archive="$cache/$1" part
@@ -270,19 +270,28 @@ report_component() {
     esac
 }
 
+check_component() {
+    local name=$1 dir=$2 probe=$3
+    if [[ $probe == bin/* ]]; then check_bin "$dir/$probe"; else check_file "$dir/$probe"; fi
+    if [[ $name == oss ]]; then check_suite "$dir"; fi
+}
+
 # Use a unique output path per completed build. This also keeps embedded Tcl
 # and Python paths valid. Only publish the new symlink after all steps succeed.
 component() {
     local name=$1 revision=$2 builder=$3 probe=$4 dest tmp_link
-    if [[ -f $root/$name/.revision && $(<"$root/$name/.revision") == "$revision" && -s $root/$name/$probe ]]; then
-        echo "Reusing $name ($revision)"
-        return
+    if [[ -f $root/$name/.revision && $(<"$root/$name/.revision") == "$revision" ]]; then
+        # The checks exit on failure. Isolate them so a damaged release can be rebuilt.
+        if (check_component "$name" "$root/$name" "$probe") 2>/dev/null; then
+            echo "Reusing $name ($revision)"
+            return
+        fi
+        note "Rebuilding incomplete component $name"
     fi
     note "Installing $name ($revision)"
     dest=$(mktemp -d "$root/releases/$name.XXXXXXXX")
     "$builder" "$dest" "$name"
-    if [[ $probe == bin/* ]]; then check_bin "$dest/$probe"; else check_file "$dest/$probe"; fi
-    if [[ $name == oss ]]; then check_suite "$dest"; fi
+    check_component "$name" "$dest" "$probe"
     printf '%s\n' "$revision" > "$dest/.revision"
     tmp_link="$work/link-$name"
     ln -s "$dest" "$tmp_link"
@@ -375,24 +384,52 @@ publish_environment() {
     cat > "$work/activate" <<'ENV'
 # shellcheck shell=bash
 # Silicon Craft VLSI | Source in Bash to activate the private tools for this shell.
-export SC_EDA_ROOT
-SC_EDA_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)
-for _sc_tool in oss openroad magic netgen xschem sta timer .; do
-    _sc_dir="$SC_EDA_ROOT/$_sc_tool/bin"
-    if [[ -d $_sc_dir && :$PATH: != *":$_sc_dir:"* ]]; then PATH="$_sc_dir:$PATH"; fi
-done
-unset _sc_dir _sc_tool
-export PATH
-if [[ -d $SC_EDA_ROOT/pdks/sky130A ]]; then
-    export PDK_ROOT="$SC_EDA_ROOT/pdks" PDK="${SC_SKY130_VARIANT:-sky130A}"
-    export SKY130A="$PDK_ROOT/sky130A" SKY130B="$PDK_ROOT/sky130B"
-fi
-if [[ -d $SC_EDA_ROOT/orfs/flow ]]; then
-    export ORFS_ROOT="$SC_EDA_ROOT/orfs"
-    export ASAP7_PLATFORM="$ORFS_ROOT/flow/platforms/asap7"
-    export SKY130HD_PLATFORM="$ORFS_ROOT/flow/platforms/sky130hd"
-fi
-if [[ -d $SC_EDA_ROOT/asap7 ]]; then export ASAP7_PDK="$SC_EDA_ROOT/asap7"; fi
+_sc_activate() {
+    local old=${SC_EDA_ROOT:-} dir tool key paths=":$PATH:"
+    local -a tools=(oss/bin openroad/bin magic/bin netgen/bin xschem/bin sta/bin timer/bin bin)
+    if [[ -n $old ]]; then
+        # Remove only the previous prefix's entries, keeping other PATH edits.
+        for tool in "${tools[@]}" ./bin; do
+            dir="$old/$tool"
+            paths=${paths//":$dir:"/:}
+        done
+        # Also handle inherited environments and older activation scripts.
+        if [[ ${PDK_ROOT:-} == "$old/pdks" ]]; then unset PDK_ROOT PDK SKY130A SKY130B; fi
+        if [[ ${ORFS_ROOT:-} == "$old/orfs" ]]; then unset ORFS_ROOT ASAP7_PLATFORM SKY130HD_PLATFORM; fi
+        if [[ ${ASAP7_PDK:-} == "$old/asap7" ]]; then unset ASAP7_PDK; fi
+        for key in "${!_sc_eda_saved[@]}"; do export "$key=${_sc_eda_saved[$key]}"; done
+    fi
+    export SC_EDA_ROOT=$1
+    for tool in "${tools[@]}"; do
+        dir="$1/$tool"
+        if [[ -d $dir ]]; then
+            paths=${paths//":$dir:"/:}
+            paths=":$dir$paths"
+        fi
+    done
+    export PATH=${paths:1:-1}
+    # Save only variables this prefix overrides, for the next switch in this shell.
+    local -A settings=()
+    declare -gA _sc_eda_saved=()
+    if [[ -d $1/pdks/sky130A ]]; then
+        settings[PDK_ROOT]="$1/pdks"
+        settings[PDK]="${SC_SKY130_VARIANT:-sky130A}"
+        settings[SKY130A]="$1/pdks/sky130A"
+        settings[SKY130B]="$1/pdks/sky130B"
+    fi
+    if [[ -d $1/orfs/flow ]]; then
+        settings[ORFS_ROOT]="$1/orfs"
+        settings[ASAP7_PLATFORM]="$1/orfs/flow/platforms/asap7"
+        settings[SKY130HD_PLATFORM]="$1/orfs/flow/platforms/sky130hd"
+    fi
+    if [[ -d $1/asap7 ]]; then settings[ASAP7_PDK]="$1/asap7"; fi
+    for key in "${!settings[@]}"; do
+        if [[ -v $key ]]; then _sc_eda_saved[$key]=${!key}; fi
+        export "$key=${settings[$key]}"
+    done
+}
+_sc_activate "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+unset -f _sc_activate
 ENV
     mv -fT "$work/activate" "$root/activate"
 }

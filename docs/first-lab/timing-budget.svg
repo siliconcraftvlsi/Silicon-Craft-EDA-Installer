@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="234" viewBox="0 0 720 234" role="img" aria-labelledby="t-tb d-tb">
+<title id="t-tb">Setup timing budget</title>
+<desc id="d-tb">A 20 ns clock leaves 17.9 ns for paths from rst, 17.9 ns for paths to count and 19.9 ns for paths between flip-flops.</desc>
+<rect width="720" height="234" fill="#fff"/>
+<g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+<text x="12.0" y="57" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">clk</text>
+<path d="M102 62H118.0V40H393.0V62H668.0V40H690" fill="none" stroke="#13283e" stroke-width="2.3"/>
+<path d="M118.0 28V200" stroke="#a9bccb" stroke-dasharray="4 4"/>
+<text x="118.0" y="20" text-anchor="start" font-size="13" fill="#4a6076">0 ns launch edge</text>
+<path d="M668.0 28V200" stroke="#a9bccb" stroke-dasharray="4 4"/>
+<text x="668.0" y="20" text-anchor="end" font-size="13" fill="#4a6076">20 ns capture edge</text>
+<text x="12.0" y="100" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">rst input</text>
+<rect x="119.0" y="80" width="53.0" height="30" rx="3" fill="#fbeee7" stroke="#a23905"/>
+<text x="145.5" y="100" text-anchor="middle" font-size="13" fill="#13283e">2.0</text>
+<rect x="174.0" y="80" width="490.2" height="30" rx="3" fill="#e6f3f1" stroke="#006960"/>
+<text x="419.1" y="100" text-anchor="middle" font-size="13" fill="#13283e">17.9 ns for your input logic and setup time</text>
+<rect x="666.2" y="80" width="0.8" height="30" rx="3" fill="#13283e" stroke="#13283e"/>
+<text x="12.0" y="142" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">count output</text>
+<rect x="119.0" y="122" width="490.2" height="30" rx="3" fill="#e6f3f1" stroke="#006960"/>
+<text x="364.1" y="142" text-anchor="middle" font-size="13" fill="#13283e">17.9 ns for the flip-flop and output path</text>
+<rect x="611.2" y="122" width="53.0" height="30" rx="3" fill="#fbeee7" stroke="#a23905"/>
+<text x="637.8" y="142" text-anchor="middle" font-size="13" fill="#13283e">2.0</text>
+<rect x="666.2" y="122" width="0.8" height="30" rx="3" fill="#13283e" stroke="#13283e"/>
+<text x="12.0" y="184" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">inside</text>
+<rect x="119.0" y="164" width="545.2" height="30" rx="3" fill="#e6f3f1" stroke="#006960"/>
+<text x="391.6" y="184" text-anchor="middle" font-size="13" fill="#13283e">19.9 ns for flip-flop, adder, multiplexer and setup time</text>
+<rect x="666.2" y="164" width="0.8" height="30" rx="3" fill="#13283e" stroke="#13283e"/>
+<rect x="118" y="210" width="16" height="14" rx="2" fill="#fbeee7" stroke="#a23905"/>
+<text x="140.0" y="222" text-anchor="start" font-size="13" fill="#13283e">Used outside the block</text>
+<rect x="300" y="210" width="16" height="14" rx="2" fill="#e6f3f1" stroke="#006960"/>
+<text x="322.0" y="222" text-anchor="start" font-size="13" fill="#13283e">Available to your block</text>
+<rect x="484" y="210" width="16" height="14" rx="2" fill="#13283e" stroke="#13283e"/>
+<text x="506.0" y="222" text-anchor="start" font-size="13" fill="#13283e">Clock uncertainty, 0.1 ns</text>
+</g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="242" viewBox="0 0 720 242" role="img" aria-labelledby="title desc">
+  <title id="title">Counter waveform with a 20 ns clock</title>
+  <desc id="desc">The count is 254 until 5110 ns and 255 until 5130 ns, then wraps to 0 with reset low. It reaches 1 at 5150 ns. Reset rises at 5160 ns and the count clears at the next rising edge, 5170 ns.</desc>
+  <rect width="720" height="242" fill="#fff"/>
+  <g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+    <text x="14.0" y="24" text-anchor="start" font-size="14" fill="#13283e" font-weight="600">Time (ns)</text>
+    <text x="14.0" y="66" text-anchor="start" font-size="14" fill="#13283e" font-weight="600">clk</text>
+    <text x="14.0" y="118" text-anchor="start" font-size="14" fill="#006960" font-weight="600">rst</text>
+    <text x="14.0" y="170" text-anchor="start" font-size="14" fill="#0056a4" font-weight="600">count[7:0]</text>
+    <text x="120.0" y="24" text-anchor="middle" font-size="12.5" fill="#13283e">5090</text>
+    <path d="M120.0 32V196" stroke="#6d8296" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="179.0" y="24" text-anchor="middle" font-size="12.5" fill="#13283e">5100</text>
+    <path d="M179.0 32V196" stroke="#c5d6df" stroke-width="1" stroke-dasharray="2 4"/>
+    <text x="238.0" y="24" text-anchor="middle" font-size="12.5" fill="#13283e">5110</text>
+    <path d="M238.0 32V196" stroke="#6d8296" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="297.0" y="24" text-anchor="middle" font-size="12.5" fill="#13283e">5120</text>
+    <path d="M297.0 32V196" stroke="#c5d6df" stroke-width="1" stroke-dasharray="2 4"/>
+    <text x="356.0" y="24" text-anchor="middle" font-size="12.5" fill="#13283e">5130</text>
+    <path d="M356.0 32V196" stroke="#6d8296" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="415.0" y="24" text-anchor="middle" font-size="12.5" fill="#13283e">5140</text>
+    <path d="M415.0 32V196" stroke="#c5d6df" stroke-width="1" stroke-dasharray="2 4"/>
+    <text x="474.0" y="24" text-anchor="middle" font-size="12.5" fill="#13283e">5150</text>
+    <path d="M474.0 32V196" stroke="#6d8296" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="533.0" y="24" text-anchor="middle" font-size="12.5" fill="#13283e">5160</text>
+    <path d="M533.0 32V196" stroke="#c5d6df" stroke-width="1" stroke-dasharray="2 4"/>
+    <text x="592.0" y="24" text-anchor="middle" font-size="12.5" fill="#13283e">5170</text>
+    <path d="M592.0 32V196" stroke="#6d8296" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="651.0" y="24" text-anchor="middle" font-size="12.5" fill="#13283e">5180</text>
+    <path d="M651.0 32V196" stroke="#c5d6df" stroke-width="1" stroke-dasharray="2 4"/>
+    <path d="M120.0 48H179.0V72H238.0V48H297.0V72H356.0V48H415.0V72H474.0V48H533.0V72H592.0V48H651.0V72" fill="none" stroke="#13283e" stroke-width="2.4"/>
+    <path d="M120.0 124H533.0V100H651.0" fill="none" stroke="#006960" stroke-width="2.4"/>
+    <path d="M120.0 165L125.0 152H233.0L238.0 165L233.0 178H125.0Z" fill="#e7f0fa" stroke="#0056a4" stroke-width="2"/>
+    <text x="179.0" y="170" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">254</text>
+    <path d="M238.0 165L243.0 152H351.0L356.0 165L351.0 178H243.0Z" fill="#e7f0fa" stroke="#0056a4" stroke-width="2"/>
+    <text x="297.0" y="170" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">255</text>
+    <path d="M356.0 165L361.0 152H469.0L474.0 165L469.0 178H361.0Z" fill="#e7f0fa" stroke="#0056a4" stroke-width="2"/>
+    <text x="415.0" y="170" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">0</text>
+    <path d="M474.0 165L479.0 152H587.0L592.0 165L587.0 178H479.0Z" fill="#e7f0fa" stroke="#0056a4" stroke-width="2"/>
+    <text x="533.0" y="170" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">1</text>
+    <path d="M592.0 165L597.0 152H646.0L651.0 165L646.0 178H597.0Z" fill="#e7f0fa" stroke="#0056a4" stroke-width="2"/>
+    <text x="621.5" y="170" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">0</text>
+    <text x="356.0" y="214" text-anchor="middle" font-size="13" fill="#0056a4" font-weight="600">5130: rollover</text>
+    <text x="533.0" y="214" text-anchor="middle" font-size="13" fill="#006960" font-weight="600">5160: reset rises</text>
+    <text x="651.0" y="232" text-anchor="end" font-size="13" fill="#0056a4" font-weight="600">5170: register clears</text>
+  </g>
+</svg>

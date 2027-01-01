@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="336" viewBox="0 0 720 336" role="img" aria-labelledby="t-gcd-ratio d-gcd-ratio">
+<title id="t-gcd-ratio">GCD on SKY130HD compared with ASAP7</title>
+<desc id="d-gcd-ratio">Ratios on a logarithmic scale. The flip-flop count is equal. The die area differs by 87 times.</desc>
+<rect width="720" height="336" fill="#fff"/>
+<g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+<text x="20.0" y="18.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">SKY130HD value divided by ASAP7 value</text>
+<path d="M230.0 30.0L230.0 300.0" stroke="#d5e0e7" stroke-width="1"/>
+<text x="230.0" y="318.0" text-anchor="middle" font-size="12" fill="#4a6076">1×</text>
+<path d="M440.0 30.0L440.0 300.0" stroke="#d5e0e7" stroke-width="1"/>
+<text x="440.0" y="318.0" text-anchor="middle" font-size="12" fill="#4a6076">10×</text>
+<path d="M650.0 30.0L650.0 300.0" stroke="#d5e0e7" stroke-width="1"/>
+<text x="650.0" y="318.0" text-anchor="middle" font-size="12" fill="#4a6076">100×</text>
+<text x="220.0" y="51.0" text-anchor="end" font-size="13" fill="#13283e">Flip-flops</text>
+<rect x="230.0" y="36.0" width="1.0" height="21.0" rx="2" fill="#0056a4"/>
+<text x="238.0" y="51.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">1.0×</text>
+<text x="220.0" y="84.0" text-anchor="end" font-size="13" fill="#13283e">Repair buffers</text>
+<rect x="230.0" y="69.0" width="12.0" height="21.0" rx="2" fill="#0056a4"/>
+<text x="250.0" y="84.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">1.1×</text>
+<text x="220.0" y="117.0" text-anchor="end" font-size="13" fill="#13283e">Clock target, period</text>
+<rect x="230.0" y="102.0" width="115.5" height="21.0" rx="2" fill="#0056a4"/>
+<text x="353.5" y="117.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">3.5×</text>
+<text x="220.0" y="150.0" text-anchor="end" font-size="13" fill="#13283e">Shortest period</text>
+<rect x="230.0" y="135.0" width="178.5" height="21.0" rx="2" fill="#0056a4"/>
+<text x="416.5" y="150.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">7.1×</text>
+<text x="220.0" y="183.0" text-anchor="end" font-size="13" fill="#13283e">Wire length</text>
+<rect x="230.0" y="168.0" width="183.3" height="21.0" rx="2" fill="#0056a4"/>
+<text x="421.3" y="183.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">7.5×</text>
+<text x="220.0" y="216.0" text-anchor="end" font-size="13" fill="#13283e">Power at target</text>
+<rect x="230.0" y="201.0" width="189.4" height="21.0" rx="2" fill="#0056a4"/>
+<text x="427.4" y="216.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">8.0×</text>
+<text x="220.0" y="249.0" text-anchor="end" font-size="13" fill="#13283e">Energy per cycle</text>
+<rect x="230.0" y="234.0" width="304.9" height="21.0" rx="2" fill="#0056a4"/>
+<text x="542.9" y="249.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">28×</text>
+<text x="220.0" y="282.0" text-anchor="end" font-size="13" fill="#13283e">Die area</text>
+<rect x="230.0" y="267.0" width="407.2" height="21.0" rx="2" fill="#0056a4"/>
+<text x="645.2" y="282.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">87×</text>
+</g>
+</svg>

@@ -13,6 +13,47 @@ The 3.2.0 labs use the same synchronous 8-bit counter RTL at a 20 ns target on S
 | [03](labs/03-asap7/README.md) | KLayout read both GCD streams and verified one nonempty top named `gcd` in each. SKY130HD measured 80.040 × 81.600 µm with 73 cell definitions. ASAP7 measured 8.694 × 8.640 µm with 52. |
 | [04](labs/04-sky130/README.md) | OpenLane 2.3.10 completed the Classic flow with explicit SDC files. Magic DRC, KLayout DRC, routing errors, antenna violations and LVS errors were all zero. Both setup and hold TNS were zero. |
 
+### Inverter waveforms and GCD simulation
+
+The [waveform runner](labs/02-inverter/waveforms.py) and its twelve decks were added after the 3.2.0 release. One local run on 1 January 2027 used Ngspice 42 and the SKY130A models. All twelve decks completed. VM was 0.8698 V, tPHL and tPLH were 47.1 and 55.6 ps, and energy was 37.7 fJ per cycle, in agreement with the characterization below. The noise deck printed four conductance warnings.
+
+The [inverter layout](labs/02-inverter/layout.py) gave zero Magic DRC errors and a unique Netgen match. With extracted capacitance, tPHL rose from 47.1 to 50.0 ps and tPLH from 55.6 to 58.9 ps. Netgen rejected an open, a short and a 2% width error. DRC alone passed the short and the width error. This run used Magic 8.3.465 and included no wire resistance.
+
+The [NAND lab](labs/05-nand/README.md) was run locally on 1 January 2027 with Ngspice 42 and Magic 8.3.465. The truth table was correct. Switching voltages were 0.820, 0.826 and 0.911 V. The layout gave zero Magic DRC errors and a Netgen match with 4 devices and 6 nets. Extracted capacitance slowed input a from 41.9 to 45.4 ps (tPHL) and from 67.7 to 73.5 ps (tPLH). Exchanged inputs, an open, a short and a 2% width error all passed DRC and were rejected by LVS.
+
+The [counter LVS program](labs/04-sky130/lvs.py) matched the routed counter with 44 devices and 43 nets on each side. It rejected a netlist with two exchanged flip-flop inputs. Library cells were compared as blocks, not transistor by transistor.
+
+The [GCD testbench](labs/03-asap7/gcd_tb.sv) passed five requests against the OpenROAD Flow Scripts RTL in Icarus Verilog. With a deliberately broken comparator it stopped with an error, as intended.
+
+### Analysis programs
+
+These programs were run locally on 1 January 2027.
+
+| Program | Evidence |
+| --- | --- |
+| [Counter analysis](labs/01-counter/analyze.py) | 510 bit changes in 256 cycles. For 4, 8, 16 and 32 bits, Yosys 0.33 gave 3, 5, 7 and 9 logic levels and Yosys 0.67 gave 3, 7, 15 and 31. The supplied testbench caught 9 of 10 planted faults. |
+| [Inverter design](labs/02-inverter/analyze.py) | Lowest fan-out-of-4 delay of 59.2 ps at a 1.5 µm PMOS. Four stages drove 256 inverters in 226 ps. |
+| [GCD comparison](labs/03-asap7/compare.py) | Read the saved 3.2.0 reports. Setup slack was −1341 ps on SKY130HD and −34.6 ps on ASAP7, so neither build met its clock target. |
+| [Timing and power](labs/timing.py) | Run with OpenROAD on the saved 3.2.0 counters. Standalone OpenSTA gave the same typical SKY130 slacks and power. The SKY130 slacks agreed with `metrics.json` at the three nominal-wire corners. Shortest register-to-register periods were 1361 ps (SKY130, typical) and 324 ps (ASAP7, TT). |
+| [NAND experiments](labs/05-nand/nand.py) | Logical effort 1.13 and parasitic delay 1.26 for input a. Five corners completed. |
+
+The ASAP7 flow reports use the FF library at 0.77 V by default. OpenLane reports power for the fast 1.95 V corner.
+
+### Inverter characterization
+
+The [characterization script](labs/02-inverter/characterize.py) was added after the 3.2.0 release. One local run on 1 January 2027 used Ngspice 42 and the SKY130A models. All 53 conditions and 30 mismatch samples passed the script's completeness checks.
+
+| Measurement at TT, 1.8 V, 27 °C, 10 fF | Result |
+| --- | ---: |
+| Switching voltage, 1 mV sweep | 0.869826 V |
+| Noise margins, low / high | 0.676 / 0.768 V |
+| Delay, output falling / rising | 47.11 / 55.56 ps |
+| Energy per cycle | 37.71 fJ |
+| Low-frequency gain | 22.06 dB |
+| −3 dB bandwidth / dominant pole | 478.4 / 479.5 MHz |
+
+Mean delay across the 45 PVT combinations ranged from 43.2 (FF, 1.8 V, −40 °C) to 79.6 (SS, 1.62 V, −40 °C) ps. Ngspice reset source and drain conductance during the nominal noise analysis and logged 4 warnings. Sensitivity analysis failed with fatal model errors and is not part of the script. No layout parasitics were included.
+
 ### Two counter layouts
 
 | Check | SKY130A HD | ASAP7 RVT |
@@ -35,7 +76,9 @@ Both outputs are teaching blocks. No pad ring, provider precheck or fabrication 
 
 ### Reproduce the labs
 
-Run `./tests/test_eda.py` for nine offline tests. Optional tests can skip when their tools or host are unavailable. Run `make -C labs all`, `make -C labs gcd` and `make -C labs asap7-drc` with `--all` active. The reference runs used separate host and isolated Ubuntu environments for these targets. The installed tool profiles were checked independently. A combined full-suite install on a single new machine was not repeated.
+Run `./tests/test_eda.py` for the offline suite. The expanded suite covers incomplete OSS CAD Suite installations, switching prefixes, invalid SKY130 metrics, stalled or unknown GCD handshakes and counter fault scoring. Optional tests can skip when their tools or host are unavailable. The handoff tests use small metric fixtures. The GCD tests use a local stub to exercise the handshake without downloading ORFS.
+
+Run `make -C labs all`, `make -C labs gcd` and `make -C labs asap7-drc` with `--all` active. The reference runs used separate host and isolated Ubuntu environments for these targets. The installed tool profiles were checked independently. A combined full-suite install on a single new machine was not repeated.
 
 New installations report each installed tool by name. The tests check that failed and reused components do not print success. A real fresh SKY130 install printed both variant names, and the repeat run reported reuse.
 

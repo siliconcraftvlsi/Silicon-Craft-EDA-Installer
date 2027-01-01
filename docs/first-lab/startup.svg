@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="392" viewBox="0 0 610 392" role="img" aria-labelledby="title desc">
+  <title id="title">Counter startup waveform, 0 to 40 ns</title>
+  <desc id="desc">Icarus counter.vcd at a 10 ns clock period. The bus starts unknown. The first rising edge samples reset at 5 ns. At 10 ns reset falls. The register counts one at 15 ns, two at 25 ns and three at 35 ns.</desc>
+  <rect width="610" height="392" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#13283e">
+    <rect x="185" y="40" width="55" height="307" fill="#e7f4f0"/>
+    <rect x="295" y="40" width="55" height="307" fill="#edf4ff"/>
+    <g font-weight="bold">
+      <text x="12" y="28">Time (ns)</text>
+      <text x="12" y="77" fill="#142f48">clk</text>
+      <text x="12" y="139" fill="#006354">rst</text>
+      <text x="12" y="201" fill="#0056a4">count[7:0]</text>
+      <text x="12" y="263" fill="#0056a4">count[0]</text>
+      <text x="12" y="325" fill="#0056a4">count[1]</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="130" y="28">0</text>
+      <path d="M130 38V349" stroke="#afbeca" stroke-width="1.5" stroke-dasharray="2 5"/>
+      <text x="185" y="28">5</text>
+      <path d="M185 38V349" stroke="#69819b" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="240" y="28">10</text>
+      <path d="M240 38V349" stroke="#afbeca" stroke-width="1.5" stroke-dasharray="2 5"/>
+      <text x="295" y="28">15</text>
+      <path d="M295 38V349" stroke="#69819b" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="350" y="28">20</text>
+      <path d="M350 38V349" stroke="#afbeca" stroke-width="1.5" stroke-dasharray="2 5"/>
+      <text x="405" y="28">25</text>
+      <path d="M405 38V349" stroke="#69819b" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="460" y="28">30</text>
+      <path d="M460 38V349" stroke="#afbeca" stroke-width="1.5" stroke-dasharray="2 5"/>
+      <text x="515" y="28">35</text>
+      <path d="M515 38V349" stroke="#69819b" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="570" y="28">40</text>
+      <path d="M570 38V349" stroke="#afbeca" stroke-width="1.5" stroke-dasharray="2 5"/>
+    </g>
+    <path d="M130 85H185V53H240V85H295V53H350V85H405V53H460V85H515V53H570V85H570" stroke="#142f48" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M130 115H240V147H570" stroke="#006354" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M130 193L135 176H180L185 193L180 210H135Z" stroke="#667788" fill="#e8edf1" stroke-width="2.5"/>
+    <text x="157.5" y="201" text-anchor="middle" font-weight="bold">X</text>
+    <path d="M185 193L190 176H290L295 193L290 210H190Z" stroke="#0056a4" fill="#e0f0ff" stroke-width="2.5"/>
+    <text x="240" y="201" text-anchor="middle" font-weight="bold">0</text>
+    <path d="M295 193L300 176H400L405 193L400 210H300Z" stroke="#0056a4" fill="#e0f0ff" stroke-width="2.5"/>
+    <text x="350" y="201" text-anchor="middle" font-weight="bold">1</text>
+    <path d="M405 193L410 176H510L515 193L510 210H410Z" stroke="#0056a4" fill="#e0f0ff" stroke-width="2.5"/>
+    <text x="460" y="201" text-anchor="middle" font-weight="bold">2</text>
+    <path d="M515 193L520 176H565L570 193L565 210H520Z" stroke="#0056a4" fill="#e0f0ff" stroke-width="2.5"/>
+    <text x="542.5" y="201" text-anchor="middle" font-weight="bold">3</text>
+    <rect x="130" y="239" width="55" height="32" fill="#e8edf1"/>
+    <text x="157" y="262" text-anchor="middle">X</text>
+    <path d="M185 271H295V239H405V271H515V239H570" stroke="#0056a4" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+    <rect x="130" y="301" width="55" height="32" fill="#e8edf1"/>
+    <text x="157" y="324" text-anchor="middle">X</text>
+    <path d="M185 333H295V333H405V301H515V301H570" stroke="#0056a4" fill="none" stroke-width="3.2" stroke-linejoin="round"/>
+    <g font-size="20" font-weight="bold">
+      <text x="14" y="378" fill="#006354">5 ns · reset sampled</text>
+      <text x="295" y="378" fill="#0056a4">15 ns · first increment</text>
+    </g>
+  </g>
+</svg>

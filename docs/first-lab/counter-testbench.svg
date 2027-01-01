@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" role="img" aria-labelledby="title desc">
+  <title id="title">Testbench around the counter</title>
+  <desc id="desc">Inside counter_tb, a clock generator and a reset stimulus drive the counter. A checker compares the count with an expected value on falling edges and reports pass or fail. The trace option writes counter.vcd.</desc>
+  <rect width="720" height="236" fill="#fff"/>
+  <g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+    <rect x="8" y="26" width="560" height="200" rx="6" fill="#f1f5f8" stroke="#4a6076" stroke-width="1.3" stroke-dasharray="6 4"/>
+    <text x="20" y="18" text-anchor="start" font-size="13" fill="#4a6076" font-weight="600">counter_tb.sv (simulation only)</text>
+    <rect x="28" y="48" width="132" height="50" rx="4" fill="#e6f3f1" stroke="#006960" stroke-width="1.6"/>
+    <text x="94.0" y="68.8" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">Clock generator</text>
+    <text x="94.0" y="87.0" text-anchor="middle" font-size="12.5" fill="#4a6076">toggles every 5 ns</text>
+    <rect x="28" y="142" width="132" height="50" rx="4" fill="#e6f3f1" stroke="#006960" stroke-width="1.6"/>
+    <text x="94.0" y="162.8" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">Reset stimulus</text>
+    <text x="94.0" y="181.0" text-anchor="middle" font-size="12.5" fill="#4a6076">1, 0, then 1</text>
+    <rect x="246" y="82" width="120" height="76" rx="4" fill="#e7f0fa" stroke="#0056a4" stroke-width="1.6"/>
+    <text x="306.0" y="115.8" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">counter.v</text>
+    <text x="306.0" y="134.0" text-anchor="middle" font-size="12.5" fill="#4a6076">design under test</text>
+    <rect x="440" y="82" width="112" height="76" rx="4" fill="#fbeee7" stroke="#a23905" stroke-width="1.6"/>
+    <text x="496.0" y="116.1" text-anchor="middle" font-size="13" fill="#13283e" font-weight="600">check_count</text>
+    <text x="496.0" y="133.0" text-anchor="middle" font-size="11.5" fill="#4a6076">actual = expected?</text>
+    <path d="M160 73 L203 73 L203 104 L246 104" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="246,104 239,99.8 239,108.2" fill="#13283e"/>
+    <text x="207" y="66" text-anchor="middle" font-size="13" fill="#13283e" font-weight="600">clk</text>
+    <path d="M160 167 L203 167 L203 136 L246 136" fill="none" stroke="#006960" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="246,136 239,131.8 239,140.2" fill="#006960"/>
+    <text x="207" y="184" text-anchor="middle" font-size="13" fill="#006960" font-weight="600">rst</text>
+    <path d="M366 120 L440 120" fill="none" stroke="#0056a4" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="440,120 433,115.8 433,124.2" fill="#0056a4"/>
+    <path d="M399 126L407 114" stroke="#0056a4" stroke-width="1.5"/>
+    <text x="404" y="111" text-anchor="middle" font-size="11.5" fill="#0056a4">8</text>
+    <text x="412" y="143" text-anchor="middle" font-size="13" fill="#0056a4" font-weight="600">count</text>
+    <path d="M552 104 L604 104 L604 70 L620 70" fill="none" stroke="#006960" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="620,70 613,65.8 613,74.2" fill="#006960"/>
+    <text x="626" y="75" text-anchor="start" font-size="14" fill="#006960" font-weight="600">PASS</text>
+    <path d="M552 136 L604 136 L604 128 L620 128" fill="none" stroke="#a23905" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="620,128 613,123.8 613,132.2" fill="#a23905"/>
+    <text x="626" y="126" text-anchor="start" font-size="13" fill="#a23905" font-weight="600">FATAL + time</text>
+    <text x="626" y="142" text-anchor="start" font-size="12.5" fill="#4a6076">and values</text>
+    <circle cx="384" cy="120" r="3.6" fill="#0056a4"/>
+    <path d="M384 120 L384 203 L620 203" fill="none" stroke="#4a6076" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
+    <polygon points="620,203 613,198.8 613,207.2" fill="#4a6076"/>
+    <text x="626" y="201" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">counter.vcd</text>
+    <text x="626" y="217" text-anchor="start" font-size="12.5" fill="#4a6076">with +trace</text>
+  </g>
+</svg>

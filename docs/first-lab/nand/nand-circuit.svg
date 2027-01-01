@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="396" viewBox="0 0 720 396" role="img" aria-labelledby="t-nand-circuit d-nand-circuit">
+<title id="t-nand-circuit">Two-input NAND gate as a symbol and as transistors</title>
+<desc id="d-nand-circuit">Two PMOS transistors in parallel pull the output up. Two NMOS transistors in series pull it down.</desc>
+<rect width="720" height="396" fill="#fff"/>
+<g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+<text x="110.0" y="20.0" text-anchor="middle" font-size="15" fill="#13283e" font-weight="600">Symbol</text>
+<path d="M70 150h46a40 40 0 0 1 0 80h-46z" fill="#eef3f8" stroke="#13283e" stroke-width="2.4"/><circle cx="162" cy="190" r="6" fill="#fff" stroke="#13283e" stroke-width="2.4"/>
+<path d="M36.0 170.0L70.0 170.0" fill="none" stroke="#0056a4" stroke-width="2.6"/>
+<path d="M36.0 210.0L70.0 210.0" fill="none" stroke="#c98a00" stroke-width="2.6"/>
+<path d="M168.0 190.0L196.0 190.0" fill="none" stroke="#a23905" stroke-width="2.6"/>
+<text x="30.0" y="175.0" text-anchor="end" font-size="15" fill="#0056a4" font-weight="600">a</text>
+<text x="30.0" y="215.0" text-anchor="end" font-size="15" fill="#c98a00" font-weight="600">b</text>
+<text x="202.0" y="195.0" text-anchor="start" font-size="15" fill="#a23905" font-weight="600">out</text>
+<text x="112.0" y="264.0" text-anchor="middle" font-size="13" fill="#13283e">out = NOT (a AND b)</text>
+<text x="500.0" y="20.0" text-anchor="middle" font-size="15" fill="#13283e" font-weight="600">Transistors</text>
+<path d="M370.0 44.0L610.0 44.0" fill="none" stroke="#7a4fb5" stroke-width="4"/>
+<path d="M370.0 372.0L610.0 372.0" fill="none" stroke="#2f7d5b" stroke-width="4"/>
+<path d="M430.0 44.0L430.0 90.0" fill="none" stroke="#7a4fb5" stroke-width="2.6"/>
+<circle cx="430" cy="44" r="4.2" fill="#7a4fb5"/>
+<path d="M562.0 44.0L562.0 90.0" fill="none" stroke="#7a4fb5" stroke-width="2.6"/>
+<circle cx="562" cy="44" r="4.2" fill="#7a4fb5"/>
+<path d="M430.0 130.0L430.0 180.0L630.0 180.0" fill="none" stroke="#a23905" stroke-width="2.6"/>
+<path d="M562.0 130.0L562.0 180.0" fill="none" stroke="#a23905" stroke-width="2.6"/>
+<path d="M495.0 180.0L495.0 216.0" fill="none" stroke="#a23905" stroke-width="2.6"/>
+<circle cx="495" cy="180" r="4.2" fill="#a23905"/>
+<circle cx="562" cy="180" r="4.2" fill="#a23905"/>
+<path d="M495.0 256.0L495.0 292.0" fill="none" stroke="#5b6b7a" stroke-width="2.6"/>
+<path d="M495.0 332.0L495.0 372.0" fill="none" stroke="#2f7d5b" stroke-width="2.6"/>
+<circle cx="495" cy="372" r="4.2" fill="#2f7d5b"/>
+<path d="M320.0 110.0L386.0 110.0" fill="none" stroke="#0056a4" stroke-width="2.6"/>
+<path d="M344.0 110.0L344.0 312.0L463.0 312.0" fill="none" stroke="#0056a4" stroke-width="2.6"/>
+<circle cx="344" cy="110" r="4.2" fill="#0056a4"/>
+<path d="M320.0 236.0L463.0 236.0" fill="none" stroke="#c98a00" stroke-width="2.6"/>
+<path d="M372.0 236.0L372.0 152.0L512.0 152.0L512.0 110.0L518.0 110.0" fill="none" stroke="#c98a00" stroke-width="2.6"/>
+<circle cx="372" cy="236" r="4.2" fill="#c98a00"/>
+<path d="M410.0 82.0L410.0 138.0" stroke="#13283e" stroke-width="4" stroke-dasharray=""/>
+<path d="M398.0 87.0L398.0 133.0" stroke="#0056a4" stroke-width="4" stroke-dasharray=""/>
+<circle cx="391" cy="110" r="5" fill="#fff" stroke="#0056a4" stroke-width="2.2"/>
+<path d="M410.0 90.0L430.0 90.0" fill="none" stroke="#7a4fb5" stroke-width="2.6"/>
+<path d="M410.0 130.0L430.0 130.0" fill="none" stroke="#a23905" stroke-width="2.6"/>
+<text x="438.0" y="109.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">Xpa</text>
+<text x="438.0" y="125.0" text-anchor="start" font-size="12" fill="#13283e">W 2 µm</text>
+<path d="M542.0 82.0L542.0 138.0" stroke="#13283e" stroke-width="4" stroke-dasharray=""/>
+<path d="M530.0 87.0L530.0 133.0" stroke="#c98a00" stroke-width="4" stroke-dasharray=""/>
+<circle cx="523" cy="110" r="5" fill="#fff" stroke="#c98a00" stroke-width="2.2"/>
+<path d="M542.0 90.0L562.0 90.0" fill="none" stroke="#7a4fb5" stroke-width="2.6"/>
+<path d="M542.0 130.0L562.0 130.0" fill="none" stroke="#a23905" stroke-width="2.6"/>
+<text x="570.0" y="109.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">Xpb</text>
+<text x="570.0" y="125.0" text-anchor="start" font-size="12" fill="#13283e">W 2 µm</text>
+<path d="M475.0 208.0L475.0 264.0" stroke="#13283e" stroke-width="4" stroke-dasharray=""/>
+<path d="M463.0 213.0L463.0 259.0" stroke="#c98a00" stroke-width="4" stroke-dasharray=""/>
+<path d="M475.0 216.0L495.0 216.0" fill="none" stroke="#a23905" stroke-width="2.6"/>
+<path d="M475.0 256.0L495.0 256.0" fill="none" stroke="#5b6b7a" stroke-width="2.6"/>
+<text x="503.0" y="235.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">Xnb</text>
+<text x="503.0" y="251.0" text-anchor="start" font-size="12" fill="#13283e">W 2 µm</text>
+<path d="M475.0 284.0L475.0 340.0" stroke="#13283e" stroke-width="4" stroke-dasharray=""/>
+<path d="M463.0 289.0L463.0 335.0" stroke="#0056a4" stroke-width="4" stroke-dasharray=""/>
+<path d="M475.0 292.0L495.0 292.0" fill="none" stroke="#5b6b7a" stroke-width="2.6"/>
+<path d="M475.0 332.0L495.0 332.0" fill="none" stroke="#2f7d5b" stroke-width="2.6"/>
+<text x="503.0" y="311.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">Xna</text>
+<text x="503.0" y="327.0" text-anchor="start" font-size="12" fill="#13283e">W 2 µm</text>
+<text x="314.0" y="115.0" text-anchor="end" font-size="15" fill="#0056a4" font-weight="600">a</text>
+<text x="314.0" y="241.0" text-anchor="end" font-size="15" fill="#c98a00" font-weight="600">b</text>
+<text x="636.0" y="185.0" text-anchor="start" font-size="15" fill="#a23905" font-weight="600">out</text>
+<text x="364.0" y="49.0" text-anchor="end" font-size="15" fill="#7a4fb5" font-weight="600">vdd</text>
+<text x="364.0" y="377.0" text-anchor="end" font-size="15" fill="#2f7d5b" font-weight="600">gnd</text>
+<text x="487.0" y="279.0" text-anchor="end" font-size="13" fill="#5b6b7a" font-weight="600">mid</text>
+<text x="652.0" y="100.0" text-anchor="start" font-size="12" fill="#13283e" font-weight="600">In parallel:</text>
+<text x="652.0" y="116.0" text-anchor="start" font-size="12" fill="#4a6076">either one</text>
+<text x="652.0" y="131.0" text-anchor="start" font-size="12" fill="#4a6076">pulls up</text>
+<text x="580.0" y="262.0" text-anchor="start" font-size="12" fill="#13283e" font-weight="600">In series: both must</text>
+<text x="580.0" y="278.0" text-anchor="start" font-size="12" fill="#4a6076">conduct to pull down</text>
+</g>
+</svg>

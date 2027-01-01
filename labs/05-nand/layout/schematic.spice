@@ -1,0 +1,7 @@
+* The circuit that the layout must match. Pin order: a b out vdd gnd
+.subckt nand2 a b out vdd gnd
+Xpa out a vdd vdd sky130_fd_pr__pfet_01v8 W=2 L=0.15
+Xpb out b vdd vdd sky130_fd_pr__pfet_01v8 W=2 L=0.15
+Xnb out b mid gnd sky130_fd_pr__nfet_01v8 W=2 L=0.15
+Xna mid a gnd gnd sky130_fd_pr__nfet_01v8 W=2 L=0.15
+.ends

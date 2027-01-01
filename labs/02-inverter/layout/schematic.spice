@@ -1,0 +1,5 @@
+* The circuit that the layout must match. Pin order: in out vdd gnd
+.subckt inverter in out vdd gnd
+Xp out in vdd vdd sky130_fd_pr__pfet_01v8 W=2 L=0.15
+Xn out in gnd gnd sky130_fd_pr__nfet_01v8 W=1 L=0.15
+.ends

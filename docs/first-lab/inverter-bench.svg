@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+  <title id="title">Circuit used to characterize the inverter</title>
+  <desc id="desc">A 1.8 volt source supplies the inverter and its current is measured. The input source provides a DC bias of 0.869827 volts, a one volt AC magnitude and a 0 to 1.8 volt pulse. The output drives a 10 femtofarad capacitor.</desc>
+  <rect width="720" height="300" fill="#fff"/>
+  <g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+    <circle cx="90" cy="170" r="22" fill="#fff" stroke="#13283e" stroke-width="1.8"/>
+    <text x="90" y="166" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">+</text>
+    <text x="90" y="184" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">−</text>
+    <path d="M90 148 L90 30 L330 30 L330 76" fill="none" stroke="#13283e" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M90 192 L90 252" fill="none" stroke="#13283e" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M76 252H104M81 257H99M86 262H94" stroke="#13283e" stroke-width="1.8" fill="none"/>
+    <text x="60" y="166" text-anchor="end" font-size="14" fill="#13283e" font-weight="600">Vdd</text>
+    <text x="60" y="183" text-anchor="end" font-size="12.5" fill="#4a6076">1.8 V</text>
+    <path d="M180 30 L214 30" fill="none" stroke="#a23905" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="214,30 207,25.8 207,34.2" fill="#a23905"/>
+    <text x="197" y="20" text-anchor="middle" font-size="12" fill="#a23905">i(Vdd) supply current</text>
+    <circle cx="205" cy="200" r="22" fill="#fff" stroke="#13283e" stroke-width="1.8"/>
+    <text x="205" y="196" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">+</text>
+    <text x="205" y="214" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">−</text>
+    <path d="M205 178 L205 130 L286 130" fill="none" stroke="#0056a4" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M205 222 L205 252" fill="none" stroke="#13283e" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M191 252H219M196 257H214M201 262H209" stroke="#13283e" stroke-width="1.8" fill="none"/>
+    <text x="176" y="196" text-anchor="end" font-size="14" fill="#0056a4" font-weight="600">Vin</text>
+    <path d="M286 76V184L380 130Z" fill="#e6f3f1" stroke="#006960" stroke-width="2"/><circle cx="388" cy="130" r="8" fill="#fff" stroke="#006960" stroke-width="2"/>
+    <text x="318" y="126" text-anchor="middle" font-size="12.5" fill="#13283e" font-weight="600">Xp, Xn</text>
+    <text x="318" y="142" text-anchor="middle" font-size="12" fill="#4a6076">inverter</text>
+    <path d="M330 76 L330 101" fill="none" stroke="#13283e" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M330 159 L330 252" fill="none" stroke="#13283e" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M316 252H344M321 257H339M326 262H334" stroke="#13283e" stroke-width="1.8" fill="none"/>
+    <path d="M396 130 L480 130" fill="none" stroke="#a23905" stroke-width="1.9" stroke-linejoin="round"/>
+    <circle cx="450" cy="130" r="3.6" fill="#a23905"/>
+    <text x="488" y="135" text-anchor="start" font-size="14" fill="#a23905" font-weight="600">out</text>
+    <text x="244" y="122" text-anchor="middle" font-size="14" fill="#0056a4" font-weight="600">in</text>
+    <path d="M450 130 L450 186" fill="none" stroke="#13283e" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M434 186H466M434 194H466" stroke="#13283e" stroke-width="2.4"/>
+    <path d="M450 194 L450 252" fill="none" stroke="#13283e" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M436 252H464M441 257H459M446 262H454" stroke="#13283e" stroke-width="1.8" fill="none"/>
+    <text x="474" y="195" text-anchor="start" font-size="13" fill="#13283e">Cl = 10 fF</text>
+    <rect x="548" y="34" width="164" height="180" rx="5" fill="#f1f5f8" stroke="#4a6076" stroke-width="1.2"/>
+    <text x="560" y="56" text-anchor="start" font-size="13.5" fill="#0056a4" font-weight="600">Vin settings</text>
+    <text x="560" y="80" text-anchor="start" font-size="12.5" fill="#13283e" font-weight="600">DC sweep</text>
+    <text x="560" y="97" text-anchor="start" font-size="12" fill="#4a6076">0 to 1.8 V, 1 mV</text>
+    <text x="560" y="124" text-anchor="start" font-size="12.5" fill="#13283e" font-weight="600">AC and noise</text>
+    <text x="560" y="141" text-anchor="start" font-size="12" fill="#4a6076">bias 0.869827 V, AC 1</text>
+    <text x="560" y="168" text-anchor="start" font-size="12.5" fill="#13283e" font-weight="600">Transient</text>
+    <text x="560" y="185" text-anchor="start" font-size="12" fill="#4a6076">0 to 1.8 V pulse</text>
+    <text x="560" y="201" text-anchor="start" font-size="12" fill="#4a6076">100 ps edges, 10 ns</text>
+  </g>
+</svg>

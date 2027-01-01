@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="426" viewBox="0 0 720 426" role="img" aria-labelledby="t-nand-layout d-nand-layout">
+<title id="t-nand-layout">NAND layout in four steps</title>
+<desc id="d-nand-layout">Two gates share their diffusions. The last panel marks the ports and the two transistor rows.</desc>
+<rect width="720" height="426" fill="#fff"/>
+<g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+<path d="M22.10 195.24L22.10 34.32L104.72 34.32L104.72 195.24Z" fill="#efe6c4" fill-opacity="1" stroke="#efe6c4" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M31.82 342.12L31.82 234.12L95.00 234.12L95.00 342.12Z" fill="#6fbf73" fill-opacity="0.72" stroke="#6fbf73" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M31.82 185.52L31.82 77.52L95.00 77.52L95.00 185.52Z" fill="#e5a55b" fill-opacity="0.72" stroke="#e5a55b" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M47.48 349.14L47.48 219.00L32.90 219.00L32.90 201.18L47.48 201.18L47.48 70.50L55.58 70.50L55.58 349.14ZM71.24 349.14L71.24 70.50L79.34 70.50L79.34 201.18L93.92 201.18L93.92 219.00L79.34 219.00L79.34 349.14Z" fill="#d5483f" fill-opacity="0.72" stroke="#d5483f" stroke-width="0.6" fill-rule="evenodd"/>
+<text x="63.1" y="20.0" text-anchor="middle" font-size="13" fill="#13283e" font-weight="600">1  Transistors</text>
+<path d="M150.10 195.24L150.10 34.32L232.72 34.32L232.72 195.24Z" fill="#efe6c4" fill-opacity="1" stroke="#efe6c4" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M159.82 342.12L159.82 234.12L223.00 234.12L223.00 342.12Z" fill="#6fbf73" fill-opacity="0.72" stroke="#6fbf73" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M159.82 185.52L159.82 77.52L223.00 77.52L223.00 185.52Z" fill="#e5a55b" fill-opacity="0.72" stroke="#e5a55b" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M159.82 59.70L159.82 44.04L223.00 44.04L223.00 59.70Z" fill="#6fbf73" fill-opacity="0.72" stroke="#6fbf73" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M159.82 375.60L159.82 359.94L223.00 359.94L223.00 375.60Z" fill="#e5a55b" fill-opacity="0.72" stroke="#e5a55b" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M175.48 349.14L175.48 219.00L160.90 219.00L160.90 201.18L175.48 201.18L175.48 70.50L183.58 70.50L183.58 349.14ZM199.24 349.14L199.24 70.50L207.34 70.50L207.34 201.18L221.92 201.18L221.92 219.00L207.34 219.00L207.34 349.14Z" fill="#d5483f" fill-opacity="0.72" stroke="#d5483f" stroke-width="0.6" fill-rule="evenodd"/>
+<text x="191.1" y="20.0" text-anchor="middle" font-size="13" fill="#13283e" font-weight="600">2  Body ties</text>
+<path d="M278.10 195.24L278.10 34.32L360.72 34.32L360.72 195.24Z" fill="#efe6c4" fill-opacity="1" stroke="#efe6c4" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M287.82 342.12L287.82 234.12L351.00 234.12L351.00 342.12Z" fill="#6fbf73" fill-opacity="0.72" stroke="#6fbf73" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M287.82 185.52L287.82 77.52L351.00 77.52L351.00 185.52Z" fill="#e5a55b" fill-opacity="0.72" stroke="#e5a55b" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M287.82 59.70L287.82 44.04L351.00 44.04L351.00 59.70Z" fill="#6fbf73" fill-opacity="0.72" stroke="#6fbf73" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M287.82 375.60L287.82 359.94L351.00 359.94L351.00 375.60Z" fill="#e5a55b" fill-opacity="0.72" stroke="#e5a55b" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M303.48 349.14L303.48 219.00L288.90 219.00L288.90 201.18L303.48 201.18L303.48 70.50L311.58 70.50L311.58 349.14ZM327.24 349.14L327.24 70.50L335.34 70.50L335.34 201.18L349.92 201.18L349.92 219.00L335.34 219.00L335.34 349.14Z" fill="#d5483f" fill-opacity="0.72" stroke="#d5483f" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M296.46 372.36L296.46 363.18L305.64 363.18L305.64 372.36ZM314.82 372.36L314.82 363.18L324.00 363.18L324.00 372.36ZM333.18 372.36L333.18 363.18L342.36 363.18L342.36 372.36ZM291.06 329.43L291.06 320.25L300.24 320.25L300.24 329.43ZM338.58 329.43L338.58 320.25L347.76 320.25L347.76 329.43ZM291.06 311.07L291.06 301.89L300.24 301.89L300.24 311.07ZM338.58 311.07L338.58 301.89L347.76 301.89L347.76 311.07ZM291.06 292.71L291.06 283.53L300.24 283.53L300.24 292.71ZM338.58 292.71L338.58 283.53L347.76 283.53L347.76 292.71ZM291.06 274.35L291.06 265.17L300.24 265.17L300.24 274.35ZM338.58 274.35L338.58 265.17L347.76 265.17L347.76 274.35ZM291.06 255.99L291.06 246.81L300.24 246.81L300.24 255.99ZM338.58 255.99L338.58 246.81L347.76 246.81L347.76 255.99ZM291.60 214.68L291.60 205.50L300.78 205.50L300.78 214.68ZM338.04 214.68L338.04 205.50L347.22 205.50L347.22 214.68ZM291.06 172.83L291.06 163.65L300.24 163.65L300.24 172.83ZM314.82 172.83L314.82 163.65L324.00 163.65L324.00 172.83ZM338.58 172.83L338.58 163.65L347.76 163.65L347.76 172.83ZM291.06 154.47L291.06 145.29L300.24 145.29L300.24 154.47ZM314.82 154.47L314.82 145.29L324.00 145.29L324.00 154.47ZM338.58 154.47L338.58 145.29L347.76 145.29L347.76 154.47ZM291.06 136.11L291.06 126.93L300.24 126.93L300.24 136.11ZM314.82 136.11L314.82 126.93L324.00 126.93L324.00 136.11ZM338.58 136.11L338.58 126.93L347.76 126.93L347.76 136.11ZM291.06 117.75L291.06 108.57L300.24 108.57L300.24 117.75ZM314.82 117.75L314.82 108.57L324.00 108.57L324.00 117.75ZM338.58 117.75L338.58 108.57L347.76 108.57L347.76 117.75ZM291.06 99.39L291.06 90.21L300.24 90.21L300.24 99.39ZM314.82 99.39L314.82 90.21L324.00 90.21L324.00 99.39ZM338.58 99.39L338.58 90.21L347.76 90.21L347.76 99.39ZM296.46 56.46L296.46 47.28L305.64 47.28L305.64 56.46ZM314.82 56.46L314.82 47.28L324.00 47.28L324.00 56.46ZM333.18 56.46L333.18 47.28L342.36 47.28L342.36 56.46Z" fill="#1b1b1b" fill-opacity="1" stroke="#1b1b1b" stroke-width="0.6" fill-rule="evenodd"/>
+<text x="319.1" y="20.0" text-anchor="middle" font-size="13" fill="#13283e" font-weight="600">3  Contacts</text>
+<path d="M480.10 195.24L480.10 34.32L562.72 34.32L562.72 195.24Z" fill="#efe6c4" fill-opacity="1" stroke="#efe6c4" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M489.82 342.12L489.82 234.12L553.00 234.12L553.00 342.12Z" fill="#6fbf73" fill-opacity="0.72" stroke="#6fbf73" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M489.82 185.52L489.82 77.52L553.00 77.52L553.00 185.52Z" fill="#e5a55b" fill-opacity="0.72" stroke="#e5a55b" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M489.82 59.70L489.82 44.04L553.00 44.04L553.00 59.70Z" fill="#6fbf73" fill-opacity="0.72" stroke="#6fbf73" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M489.82 375.60L489.82 359.94L553.00 359.94L553.00 375.60Z" fill="#e5a55b" fill-opacity="0.72" stroke="#e5a55b" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M505.48 349.14L505.48 219.00L490.90 219.00L490.90 201.18L505.48 201.18L505.48 70.50L513.58 70.50L513.58 349.14ZM529.24 349.14L529.24 70.50L537.34 70.50L537.34 201.18L551.92 201.18L551.92 219.00L537.34 219.00L537.34 349.14Z" fill="#d5483f" fill-opacity="0.72" stroke="#d5483f" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M498.46 372.36L498.46 363.18L507.64 363.18L507.64 372.36ZM516.82 372.36L516.82 363.18L526.00 363.18L526.00 372.36ZM535.18 372.36L535.18 363.18L544.36 363.18L544.36 372.36ZM493.06 329.43L493.06 320.25L502.24 320.25L502.24 329.43ZM540.58 329.43L540.58 320.25L549.76 320.25L549.76 329.43ZM493.06 311.07L493.06 301.89L502.24 301.89L502.24 311.07ZM540.58 311.07L540.58 301.89L549.76 301.89L549.76 311.07ZM493.06 292.71L493.06 283.53L502.24 283.53L502.24 292.71ZM540.58 292.71L540.58 283.53L549.76 283.53L549.76 292.71ZM493.06 274.35L493.06 265.17L502.24 265.17L502.24 274.35ZM540.58 274.35L540.58 265.17L549.76 265.17L549.76 274.35ZM493.06 255.99L493.06 246.81L502.24 246.81L502.24 255.99ZM540.58 255.99L540.58 246.81L549.76 246.81L549.76 255.99ZM493.60 214.68L493.60 205.50L502.78 205.50L502.78 214.68ZM540.04 214.68L540.04 205.50L549.22 205.50L549.22 214.68ZM493.06 172.83L493.06 163.65L502.24 163.65L502.24 172.83ZM516.82 172.83L516.82 163.65L526.00 163.65L526.00 172.83ZM540.58 172.83L540.58 163.65L549.76 163.65L549.76 172.83ZM493.06 154.47L493.06 145.29L502.24 145.29L502.24 154.47ZM516.82 154.47L516.82 145.29L526.00 145.29L526.00 154.47ZM540.58 154.47L540.58 145.29L549.76 145.29L549.76 154.47ZM493.06 136.11L493.06 126.93L502.24 126.93L502.24 136.11ZM516.82 136.11L516.82 126.93L526.00 126.93L526.00 136.11ZM540.58 136.11L540.58 126.93L549.76 126.93L549.76 136.11ZM493.06 117.75L493.06 108.57L502.24 108.57L502.24 117.75ZM516.82 117.75L516.82 108.57L526.00 108.57L526.00 117.75ZM540.58 117.75L540.58 108.57L549.76 108.57L549.76 117.75ZM493.06 99.39L493.06 90.21L502.24 90.21L502.24 99.39ZM516.82 99.39L516.82 90.21L526.00 90.21L526.00 99.39ZM540.58 99.39L540.58 90.21L549.76 90.21L549.76 99.39ZM498.46 56.46L498.46 47.28L507.64 47.28L507.64 56.46ZM516.82 56.46L516.82 47.28L526.00 47.28L526.00 56.46ZM535.18 56.46L535.18 47.28L544.36 47.28L544.36 56.46Z" fill="#1b1b1b" fill-opacity="1" stroke="#1b1b1b" stroke-width="0.6" fill-rule="evenodd"/>
+<path d="M489.82 372.36L489.82 363.18L493.06 363.18L493.06 235.20L502.24 235.20L502.24 363.18L553.00 363.18L553.00 372.36ZM475.78 214.68L475.78 205.50L507.64 205.50L507.64 214.68ZM535.18 214.68L535.18 205.50L567.04 205.50L567.04 214.68ZM540.58 341.04L540.58 237.90L516.82 237.90L516.82 78.60L526.00 78.60L526.00 228.72L549.76 228.72L549.76 341.04ZM493.06 184.44L493.06 56.46L489.82 56.46L489.82 47.28L553.00 47.28L553.00 56.46L549.76 56.46L549.76 184.44L540.58 184.44L540.58 56.46L502.24 56.46L502.24 184.44Z" fill="#8f79c6" fill-opacity="0.72" stroke="#8f79c6" stroke-width="0.6" fill-rule="evenodd"/>
+<text x="521.1" y="20.0" text-anchor="middle" font-size="13" fill="#13283e" font-weight="600">4  Wires and ports</text>
+<path d="M489.8 51.9L466.6 51.9" stroke="#4a6076" stroke-width="1.2" stroke-dasharray=""/>
+<text x="462.6" y="55.9" text-anchor="end" font-size="13" fill="#13283e" font-weight="600">vdd</text>
+<path d="M489.8 367.8L466.6 367.8" stroke="#4a6076" stroke-width="1.2" stroke-dasharray=""/>
+<text x="462.6" y="371.8" text-anchor="end" font-size="13" fill="#13283e" font-weight="600">gnd</text>
+<path d="M475.8 210.1L466.6 210.1" stroke="#4a6076" stroke-width="1.2" stroke-dasharray=""/>
+<text x="462.6" y="214.1" text-anchor="end" font-size="13" fill="#0056a4" font-weight="600">a</text>
+<path d="M567.0 210.1L575.7 210.1" stroke="#4a6076" stroke-width="1.2" stroke-dasharray=""/>
+<text x="579.7" y="214.1" text-anchor="start" font-size="13" fill="#c98a00" font-weight="600">b</text>
+<path d="M549.8 234.1L575.7 234.1" stroke="#4a6076" stroke-width="1.2" stroke-dasharray=""/>
+<text x="579.7" y="238.1" text-anchor="start" font-size="13" fill="#a23905" font-weight="600">out</text>
+<path d="M521.4 315.1L466.6 315.1" stroke="#4a6076" stroke-width="1.2" stroke-dasharray=""/>
+<text x="462.6" y="319.1" text-anchor="end" font-size="12" fill="#4a6076">mid, no contact</text>
+<text x="579.7" y="128.5" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">2 PMOS</text>
+<text x="579.7" y="145.5" text-anchor="start" font-size="13" fill="#13283e">W = 2 µm</text>
+<text x="579.7" y="290.5" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">2 NMOS</text>
+<text x="579.7" y="307.5" text-anchor="start" font-size="13" fill="#13283e">W = 2 µm</text>
+<rect x="20.0" y="402.0" width="15.0" height="13.0" fill="#efe6c4" stroke="#13283e" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="41.0" y="413.5" text-anchor="start" font-size="12.5" fill="#13283e">n-well</text>
+<rect x="97.4" y="402.0" width="15.0" height="13.0" fill="#6fbf73" stroke="#13283e" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="118.4" y="413.5" text-anchor="start" font-size="12.5" fill="#13283e">n-type diffusion</text>
+<rect x="243.8" y="402.0" width="15.0" height="13.0" fill="#e5a55b" stroke="#13283e" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="264.8" y="413.5" text-anchor="start" font-size="12.5" fill="#13283e">p-type diffusion</text>
+<rect x="390.2" y="402.0" width="15.0" height="13.0" fill="#d5483f" stroke="#13283e" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="411.2" y="413.5" text-anchor="start" font-size="12.5" fill="#13283e">poly (gate)</text>
+<rect x="502.1" y="402.0" width="15.0" height="13.0" fill="#1b1b1b" stroke="#13283e" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="523.1" y="413.5" text-anchor="start" font-size="12.5" fill="#13283e">contact</text>
+<rect x="586.4" y="402.0" width="15.0" height="13.0" fill="#8f79c6" stroke="#13283e" stroke-width="0.5" fill-opacity="0.85"/>
+<text x="607.4" y="413.5" text-anchor="start" font-size="12.5" fill="#13283e">local interconnect</text>
+</g>
+</svg>

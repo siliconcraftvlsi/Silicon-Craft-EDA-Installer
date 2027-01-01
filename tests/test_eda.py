@@ -4,11 +4,13 @@
 To use another interpreter, run it explicitly, e.g. python3 tests/test_eda.py.
 """
 import fcntl
+import json
 import os
 from pathlib import Path
 import platform
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -16,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INSTALLER = ROOT / "sc-eda.sh"
 UBUNTU = platform.freedesktop_os_release().get("VERSION_ID") == "24.04"
 HOST = UBUNTU and platform.machine() == "x86_64" and os.geteuid() != 0
+HAS_ICARUS = shutil.which("iverilog") and shutil.which("vvp")
 
 
 class InstallerTests(unittest.TestCase):
@@ -82,12 +85,52 @@ component oss "$4" build_fixture bin/yosys
         for name in ("Icarus Verilog", "vvp", "Verilator", "GTKWave", "Yosys", "ABC", "SymbiYosys", "Z3"):
             self.assertEqual(output.count(f"The tool {name} installed successfully\n"), 1)
         self.assertNotIn("installed successfully", probe("reuse", "1", True))
+        # A matching revision and an intact Yosys alone do not make a complete suite.
+        suite = self.prefix / "oss"
+        original = suite.resolve()
+        (suite / "bin/z3").unlink()
+        self.assertNotIn("installed successfully", probe("broken", "1", False))
+        self.assertEqual(suite.resolve(), original)
+        self.assertIn("Z3 installed successfully", probe("repair", "1", True))
+        self.assertTrue(os.access(suite / "bin/z3", os.X_OK))
+        self.assertNotEqual(suite.resolve(), original)
         self.assertNotIn("installed successfully", probe("broken", "2", False))
         self.assertEqual((self.prefix / "oss" / ".revision").read_text().strip(), "1")
 
+    def test_switch_installation_prefixes(self):
+        fixture = r'''
+source "$1"
+base=$2
+for root in "$base/a" "$base/b"; do
+    work=$root/work
+    mkdir -p "$work" "$root/oss/bin" "$root/bin"
+    ln -s /bin/true "$root/oss/bin/yosys"
+    publish_environment
+done
+mkdir -p "$base/a"/{pdks/sky130A,orfs/flow,asap7}
+unset SC_EDA_ROOT SKY130A SKY130B ORFS_ROOT ASAP7_PLATFORM SKY130HD_PLATFORM ASAP7_PDK
+export PDK_ROOT="$base/external" PDK=external SC_SKY130_VARIANT=sky130B
+source "$base/a/activate"
+[[ $PDK == sky130B && $ORFS_ROOT == "$base/a/orfs" ]]
+PATH="$base/extra:$PATH"
+source "$base/b/activate"
+[[ $(command -v yosys) == "$base/b/oss/bin/yosys" && $PATH != *"$base/a/"* ]]
+[[ $PDK_ROOT == "$base/external" && $PDK == external ]]
+[[ ! -v SKY130A && ! -v SKY130B && ! -v ORFS_ROOT && ! -v ASAP7_PDK ]]
+[[ ! -v ASAP7_PLATFORM && ! -v SKY130HD_PLATFORM ]]
+source "$base/a/activate"
+[[ $(command -v yosys) == "$base/a/oss/bin/yosys" && $PATH != *"$base/b/"* ]]
+[[ :$PATH: == *":$base/extra:"* && $SKY130A == "$base/a/pdks/sky130A" ]]
+previous=$PATH
+source "$base/a/activate"
+[[ $PATH == "$previous" ]]
+'''
+        result = subprocess.run(["bash", "-c", fixture, "fixture", INSTALLER, self.home],
+                                cwd=self.home, env=self.env, text=True, capture_output=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_lab_inputs(self):
-        import json
-        for folder in ("01-counter", "02-inverter", "03-asap7", "04-sky130"):
+        for folder in ("01-counter", "02-inverter", "03-asap7", "04-sky130", "05-nand"):
             self.assertTrue((ROOT / "labs" / folder / "README.md").is_file())
         example = ROOT / "examples" / "counter"
         config = json.loads((example / "config.json").read_text())
@@ -159,7 +202,84 @@ component oss "$4" build_fixture bin/yosys
         self.assertIn("Missing Ubuntu packages (1): zstd", error)
         self.assertEqual(list(self.home.iterdir()), [probe])
 
-    @unittest.skipUnless(shutil.which("iverilog") and shutil.which("vvp"), "needs Icarus Verilog")
+    def test_sky130_handoff_metrics(self):
+        for path in ("gds/counter.gds", "def/counter.def", "lef/counter.lef", "nl/counter.nl.v"):
+            target = self.home / path
+            target.parent.mkdir()
+            target.write_text("fixture")
+        metrics = dict.fromkeys((
+            "route__drc_errors", "magic__drc_error__count", "klayout__drc_error__count",
+            "design__lvs_error__count", "antenna__violating__nets", "antenna__violating__pins",
+            "timing__setup__tns", "timing__hold__tns", "timing__setup__ws", "timing__hold__ws",
+        ), 0)
+        count, slack = "design__lvs_error__count", "timing__hold__ws"
+        for key, value, expected in [
+            (count, 0, "PASS:"), (count, 1, "Check failed"), (count, False, "Invalid error count"),
+            (count, "0", "Invalid error count"), (count, None, "Invalid error count"),
+            (slack, 0.274, "PASS:"), (slack, -0.01, "Check failed"),
+            (slack, True, "Invalid timing"), (slack, float("inf"), "Invalid timing"),
+            ("timing__setup__tns", -0.01, "Check failed"),
+        ]:
+            with self.subTest(key=key, value=value):
+                (self.home / "metrics.json").write_text(json.dumps({**metrics, key: value}))
+                result = subprocess.run([sys.executable, ROOT / "labs/04-sky130/check.py", self.home],
+                                        cwd=self.home, env=self.env, text=True, capture_output=True, timeout=10)
+                self.assertEqual(result.returncode == 0, expected == "PASS:", result.stderr)
+                self.assertIn(expected, result.stdout + result.stderr)
+
+    @unittest.skipUnless(HAS_ICARUS, "needs Icarus Verilog")
+    def test_gcd_handshakes(self):
+        # Correct data must never hide a failed handshake.
+        stub = """module gcd(input clk, reset, req_val, resp_rdy, input [31:0] req_msg,
+                      output req_rdy, resp_val, output [15:0] resp_msg);
+            assign req_rdy = 1'b{ready};
+            assign resp_val = 1'b{valid};
+            assign resp_msg = req_msg[31:16] == 12 ? 4 : req_msg[31:16] == 15 ? 5 :
+                             req_msg[31:16] == 7 ? 1 : req_msg[31:16] == 270 ? 6 : 9;
+        endmodule"""
+        for ready, valid, expected in [
+            ("1", "1", "PASS: five GCD requests"), ("x", "1", "Unknown req_rdy"),
+            ("0", "1", "Request timeout"), ("1", "x", "Unknown resp_val"),
+            ("1", "0", "Response timeout"),
+        ]:
+            with self.subTest(ready=ready, valid=valid):
+                (self.home / "gcd.v").write_text(stub.format(ready=ready, valid=valid))
+                subprocess.run(["iverilog", "-g2012", "-s", "gcd_tb", "-o", "sim", "gcd.v",
+                                ROOT / "labs/03-asap7/gcd_tb.sv"], cwd=self.home, check=True, timeout=10)
+                run = subprocess.run(["vvp", "./sim"], cwd=self.home, text=True, capture_output=True, timeout=5)
+                self.assertEqual(run.returncode == 0, expected.startswith("PASS:"), run.stdout)
+                self.assertIn(expected, run.stdout + run.stderr)
+
+    @unittest.skipUnless(HAS_ICARUS, "needs Icarus Verilog")
+    def test_counter_mutation_scoring(self):
+        bench = (ROOT / "examples/counter/counter_tb.sv").read_text()
+        require_trace = 'if (!$test$plusargs("trace")) $fatal(1, "missing trace");'
+        extended = """rst = 0;
+        repeat (200) @(negedge clk);
+        check_count(200);
+        rst = 1;
+        @(negedge clk);
+        check_count(0);"""
+        for case, source, expected in [
+            ("same options", bench.replace("$timeformat", require_trace + "\n        $timeformat"), 9),
+            ("extra reset", bench.replace('$display("PASS:', extended + '\n        $display("PASS:'), 10),
+            ("unrelated fatal", bench.replace("At %0t, expected", "Bench error at %0t, expected"), None),
+        ]:
+            with self.subTest(case=case):
+                custom = self.home / "bench.sv"
+                custom.write_text(source)
+                run = subprocess.run([sys.executable, ROOT / "labs/01-counter/analyze.py",
+                                      "--bench", custom, "--out", self.home], cwd=self.home,
+                                     env=self.env, capture_output=True, text=True, timeout=120)
+                if expected is None:
+                    self.assertNotEqual(run.returncode, 0)
+                    self.assertIn("UNVERIFIED", run.stderr)
+                    self.assertNotIn("testbench caught", run.stdout)
+                else:
+                    self.assertEqual(run.returncode, 0, run.stderr)
+                    self.assertIn(f"caught {expected} of 10 faults", run.stdout)
+
+    @unittest.skipUnless(HAS_ICARUS, "needs Icarus Verilog")
     def test_counter_and_deliberate_reset_fault(self):
         example = ROOT / "examples" / "counter"
         rtl = (example / "counter.v").read_text()

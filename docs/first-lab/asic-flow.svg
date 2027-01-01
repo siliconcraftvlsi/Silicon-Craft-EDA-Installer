@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330" role="img" aria-labelledby="title desc">
+  <title id="title">OpenLane flow for the SKY130A counter</title>
+  <desc id="desc">Three input files enter synthesis, then floorplan, placement, clock tree synthesis and routing. The routed design is written to GDS. Design rule checks compare GDS geometry with the rules. Layout versus schematic compares the extracted netlist with the logic netlist. Both report into metrics.json.</desc>
+  <rect width="720" height="330" fill="#fff"/>
+  <g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+    <rect x="20" y="8" width="208" height="44" rx="4" fill="#e7f0fa" stroke="#0056a4" stroke-width="1.6"/>
+    <text x="124.0" y="25.8" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">counter.v</text>
+    <text x="124.0" y="44.0" text-anchor="middle" font-size="12.5" fill="#4a6076">hardware</text>
+    <path d="M124 52 L124 70" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <rect x="256" y="8" width="208" height="44" rx="4" fill="#e7f0fa" stroke="#0056a4" stroke-width="1.6"/>
+    <text x="360.0" y="25.8" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">counter.sdc</text>
+    <text x="360.0" y="44.0" text-anchor="middle" font-size="12.5" fill="#4a6076">timing</text>
+    <path d="M360 52 L360 70" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <rect x="492" y="8" width="208" height="44" rx="4" fill="#e7f0fa" stroke="#0056a4" stroke-width="1.6"/>
+    <text x="596.0" y="25.8" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">config.json</text>
+    <text x="596.0" y="44.0" text-anchor="middle" font-size="12.5" fill="#4a6076">20 ns clock, 25% use</text>
+    <path d="M596 52 L596 70" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M124 70 L596 70" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M76 70 L76 92" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="76,92 71.8,85 80.2,85" fill="#13283e"/>
+    <path d="M76 70 L124 70" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <rect x="12" y="92" width="128" height="50" rx="4" fill="#e6f3f1" stroke="#006960" stroke-width="1.6"/>
+    <text x="76.0" y="112.9" text-anchor="middle" font-size="13.5" fill="#13283e" font-weight="600">1 Synthesis</text>
+    <text x="76.0" y="130.5" text-anchor="middle" font-size="12.0" fill="#4a6076">RTL to gates</text>
+    <path d="M140 117 L154 117" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="154,117 147,112.8 147,121.2" fill="#13283e"/>
+    <rect x="154" y="92" width="128" height="50" rx="4" fill="#e6f3f1" stroke="#006960" stroke-width="1.6"/>
+    <text x="218.0" y="112.9" text-anchor="middle" font-size="13.5" fill="#13283e" font-weight="600">2 Floorplan</text>
+    <text x="218.0" y="130.5" text-anchor="middle" font-size="12.0" fill="#4a6076">outline, rows</text>
+    <path d="M282 117 L296 117" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="296,117 289,112.8 289,121.2" fill="#13283e"/>
+    <rect x="296" y="92" width="128" height="50" rx="4" fill="#e6f3f1" stroke="#006960" stroke-width="1.6"/>
+    <text x="360.0" y="112.9" text-anchor="middle" font-size="13.5" fill="#13283e" font-weight="600">3 Placement</text>
+    <text x="360.0" y="130.5" text-anchor="middle" font-size="12.0" fill="#4a6076">cells on sites</text>
+    <path d="M424 117 L438 117" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="438,117 431,112.8 431,121.2" fill="#13283e"/>
+    <rect x="438" y="92" width="128" height="50" rx="4" fill="#e6f3f1" stroke="#006960" stroke-width="1.6"/>
+    <text x="502.0" y="112.9" text-anchor="middle" font-size="13.5" fill="#13283e" font-weight="600">4 Clock tree</text>
+    <text x="502.0" y="130.5" text-anchor="middle" font-size="12.0" fill="#4a6076">buffer clk</text>
+    <path d="M566 117 L580 117" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="580,117 573,112.8 573,121.2" fill="#13283e"/>
+    <rect x="580" y="92" width="128" height="50" rx="4" fill="#e6f3f1" stroke="#006960" stroke-width="1.6"/>
+    <text x="644.0" y="112.9" text-anchor="middle" font-size="13.5" fill="#13283e" font-weight="600">5 Routing</text>
+    <text x="644.0" y="130.5" text-anchor="middle" font-size="12.0" fill="#4a6076">wires, own DRC</text>
+    <path d="M644 142 L644 166" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="644,166 639.8,159 648.2,159" fill="#13283e"/>
+    <rect x="580" y="166" width="128" height="44" rx="4" fill="#e7f0fa" stroke="#0056a4" stroke-width="1.6"/>
+    <text x="644.0" y="183.9" text-anchor="middle" font-size="13.5" fill="#13283e" font-weight="600">counter.gds</text>
+    <text x="644.0" y="201.5" text-anchor="middle" font-size="12.0" fill="#4a6076">final layout</text>
+    <rect x="300" y="166" width="196" height="44" rx="4" fill="#fbeee7" stroke="#a23905" stroke-width="1.6"/>
+    <text x="398.0" y="183.9" text-anchor="middle" font-size="13.5" fill="#13283e" font-weight="600">DRC</text>
+    <text x="398.0" y="201.5" text-anchor="middle" font-size="12.0" fill="#4a6076">geometry against rules</text>
+    <rect x="300" y="226" width="196" height="44" rx="4" fill="#fbeee7" stroke="#a23905" stroke-width="1.6"/>
+    <text x="398.0" y="243.9" text-anchor="middle" font-size="13.5" fill="#13283e" font-weight="600">LVS</text>
+    <text x="398.0" y="261.5" text-anchor="middle" font-size="12.0" fill="#4a6076">connections against netlist</text>
+    <path d="M580 188 L496 188" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="496,188 503,183.8 503,192.2" fill="#13283e"/>
+    <circle cx="538" cy="188" r="3.6" fill="#13283e"/>
+    <path d="M538 188 L538 248 L496 248" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="496,248 503,243.8 503,252.2" fill="#13283e"/>
+    <rect x="20" y="196" width="180" height="44" rx="4" fill="#e7f0fa" stroke="#0056a4" stroke-width="1.6"/>
+    <text x="110.0" y="213.9" text-anchor="middle" font-size="13.5" fill="#13283e" font-weight="600">metrics.json</text>
+    <text x="110.0" y="231.5" text-anchor="middle" font-size="12.0" fill="#4a6076">error counts</text>
+    <path d="M300 188 L250 188 L250 208 L200 208" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="200,208 207,203.8 207,212.2" fill="#13283e"/>
+    <path d="M300 248 L250 248 L250 228 L200 228" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="200,228 207,223.8 207,232.2" fill="#13283e"/>
+    <path d="M708 117 L715 117 L715 296 L398 296 L398 270" fill="none" stroke="#4a6076" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="5 4"/>
+    <polygon points="398,270 393.8,277 402.2,277" fill="#4a6076"/>
+    <text x="556" y="314" text-anchor="middle" font-size="12" fill="#4a6076">final netlist for comparison</text>
+  </g>
+</svg>

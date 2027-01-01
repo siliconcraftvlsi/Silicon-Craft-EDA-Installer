@@ -2,11 +2,11 @@
 
 **Dr. K. Swaminathan** · Silicic Innova Technologies Pvt Ltd, Chennai
 
-[Download v3.2.0](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/tag/v3.2.0) · [Install](#install) · [Choose tools](#choose-a-profile) · [Free labs](#first-lab) · [Test results](VALIDATION.md) · [Training and support](SUPPORT.md)
+[Download all five labs](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/archive/refs/heads/main.zip) · [Install](#install) · [Choose tools](#choose-a-profile) · [Free labs](#first-lab) · [Test results](VALIDATION.md) · [Training and support](SUPPORT.md)
 
 **One installer for Ubuntu 24.04 LTS on x86-64.** Use [sc-eda.sh](sc-eda.sh) to set up a Verilog workstation, a SKY130 analog lab or an RTL-to-GDSII flow with SKY130HD and predictive ASAP7. You can combine tool groups in one command.
 
-**[Start here · Four hands-on labs and five PDF manuals](#first-lab)**
+**[Start here · Five hands-on labs and six PDF manuals](#first-lab)**
 
 ## Our commitment to open VLSI education
 
@@ -18,19 +18,19 @@ We aim to earn the VLSI community’s trust by sharing working designs, practica
 
 Use a regular Ubuntu 24.04 x86-64 account with sudo access for APT. Choose one way to get the project, then run the installer from the extracted or cloned directory.
 
-**Download the installer and labs.** Save the [v3.2.0 archive](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/download/v3.2.0/Silicon-Craft-EDA-Installer-3.2.0.tar.gz) and [SHA256SUMS](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/download/v3.2.0/SHA256SUMS) in the same directory. Check the archive before extracting it.
+**For all five labs and the latest fixes**, extract the [main branch ZIP](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/archive/refs/heads/main.zip) and open its folder in Bash, or clone the repository with Git.
+
+```bash
+git clone --depth 1 --branch main https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer.git
+cd Silicon-Craft-EDA-Installer
+```
+
+**For the original four-lab release**, save the [v3.2.0 archive](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/download/v3.2.0/Silicon-Craft-EDA-Installer-3.2.0.tar.gz) and [SHA256SUMS](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/download/v3.2.0/SHA256SUMS) in the same directory. Check the archive before extracting it.
 
 ```bash
 grep '  Silicon-Craft-EDA-Installer-3.2.0.tar.gz$' SHA256SUMS | sha256sum --check - &&
   tar -xzf Silicon-Craft-EDA-Installer-3.2.0.tar.gz &&
   cd Silicon-Craft-EDA-Installer-3.2.0
-```
-
-**Or clone the release with Git.**
-
-```bash
-git clone --depth 1 --branch v3.2.0 https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer.git
-cd Silicon-Craft-EDA-Installer
 ```
 
 ### Start with digital design
@@ -123,9 +123,11 @@ bash sc-eda.sh --native --verify
 
 Use `--prefix "$HOME/eda-sc"` for another installation. Repeat that prefix whenever you install or verify, and source `"$HOME/eda-sc/activate"`. Use `--cache /path/to/archives` to reuse verified archives across installations. Keep this directory private or administrator-managed. An incomplete read-only cache cannot accept missing downloads.
 
+To switch installations in one Bash session, source the new prefix’s `activate` file. Check `echo "$SC_EDA_ROOT"` and `command -v yosys` for a digital installation. For an older installation, rerun the updated installer with the same prefix and profiles to regenerate `activate`. The `--verify` option leaves that file unchanged.
+
 ## First lab
 
-[Choose a lab](labs/README.md) · [Setup manual](manuals/00-workstation.pdf) · [Worked results](VALIDATION.md#lab-results)
+[Print the laboratory manual (PDF, 19 pages)](docs/first-lab/first-lab.pdf) · [Choose a lab](labs/README.md) · [Setup manual](manuals/00-workstation.pdf) · [Worked results](VALIDATION.md#lab-results)
 
 Choose **one** free exercise. Each runs independently on Ubuntu 24.04 x86-64. Open a goal for the short exercise or its PDF for the longer lab.
 
@@ -135,8 +137,13 @@ Choose **one** free exercise. Each runs independently on Ubuntu 24.04 x86-64. Op
 | [02 · Simulate a SKY130 inverter](#sky130-inverter) · [PDF](manuals/02-inverter.pdf) | `--analog` | Find where Vin = Vout. |
 | [03 · Compare two digital layouts](#sky130hd-and-asap7-layouts) · [PDF](manuals/03-asap7.pdf) | `--physical` | Identify both top cells in KLayout. |
 | [04 · Build the SKY130 counter layout](#sky130-counter-layout) · [PDF](manuals/04-sky130.pdf) | `--openlane` | Find the GDS. Review DRC and LVS. |
+| [05 · Design a NAND gate with layout and LVS](labs/05-nand/README.md) · [PDF](manuals/05-nand.pdf) | `--analog` | Match the layout to the schematic. Find four faults. |
 
-**Shared setup.** Start Bash in the repository root, beside `sc-eda.sh`. Use paths without spaces. Stay in the same terminal. Each exercise prints a fresh directory under `/tmp`. Save the files you want to keep before a reboot.
+**Before you start**
+
+1. Open Bash in the repository root. Run `pwd` and `ls sc-eda.sh examples/counter/counter.v`. If either file is missing, return to the folder you [cloned or extracted](#install).
+2. Use a path without spaces. Keep this terminal open. Run each Bash block as a unit. Parentheses keep directory changes inside the block.
+3. Record the new `/tmp` path each time. Each run keeps earlier results intact. Copy files you want to keep to a permanent folder before rebooting.
 
 **Standalone Icarus.** Run `command -v iverilog && command -v vvp`. If both paths appear, skip activation and go straight to [Lab 01](examples/counter/README.md). It uses the default 10 ns clock. The [full counter lab](labs/01-counter/README.md) overrides it to 20 ns.
 
@@ -150,15 +157,30 @@ source "$prefix/activate" &&
   bash sc-eda.sh "$profile" --prefix "$prefix" --verify
 ```
 
+### 8-bit counter simulation
+
+**01 · Why does the count return to zero twice?** Use standalone Icarus or `--digital`. Predict what happens after 255 when reset is low.
+
+![Register-transfer diagram. An adder forms count plus one. A multiplexer picks that value or zero under rst. An eight-bit register stores it on the rising clock edge.](docs/first-lab/counter-block.svg)
+
+1. Follow the [compile and trace steps](examples/counter/README.md#run-the-experiment). A passing run prints the path to `counter.vcd`. See the [startup waveform](examples/counter/README.md#read-the-waveform) to check the first four cycles.
+2. Zoom to the final 40 ns. At 2565 ns, the eight-bit sum wraps to zero. At 2580 ns, reset rises. Follow the blue bus to see when the register clears.
+
+![Counter at a 10 ns period. Both outputs wrap at 2565 ns. At 2582 ns the synchronous register still holds 1 but the faulty register has cleared to 0.](docs/first-lab/counter.svg)
+
+3. [Inject the temporary reset fault](examples/counter/README.md#try-to-break-the-test). The orange trace ends at 2582 ns. Explain why sampling only after 2585 ns would miss the fault.
+
 ### SKY130 inverter
 
 **02 · Where does Vin equal Vout?** Use `--analog` with Ngspice and SKY130A. **Predict** which way the crossing moves if you double only the PMOS width.
 
-1. Follow the [inverter circuit](labs/02-inverter/README.md) from the supply to ground. Each device lists drain, gate, source and body (D, G, S, B). Both gates see Vin. The drains meet at Vout. Each body connects to its source rail.
+1. **Trace the current path.** In the [inverter circuit](labs/02-inverter/README.md), follow the upper PMOS from 1.8 V to Vout. Follow the lower NMOS from Vout to ground. Both gates receive Vin. Each body is tied to its source rail.
 
 ![SKY130A inverter. PMOS source and body connect to 1.8 V. NMOS source and body connect to ground. Both lengths are 0.15 µm. NMOS width is 1 µm and PMOS width changes from 2 to 4 µm.](docs/first-lab/inverter.svg)
 
-2. Sweep Vin from 0 to 1.8 V in 10 mV steps at the typical (TT) corner and 27 °C. Run this entire block. Bash expands the model path in the deck. In `w4`, change only the PMOS width from 2 to 4 µm.
+2. **Read the deck.** On the `Xp` and `Xn` lines, read the four nodes in drain, gate, source, body order. Node `0` is ground. Both devices have a 0.15 µm channel length. The NMOS width stays at 1 µm.
+
+3. **Run both sweeps.** Bash expands the SKY130A model path in the deck. The `tt` library selects typical NMOS and PMOS models. At 27 °C, `dc` sweeps Vin from 0 to 1.8 V in 10 mV steps. The `sed` command changes only the PMOS width in the second directory. Keep the closing `SPICE` on its own line.
 
 ```bash
 (
@@ -198,7 +220,11 @@ done
 )
 ```
 
-3. Check each `transfer.dat` for **181 samples** after the header. Both endpoints count. At Vin = 0 V the PMOS pulls Vout near 1.8 V. At Vin = 1.8 V the NMOS pulls Vout near ground. Read `crossing` from each `run.log`. It estimates the first intersection with the grey unity line. This plot uses both measured `transfer.dat` files from Ngspice 42.
+4. **Check the files.** Open `w2/transfer.dat` and `w4/transfer.dat` under the printed path. The first column is Vin and the second is Vout. Ignore the header. There are 180 intervals and **181 samples** because both endpoints count.
+
+5. **Check the rails.** In each `run.log`, `high` should be near 1.8 V at Vin = 0 V. The PMOS conducts. At Vin = 1.8 V the NMOS conducts and `low` should be near ground.
+
+6. **Find the switching voltage.** Follow each measured curve to the grey line where Vout = Vin. `cross=1` requests the first intersection. Ngspice estimates it between samples and prints `crossing` in volts. This plot uses both `transfer.dat` files from Ngspice 42.
 
 ![Measured Ngspice 42 data. Vout falls as Vin rises. The 2 µm curve meets Vout = Vin near 0.870 V and the 4 µm curve near 0.906 V. Both axes are in volts.](docs/first-lab/transfer.svg)
 
@@ -207,11 +233,15 @@ done
 | 2 µm | _____ | 0.869827 |
 | 4 µm | _____ | 0.905816 |
 
-Use these values as references, never as pass limits. A wider PMOS pulls up more strongly. Vin must rise further for the NMOS to balance it.
+7. **Compare the runs.** Subtract the 2 µm result from the 4 µm result. Multiply by 1,000 to get millivolts. The published shift is about +36 mV. These values are references, never pass limits. A wider PMOS pulls up more strongly. Vin must rise further for the NMOS to balance it.
 
 **Missing data?** Check `run.log` for a model error. Verify `test -r "$SKY130A/libs.tech/ngspice/sky130.lib.spice"` after activation. Repeat step 2 in a fresh run.
 
-**Interpret.** Why can a crossing fall between two 10 mV samples?
+**Interpret.** If Vin is fixed at the original crossing, what happens to Vout when the PMOS is widened?
+
+**See every waveform.** [Twelve short Ngspice programs](labs/02-inverter/README.md#plot-every-inverter-characteristic) plot the transistor curves, transfer curve, noise margins, corners, switching, load, supply, AC, noise and a ring oscillator. Then [draw the layout](labs/02-inverter/README.md#draw-the-inverter-layout), run DRC and LVS, and compare it with the schematic.
+
+**Go further.** [Characterize the same inverter](labs/02-inverter/README.md#characterize-the-inverter) with operating point, transfer function, DC, transient, Fourier, AC, noise, pole-zero, corner and mismatch analyses. The [PDF](docs/first-lab/first-lab.pdf) covers this in its fifth experiment.
 
 ### SKY130 analog tools
 
@@ -234,7 +264,21 @@ The original `magic` and `xschem` commands remain available without menus. The S
 
 **03 · Can the same greatest common divisor (GCD) circuit look different?** Use `--physical` and a graphical desktop for KLayout. **Predict** whether the top cell name or its dimensions will change.
 
-1. Trace the two OpenROAD Flow Scripts (ORFS) builds. SKY130HD and predictive 7 nm ASAP7 each supply a cell library and timing constraints (SDC).
+![GCD block diagram. A three-state controller drives two multiplexers and two 16-bit registers. A subtractor and two comparators feed the results back.](docs/first-lab/gcd-block.svg)
+
+1. **Compare the inputs.** OpenROAD Flow Scripts (ORFS) uses the same RTL on both branches. The standard cells and timing constraints (SDC) differ. Find the clock definition for SKY130HD and predictive 7 nm ASAP7. Check the time units before comparing the numbers.
+
+```bash
+(
+set -eu
+cd "$ORFS_ROOT/flow/designs"
+head -n 30 src/gcd/gcd.v
+for platform in sky130hd asap7; do
+  echo "$platform"
+  cat "$platform/gcd/constraint.sdc"
+done
+)
+```
 
 ```mermaid
 flowchart TD
@@ -248,7 +292,7 @@ flowchart TD
   AL --> AG["ASAP7 GDS"]
 ```
 
-2. Run both launchers in the same new directory. Each writes to a different platform folder. Back at the repository root, use [KLayout’s Python reader](labs/inspect_gds.py) to print the top cell and bounding box. For a headless run, omit the `klayout` line.
+2. **Build both layouts.** Run both launchers in the same new directory. Each writes to a different platform folder. Back at the repository root, use [KLayout’s Python reader](labs/inspect_gds.py) to print the top cell and bounding box. For a headless run, omit the `klayout` line.
 
 ```bash
 (
@@ -265,7 +309,11 @@ klayout "$sky" "$asap"
 )
 ```
 
-3. Select each layout tab. In **Cells**, double-click the root `gcd` and choose **Zoom Fit**. Expand the triangle beside `gcd` to see the child cells. Show all hierarchy levels. Record the width and height from the terminal in µm. Note one visible feature of each layout.
+3. **Read the terminal output.** Match each file path to its platform. Look for `gcd`, the cell definition count and the width × height in µm. The reader stops if a reference is unresolved or the top cell is empty.
+
+4. **Explore KLayout.** Select the SKY130HD tab. In **Cells**, double-click the root `gcd` and choose **Zoom Fit**. Expand the triangle beside `gcd`. Select a child to see a reusable cell. Return to `gcd` and show all hierarchy levels. Repeat in the ASAP7 tab.
+
+5. **Compare the metal patterns.** Look at the wide horizontal stripes. Count them from top to bottom. Toggle layers in the Layers panel to see which shapes disappear. Record one difference before reading the example captions.
 
 | SKY130HD | Predictive ASAP7 |
 | --- | --- |
@@ -282,7 +330,7 @@ These [v3.2.0 reference views](VALIDATION.md#lab-results) show selected routing 
 
 **Blank view?** Select the top cell again, show all layers and fit the view. On a headless machine the reader still checks both files. Leave the visual comparison unverified until you have a display.
 
-**Interpret.** Why can’t the smaller box prove a faster design? Consider the different cells, loads and timing constraints. You would need comparable timing reports.
+**Interpret.** What else would you measure before claiming one design is faster? Fitting each layout fills the window regardless of size. Width and height only describe the space the design occupies. Compare timing reports under equivalent loads, corners and clock budgets to assess speed.
 
 The [physical design guide](labs/03-asap7/README.md) also covers the separate ASAP7 **counter**. Its seven open KLayout markers belong to that exercise.
 
@@ -290,21 +338,13 @@ The [physical design guide](labs/03-asap7/README.md) also covers the separate AS
 
 **04 · Does the routed counter match its netlist?** Use `--openlane` with rootless Podman. **Predict** whether a wire connected to the wrong pin could pass a spacing check.
 
-1. Follow the [shared RTL](examples/counter/counter.v) through the flow. The [configuration](examples/counter/config.json) sets a 20 ns clock target (50 MHz). The [SDC](examples/counter/counter.sdc) supplies the timing constraints. You need timing reports to show whether the design meets that target. The testbench uses simulation delays and checks. Only the counter hardware goes into synthesis.
+![OpenLane flow. Three input files pass through synthesis, floorplan, placement, clock tree and routing to GDS. DRC and LVS report error counts to metrics.json.](docs/first-lab/asic-flow.svg)
 
-```mermaid
-flowchart TD
-  accTitle: SKY130A counter implementation and checks
-  accDescr: Synthesis creates a netlist. Floorplanning, placement, clock tree synthesis and routing produce the layout. DRC checks geometry. LVS compares extracted connectivity with the netlist.
-  S[Synthesis] --> F[Floorplan] --> P[Placement]
-  P --> C["Clock tree synthesis (CTS)"] --> R[Routing]
-  R --> G[GDS]
-  R --> D["Routing DRC"]
-  G --> M["DRC (Magic, KLayout)"]
-  G --> L["LVS"]
-```
+1. **Check the inputs.** Follow the [shared RTL](examples/counter/counter.v) through the flow. The [configuration](examples/counter/config.json) sets a 20 ns clock target (50 MHz). The [SDC](examples/counter/counter.sdc) supplies the timing constraints. You need timing reports to show whether the design meets that target. The testbench uses simulation delays and checks. Only the counter hardware goes into synthesis.
 
-2. Check the launcher and require rootless mode. Copy just the three inputs. The launcher mounts this project read-write and SKY130 read-only. Container networking is disabled.
+2. **Trace the stages.** Synthesis maps RTL to gates and registers. Floorplanning sets the block boundary and rows. Placement assigns cells to sites. Clock tree synthesis distributes `clk`. Routing connects the pins. GDS stores the resulting geometry.
+
+3. **Build in isolation.** Run the block below. Expect a launcher path and `Rootless: true`. Only the three hardware inputs are copied. The container can write to this project and read the PDK. Networking stays disabled. Write down the printed project path even if the build stops.
 
 ```bash
 (
@@ -329,6 +369,7 @@ for file in "$final/gds/counter.gds" "$final/metrics.json"; do
   echo "$file"
   test -s "$file" || { echo "Missing or empty. Unverified."; exit 1; }
 done
+printf 'Open in KLayout: klayout "%s"\n' "$final/gds/counter.gds"
 python3 - "$final/metrics.json" <<'PY'
 import json, sys
 with open(sys.argv[1]) as f:
@@ -348,7 +389,17 @@ PY
 )
 ```
 
-3. Use only the printed `runs/<run>/final/gds/counter.gds` and `final/metrics.json` from this project. Copy the four final counts below. Ignore intermediate keys ending in `__iter:N`. Zero means that check reported no errors. A failed run, missing file, absent key or invalid count is **unverified**. Never fill a blank with zero.
+4. **Find the eight stored bits.** The placement map below uses the coordinates in `final/def/counter.def` from a SKY130A teaching run. Q0 through Q7 are the flip-flops for `count[0]` through `count[7]`. Find Q0 near the lower left and its output at the bottom edge. The three orange buffers distribute the clock. Grey cells provide physical support such as fill, taps and decoupling.
+
+![Scaled SKY130A counter placement from the final DEF. Eight labelled flip-flops and three clock tree buffers sit among 13 rows. The clock and reset enter on the left.](docs/first-lab/placement.svg)
+
+5. **Open your final GDS.** Copy the printed `klayout` command into a graphical terminal. Confirm the path ends in `runs/<run>/final/gds/counter.gds`. Select top cell `counter`, fit the view and show all hierarchy levels. The example below is a KLayout capture of the same 47.46 × 58.18 µm block.
+
+<img src="docs/first-lab/counter-gds.png" width="480" alt="KLayout view of the routed SKY130A counter. Two vertical metal 4 supply straps cross horizontal metal 1 rails. Clock and reset reach the left edge.">
+
+6. **Read the layers.** In the Layers panel, isolate metal 4 (`71/20`). The two broad vertical strips in this capture are VPWR on the left and VGND on the right. Restore metal 1 through 3 (`68/20`, `69/20`, `70/20`). Match the left-edge clock and reset and the bottom two outputs to the [pin map](labs/04-sky130/pin-map.csv). Colours depend on your layer settings. A crossing on different layers needs a via to make a connection.
+
+7. **Review the checks.** Copy the four final counts from this run’s `final/metrics.json`. Ignore intermediate keys ending in `__iter:N`. Zero means that check reported no errors. A failed run, missing file, absent key or invalid count is **unverified**. Never fill a blank with zero.
 
 | Check and metric key | Errors |
 | --- | --- |
@@ -388,7 +439,7 @@ The Makefile’s last successful SKY130 result is at `labs/build/sky130-final/gd
 
 See the [validation report](VALIDATION.md) for the test environment, measured results and known limitations.
 
-- Re-run the same command after a download or build failure. Completed components with matching revisions are reused. A failed build does not replace a previously completed component. Unpublished build directories can remain under `releases/`. Never remove a release targeted by an active symlink.
+- Re-run the same command after a download or build failure. The installer checks each component’s revision and required files before reuse. If a required OSS CAD Suite executable is missing, empty or no longer executable, the installer rebuilds the suite. A failed build leaves the previous component link in place. Unpublished build directories can remain under `releases/`. Never remove a release targeted by an active symlink.
 - Inspect `logs/install-*.log` and the accompanying `.packages` list in your prefix. Ubuntu package versions follow the configured repositories. Archive hashes, the ORFS Git commit and the OpenLane image digest are pinned in the script.
 - `--verify` uses temporary test files. It checks selected PDK files, compiles and simulates RTL, lints and synthesizes it, runs a transistor DC test and an LVS comparison, loads both digital libraries in OpenROAD, and tests selected timing and RISC-V executables. The OpenLane check starts the image and prints its version. The two full GCD flows are separate commands.
 - If verification reports an installer running, wait for the other operation to finish. Keep the installation marker in place.

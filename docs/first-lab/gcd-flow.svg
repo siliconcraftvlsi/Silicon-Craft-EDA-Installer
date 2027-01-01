@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="262" viewBox="0 0 720 262" role="img" aria-labelledby="title desc">
+  <title id="title">One GCD design on two platforms</title>
+  <desc id="desc">The same GCD source enters two OpenROAD Flow Scripts runs. Each run adds its own cell library and timing constraints, passes through synthesis, placement, clock tree and routing, and produces a separate final GDS file.</desc>
+  <rect width="720" height="262" fill="#fff"/>
+  <g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+    <rect x="268" y="8" width="184" height="40" rx="4" fill="#e7f0fa" stroke="#0056a4" stroke-width="1.6"/>
+    <text x="360.0" y="32.9" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">gcd.v (shared RTL)</text>
+    <path d="M360 48 L360 66 L180 66 L180 84" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="180,84 175.8,77 184.2,77" fill="#13283e"/>
+    <rect x="20" y="84" width="320" height="46" rx="4" fill="#e6f3f1" stroke="#006960" stroke-width="1.6"/>
+    <text x="180.0" y="102.8" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">SKY130HD</text>
+    <text x="180.0" y="121.0" text-anchor="middle" font-size="12.5" fill="#4a6076">130 nm standard cells  ·  SDC clock 1.1 ns</text>
+    <path d="M180 130 L180 150" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="180,150 175.8,143 184.2,143" fill="#13283e"/>
+    <rect x="20" y="150" width="320" height="44" rx="4" fill="#f1f5f8" stroke="#4a6076" stroke-width="1.6"/>
+    <text x="180.0" y="167.8" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">OpenROAD Flow Scripts</text>
+    <text x="180.0" y="186.0" text-anchor="middle" font-size="12.5" fill="#4a6076">synthesis · place · clock tree · route</text>
+    <path d="M180 194 L180 214" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="180,214 175.8,207 184.2,207" fill="#13283e"/>
+    <rect x="20" y="214" width="320" height="40" rx="4" fill="#e7f0fa" stroke="#0056a4" stroke-width="1.6"/>
+    <text x="180.0" y="238.9" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">6_final.gds</text>
+    <path d="M360 48 L360 66 L540 66 L540 84" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="540,84 535.8,77 544.2,77" fill="#13283e"/>
+    <rect x="380" y="84" width="320" height="46" rx="4" fill="#fbeee7" stroke="#a23905" stroke-width="1.6"/>
+    <text x="540.0" y="102.8" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">ASAP7</text>
+    <text x="540.0" y="121.0" text-anchor="middle" font-size="12.5" fill="#4a6076">predictive 7 nm cells  ·  SDC clock 310 ps</text>
+    <path d="M540 130 L540 150" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="540,150 535.8,143 544.2,143" fill="#13283e"/>
+    <rect x="380" y="150" width="320" height="44" rx="4" fill="#f1f5f8" stroke="#4a6076" stroke-width="1.6"/>
+    <text x="540.0" y="167.8" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">OpenROAD Flow Scripts</text>
+    <text x="540.0" y="186.0" text-anchor="middle" font-size="12.5" fill="#4a6076">synthesis · place · clock tree · route</text>
+    <path d="M540 194 L540 214" fill="none" stroke="#13283e" stroke-width="1.7" stroke-linejoin="round"/>
+    <polygon points="540,214 535.8,207 544.2,207" fill="#13283e"/>
+    <rect x="380" y="214" width="320" height="40" rx="4" fill="#e7f0fa" stroke="#0056a4" stroke-width="1.6"/>
+    <text x="540.0" y="238.9" text-anchor="middle" font-size="14" fill="#13283e" font-weight="600">6_final.gds</text>
+  </g>
+</svg>

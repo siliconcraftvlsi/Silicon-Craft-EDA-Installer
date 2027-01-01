@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="306" viewBox="0 0 720 306" role="img" aria-labelledby="t-delay-supply d-delay-supply">
+<title id="t-delay-supply">Speed and energy against supply</title>
+<desc id="d-delay-supply">A low supply saves energy but makes the gate much slower.</desc>
+<rect width="720" height="306" fill="#fff"/>
+<g font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+<text x="12.0" y="21.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">Mean delay (ps)</text>
+<path d="M52.0 260.0h295.0" stroke="#d5e0e7"/>
+<text x="45.0" y="264.5" text-anchor="end" font-size="12" fill="#4a6076">0</text>
+<path d="M52.0 202.5h295.0" stroke="#d5e0e7"/>
+<text x="45.0" y="207.0" text-anchor="end" font-size="12" fill="#4a6076">200</text>
+<path d="M52.0 145.0h295.0" stroke="#d5e0e7"/>
+<text x="45.0" y="149.5" text-anchor="end" font-size="12" fill="#4a6076">400</text>
+<path d="M52.0 87.5h295.0" stroke="#d5e0e7"/>
+<text x="45.0" y="92.0" text-anchor="end" font-size="12" fill="#4a6076">600</text>
+<path d="M52.0 30.0h295.0" stroke="#d5e0e7"/>
+<text x="45.0" y="34.5" text-anchor="end" font-size="12" fill="#4a6076">800</text>
+<path d="M76.6 260v5" stroke="#4a6076"/>
+<text x="76.6" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">0.8</text>
+<path d="M125.8 260v5" stroke="#4a6076"/>
+<text x="125.8" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">1</text>
+<path d="M174.9 260v5" stroke="#4a6076"/>
+<text x="174.9" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">1.2</text>
+<path d="M224.1 260v5" stroke="#4a6076"/>
+<text x="224.1" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">1.4</text>
+<path d="M273.3 260v5" stroke="#4a6076"/>
+<text x="273.3" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">1.6</text>
+<path d="M322.4 260v5" stroke="#4a6076"/>
+<text x="322.4" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">1.8</text>
+<path d="M52.0 260h295.0" stroke="#4a6076"/>
+<text x="199.5" y="296.0" text-anchor="middle" font-size="13" fill="#13283e">Supply VDD (V)</text>
+<clipPath id="delay-supply-0"><path d="M52.0 27h295.0v236h-295.0z"/></clipPath>
+<g clip-path="url(#delay-supply-0)" fill="none" stroke-width="2.3" stroke-linejoin="round">
+<path d="M76.6 55.6L101.2 174.1L125.8 209.4L174.9 231.5L224.1 239.1L273.3 242.9L322.4 245.2" stroke="#0056a4" stroke-dasharray=""/>
+<circle cx="76.6" cy="55.6" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="101.2" cy="174.1" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="125.8" cy="209.4" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="174.9" cy="231.5" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="224.1" cy="239.1" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="273.3" cy="242.9" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="322.4" cy="245.2" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+</g>
+<circle cx="76.6" cy="55.6" r="4.2" fill="#13283e" stroke="#fff" stroke-width="1.5"/>
+<text x="86.6" y="51.6" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">711 ps</text>
+<circle cx="125.8" cy="209.4" r="4.2" fill="#13283e" stroke="#fff" stroke-width="1.5"/>
+<text x="135.8" y="205.4" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">176 ps</text>
+<circle cx="322.4" cy="245.2" r="4.2" fill="#13283e" stroke="#fff" stroke-width="1.5"/>
+<text x="322.4" y="233.2" text-anchor="middle" font-size="13" fill="#13283e" font-weight="600">51 ps</text>
+<text x="369.0" y="21.0" text-anchor="start" font-size="13" fill="#13283e" font-weight="600">Energy per cycle (fJ)</text>
+<path d="M409.0 260.0h295.0" stroke="#d5e0e7"/>
+<text x="402.0" y="264.5" text-anchor="end" font-size="12" fill="#4a6076">0</text>
+<path d="M409.0 208.9h295.0" stroke="#d5e0e7"/>
+<text x="402.0" y="213.4" text-anchor="end" font-size="12" fill="#4a6076">10</text>
+<path d="M409.0 157.8h295.0" stroke="#d5e0e7"/>
+<text x="402.0" y="162.3" text-anchor="end" font-size="12" fill="#4a6076">20</text>
+<path d="M409.0 106.7h295.0" stroke="#d5e0e7"/>
+<text x="402.0" y="111.2" text-anchor="end" font-size="12" fill="#4a6076">30</text>
+<path d="M409.0 55.6h295.0" stroke="#d5e0e7"/>
+<text x="402.0" y="60.1" text-anchor="end" font-size="12" fill="#4a6076">40</text>
+<path d="M433.6 260v5" stroke="#4a6076"/>
+<text x="433.6" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">0.8</text>
+<path d="M482.8 260v5" stroke="#4a6076"/>
+<text x="482.8" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">1</text>
+<path d="M531.9 260v5" stroke="#4a6076"/>
+<text x="531.9" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">1.2</text>
+<path d="M581.1 260v5" stroke="#4a6076"/>
+<text x="581.1" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">1.4</text>
+<path d="M630.2 260v5" stroke="#4a6076"/>
+<text x="630.2" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">1.6</text>
+<path d="M679.4 260v5" stroke="#4a6076"/>
+<text x="679.4" y="278.0" text-anchor="middle" font-size="12" fill="#4a6076">1.8</text>
+<path d="M409.0 260h295.0" stroke="#4a6076"/>
+<text x="556.5" y="296.0" text-anchor="middle" font-size="13" fill="#13283e">Supply VDD (V)</text>
+<clipPath id="delay-supply-1"><path d="M409.0 27h295.0v236h-295.0z"/></clipPath>
+<g clip-path="url(#delay-supply-1)" fill="none" stroke-width="2.3" stroke-linejoin="round">
+<path d="M433.6 221.6L458.2 211.1L482.8 199.4L531.9 172.8L581.1 142.1L630.2 107.2L679.4 67.4" stroke="#0056a4" stroke-dasharray=""/>
+<circle cx="433.6" cy="221.6" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="458.2" cy="211.1" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="482.8" cy="199.4" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="531.9" cy="172.8" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="581.1" cy="142.1" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="630.2" cy="107.2" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+<circle cx="679.4" cy="67.4" r="4" fill="#0056a4" stroke="#fff" stroke-width="1.5"/>
+</g>
+<circle cx="433.6" cy="221.6" r="4.2" fill="#13283e" stroke="#fff" stroke-width="1.5"/>
+<text x="433.6" y="209.6" text-anchor="middle" font-size="13" fill="#13283e" font-weight="600">7.5 fJ</text>
+<circle cx="482.8" cy="199.4" r="4.2" fill="#13283e" stroke="#fff" stroke-width="1.5"/>
+<text x="482.8" y="187.4" text-anchor="middle" font-size="13" fill="#13283e" font-weight="600">11.8 fJ</text>
+<circle cx="679.4" cy="67.4" r="4.2" fill="#13283e" stroke="#fff" stroke-width="1.5"/>
+<text x="679.4" y="55.4" text-anchor="middle" font-size="13" fill="#13283e" font-weight="600">37.7 fJ</text>
+</g>
+</svg>

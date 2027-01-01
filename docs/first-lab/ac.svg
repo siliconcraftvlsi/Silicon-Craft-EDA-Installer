@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="386" viewBox="0 0 620 386" role="img" aria-labelledby="title desc">
+  <title id="title">Inverter AC gain at the switching point</title>
+  <desc id="desc">At a 0.869827 volt input bias, the nominal small-signal gain is 22.06 decibels. It falls by three decibels at about 478 megahertz and reaches unity near 6.10 gigahertz.</desc>
+  <rect width="620" height="386" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#13283e">
+    <text x="70" y="29" text-anchor="start" font-size="21" font-weight="bold" fill="#344960">Gain (dB)</text>
+    <path d="M70 55L70 307" fill="none" stroke="#d3dfe6" stroke-width="1.4"/>
+    <text x="70" y="335" text-anchor="middle" font-size="20" font-weight="normal" fill="#344960">1 k</text>
+    <path d="M133 55L133 307" fill="none" stroke="#d3dfe6" stroke-width="1.4"/>
+    <path d="M196 55L196 307" fill="none" stroke="#d3dfe6" stroke-width="1.4"/>
+    <text x="196" y="335" text-anchor="middle" font-size="20" font-weight="normal" fill="#344960">100 k</text>
+    <path d="M259 55L259 307" fill="none" stroke="#d3dfe6" stroke-width="1.4"/>
+    <path d="M322 55L322 307" fill="none" stroke="#d3dfe6" stroke-width="1.4"/>
+    <text x="322" y="335" text-anchor="middle" font-size="20" font-weight="normal" fill="#344960">10 M</text>
+    <path d="M385 55L385 307" fill="none" stroke="#d3dfe6" stroke-width="1.4"/>
+    <path d="M448 55L448 307" fill="none" stroke="#d3dfe6" stroke-width="1.4"/>
+    <text x="448" y="335" text-anchor="middle" font-size="20" font-weight="normal" fill="#344960">1 G</text>
+    <path d="M511 55L511 307" fill="none" stroke="#d3dfe6" stroke-width="1.4"/>
+    <path d="M574 55L574 307" fill="none" stroke="#d3dfe6" stroke-width="1.4"/>
+    <text x="574" y="335" text-anchor="middle" font-size="20" font-weight="normal" fill="#344960">100 G</text>
+    <text x="56" y="314" text-anchor="end" font-size="20" font-weight="normal" fill="#344960">-20</text>
+    <path d="M70 307L574 307" fill="none" stroke="#d3dfe6" stroke-width="1.5"/>
+    <text x="56" y="258" text-anchor="end" font-size="20" font-weight="normal" fill="#344960">-10</text>
+    <path d="M70 251L574 251" fill="none" stroke="#d3dfe6" stroke-width="1.5"/>
+    <text x="56" y="202" text-anchor="end" font-size="20" font-weight="normal" fill="#344960">0</text>
+    <path d="M70 195L574 195" fill="none" stroke="#344960" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="56" y="146" text-anchor="end" font-size="20" font-weight="normal" fill="#344960">10</text>
+    <path d="M70 139L574 139" fill="none" stroke="#d3dfe6" stroke-width="1.5"/>
+    <text x="56" y="90" text-anchor="end" font-size="20" font-weight="normal" fill="#344960">20</text>
+    <path d="M70 83L574 83" fill="none" stroke="#d3dfe6" stroke-width="1.5"/>
+    <polyline points="70,71.48 72.1,71.48 74.2,71.48 76.3,71.48 78.4,71.48 80.5,71.48 82.6,71.48 84.7,71.48 86.8,71.48 88.9,71.48 91,71.48 93.1,71.48 95.2,71.48 97.3,71.48 99.4,71.48 101.5,71.48 103.6,71.48 105.7,71.48 107.8,71.48 109.9,71.48 112,71.48 114.1,71.48 116.2,71.48 118.3,71.48 120.4,71.48 122.5,71.48 124.6,71.48 126.7,71.48 128.8,71.48 130.9,71.48 133,71.48 135.1,71.48 137.2,71.48 139.3,71.48 141.4,71.48 143.5,71.48 145.6,71.48 147.7,71.48 149.8,71.48 151.9,71.48 154,71.48 156.1,71.48 158.2,71.48 160.3,71.48 162.4,71.48 164.5,71.48 166.6,71.48 168.7,71.48 170.8,71.48 172.9,71.48 175,71.48 177.1,71.48 179.2,71.48 181.3,71.48 183.4,71.48 185.5,71.48 187.6,71.48 189.7,71.48 191.8,71.48 193.9,71.48 196,71.48 198.1,71.48 200.2,71.48 202.3,71.48 204.4,71.48 206.5,71.48 208.6,71.48 210.7,71.48 212.8,71.48 214.9,71.48 217,71.48 219.1,71.48 221.2,71.48 223.3,71.48 225.4,71.48 227.5,71.48 229.6,71.48 231.7,71.48 233.8,71.48 235.9,71.48 238,71.48 240.1,71.48 242.2,71.48 244.3,71.48 246.4,71.48 248.5,71.48 250.6,71.48 252.7,71.48 254.8,71.48 256.9,71.48 259,71.48 261.1,71.48 263.2,71.48 265.3,71.48 267.4,71.48 269.5,71.48 271.6,71.48 273.7,71.48 275.8,71.48 277.9,71.48 280,71.48 282.1,71.48 284.2,71.48 286.3,71.48 288.4,71.48 290.5,71.48 292.6,71.48 294.7,71.48 296.8,71.48 298.9,71.48 301,71.48 303.1,71.48 305.2,71.48 307.3,71.48 309.4,71.48 311.5,71.48 313.6,71.48 315.7,71.49 317.8,71.49 319.9,71.49 322,71.49 324.1,71.49 326.2,71.49 328.3,71.5 330.4,71.5 332.5,71.5 334.6,71.51 336.7,71.51 338.8,71.52 340.9,71.52 343,71.53 345.1,71.54 347.2,71.55 349.3,71.56 351.4,71.57 353.5,71.58 355.6,71.6 357.7,71.62 359.8,71.65 361.9,71.67 364,71.71 366.1,71.74 368.2,71.79 370.3,71.84 372.4,71.9 374.5,71.97 376.6,72.05 378.7,72.14 380.8,72.25 382.9,72.37 385,72.51 387.1,72.68 389.2,72.88 391.3,73.1 393.4,73.36 395.5,73.66 397.6,74 399.7,74.39 401.8,74.85 403.9,75.36 406,75.95 408.1,76.62 410.2,77.38 412.3,78.23 414.4,79.19 416.5,80.26 418.6,81.45 420.7,82.78 422.8,84.23 424.9,85.82 427,87.56 429.1,89.44 431.2,91.46 433.3,93.62 435.4,95.92 437.5,98.35 439.6,100.91 441.7,103.58 443.8,106.37 445.9,109.27 448,112.26 450.1,115.33 452.2,118.49 454.3,121.71 456.4,125 458.5,128.35 460.6,131.74 462.7,135.18 464.8,138.66 466.9,142.16 469,145.7 471.1,149.27 473.2,152.85 475.3,156.45 477.4,160.07 479.5,163.7 481.6,167.34 483.7,170.99 485.8,174.65 487.9,178.31 490,181.98 492.1,185.65 494.2,189.31 496.3,192.98 498.4,196.64 500.5,200.3 502.6,203.96 504.7,207.6 506.8,211.24 508.9,214.86 511,218.47 513.1,222.07 515.2,225.64 517.3,229.19 519.4,232.71 521.5,236.2 523.6,239.66 525.7,243.07 527.8,246.44 529.9,249.75 532,253.01 534.1,256.19 536.2,259.31 538.3,262.33 540.4,265.27 542.5,268.11 544.6,270.84 546.7,273.45 548.8,275.94 550.9,278.29 553,280.51 555.1,282.6 557.2,284.54 559.3,286.33 561.4,287.99 563.5,289.5 565.6,290.88 567.7,292.13 569.8,293.25 571.9,294.26 574,295.16" stroke="#075ea7" stroke-width="3.3" fill="none" stroke-linejoin="round"/>
+    <text x="320" y="370" text-anchor="middle" font-size="21" font-weight="bold" fill="#344960">Frequency (Hz, log scale)</text>
+    <text x="574" y="29" text-anchor="end" font-size="20" font-weight="normal" fill="#00675b">TT  /  27 °C  /  10 fF</text>
+    <path d="M427.83 88.28L366.83 125" fill="none" stroke="#00675b" stroke-width="2.2"/>
+    <circle cx="427.83" cy="88.28" r="5" fill="#00675b" stroke="#fff" stroke-width="1.5"/>
+    <text x="362.83" y="133" text-anchor="end" font-size="20" font-weight="bold" fill="#00675b">−3 dB at 478 MHz</text>
+    <path d="M497.48 195L425.48 246" fill="none" stroke="#ab3b0e" stroke-width="2.2"/>
+    <circle cx="497.48" cy="195" r="5" fill="#ab3b0e" stroke="#fff" stroke-width="1.5"/>
+    <text x="419.48" y="251" text-anchor="end" font-size="20" font-weight="bold" fill="#ab3b0e">Unity at 6.10 GHz</text>
+
+  </g>
+</svg>
