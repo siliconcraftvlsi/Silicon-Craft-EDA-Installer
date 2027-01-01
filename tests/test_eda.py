@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Offline tests. Run with python3 tests/test_eda.py."""
 import fcntl
 import os
