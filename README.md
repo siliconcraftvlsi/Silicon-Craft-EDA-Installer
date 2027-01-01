@@ -213,7 +213,7 @@ See the [validation report](VALIDATION.md) for the test environment, measured re
 - Inspect `logs/install-*.log` and the accompanying `.packages` list in your prefix. Ubuntu package versions follow the configured repositories. Archive hashes, the ORFS Git commit and the OpenLane image digest are pinned in the script.
 - `--verify` uses temporary test files. It checks selected PDK files, compiles and simulates RTL, lints and synthesizes it, runs a transistor DC test and an LVS comparison, loads both digital libraries in OpenROAD, and tests selected timing and RISC-V executables. The OpenLane check starts the image and prints its version. The two full GCD flows are separate commands.
 - If verification reports an installer running, wait for the other operation to finish. Keep the installation marker in place.
-- For offline project tests, run `python3 tests/test_eda.py`. The tests use Python’s standard library and run the counter exercise when Icarus is available.
+- For offline project tests, run `/usr/bin/python3 tests/test_eda.py`. The tests use Python’s standard library and run the counter exercise when Icarus is available.
 - To [report a bug](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/issues/new/choose), include `bash sc-eda.sh --version`, your Ubuntu version, selected groups and the first error. Remove personal and confidential information.
 
 ## Acknowledgments

@@ -1,5 +1,8 @@
-#!/usr/bin/env python3
-"""Offline tests. Run with python3 tests/test_eda.py."""
+#!/usr/bin/python3
+"""Run ./tests/test_eda.py with Ubuntu's default /usr/bin/python3.
+
+To use another interpreter, run it explicitly, e.g. python3 tests/test_eda.py.
+"""
 import fcntl
 import os
 from pathlib import Path

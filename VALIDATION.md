@@ -22,10 +22,10 @@ The v3.1.0 checks did not repeat the full native build, OpenLane flow or both GD
 
 ## Reproduction
 
-Run the offline tests from the project root. The counter test skips when Icarus Verilog is missing. The prefix test requires an ordinary Ubuntu 24.04 x86-64 account.
+Run the offline tests from the project root. On `main`, `./tests/test_eda.py` uses Ubuntu’s `/usr/bin/python3` even when a virtual environment is active. To use your active interpreter instead, run `python3 tests/test_eda.py`. The counter test skips when Icarus Verilog is missing. The prefix test requires an ordinary Ubuntu 24.04 x86-64 account.
 
 ```bash
-python3 tests/test_eda.py
+/usr/bin/python3 tests/test_eda.py
 bash sc-eda.sh --all --dry-run
 ```
 
