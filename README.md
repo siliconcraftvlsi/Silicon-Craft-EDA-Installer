@@ -127,31 +127,96 @@ Use `--prefix "$HOME/eda-sc"` for another installation. Repeat that prefix whene
 
 [Choose a lab](labs/README.md) · [Setup manual](manuals/00-workstation.pdf) · [Worked results](VALIDATION.md#lab-results)
 
-All four exercises are free and independent. Install your chosen profile and source the activation file. Run the commands from the repository root, using a path without spaces. Lab 01 includes a direct Icarus-only option.
+Choose **one** free exercise. Each runs independently on Ubuntu 24.04 x86-64. Open a goal for the short exercise or its PDF for the longer lab.
 
-| Goal | What you need | What to check | User manual |
-| --- | --- | --- | --- |
-| [01 · Simulate an 8-bit counter](labs/01-counter/README.md) | Icarus Verilog or `--digital` | Distinguish rollover from a synchronous reset and catch an intentional bug. | [PDF](manuals/01-counter.pdf) |
-| [02 · Simulate a SKY130 inverter](labs/02-inverter/README.md) | `--analog` | Measure the input voltage where input and output are equal. | [PDF](manuals/02-inverter.pdf) |
-| [03 · Compare two digital layouts](labs/03-asap7/README.md) | `--physical` | Open both GCD layouts and identify the top cell in KLayout. | [PDF](manuals/03-asap7.pdf) |
-| [04 · Build the SKY130 counter layout](labs/04-sky130/README.md) | `--openlane` | Locate the final GDS and review the DRC and LVS results. | [PDF](manuals/04-sky130.pdf) |
+| Goal and manual | What&nbsp;you&nbsp;need | What to check |
+| --- | --- | --- |
+| [01 · Simulate an 8-bit counter](examples/counter/README.md) · [PDF](manuals/01-counter.pdf) | Icarus Verilog or<br>`--digital` | Tell rollover from synchronous reset. Catch a bug. |
+| [02 · Simulate a SKY130 inverter](#sky130-inverter) · [PDF](manuals/02-inverter.pdf) | `--analog` | Find where Vin = Vout. |
+| [03 · Compare two digital layouts](#sky130hd-and-asap7-layouts) · [PDF](manuals/03-asap7.pdf) | `--physical` | Identify both top cells in KLayout. |
+| [04 · Build the SKY130 counter layout](#sky130-counter-layout) · [PDF](manuals/04-sky130.pdf) | `--openlane` | Find the GDS. Review DRC and LVS. |
+
+**Shared setup.** Start Bash in the repository root, beside `sc-eda.sh`. Use paths without spaces. Stay in the same terminal. Each exercise prints a fresh directory under `/tmp`. Save the files you want to keep before a reboot.
+
+**Standalone Icarus.** Run `command -v iverilog && command -v vvp`. If both paths appear, skip activation and go straight to [Lab 01](examples/counter/README.md). It uses the default 10 ns clock. The [full counter lab](labs/01-counter/README.md) overrides it to 20 ns.
+
+**Managed installation.** Use your [installed profile](#choose-a-profile). Set `profile` to the one flag in your row. For a custom installation, set `prefix` to the directory you passed to `--prefix`. If activation or verification fails, check the prefix and profile. Leave the lab unverified until both steps succeed.
 
 ```bash
-make -C labs rtl       # Lab 01 with --digital
-make -C labs inverter  # Lab 02
-make -C labs gcd       # Lab 03
-make -C labs sky130    # Lab 04
+# Example for Lab 02. Change this flag for your lab.
+profile=--analog
+prefix="$HOME/.local/share/silicon-craft-eda"
+source "$prefix/activate" &&
+  bash sc-eda.sh "$profile" --prefix "$prefix" --verify
 ```
-
-### SKY130HD and ASAP7 layouts
-
-The [physical design guide](labs/03-asap7/README.md) compares the bundled ORFS GCD designs and extends the counter exercise to predictive ASAP7. Use `make -C labs asap7` for the counter and `make -C labs asap7-drc` to inspect the seven KLayout markers. The GCD reference commands `sc-gcd sky130hd` and `sc-gcd asap7` remain available. Work in a fresh project directory for an independent run.
 
 ### SKY130 inverter
 
-The [inverter lab](labs/02-inverter/README.md) includes a SPICE template and sweep program. The [reference measurements](VALIDATION.md#lab-results) show the crossing shift when the PMOS width doubles.
+**02 · Where does Vin equal Vout?** Use `--analog` with Ngspice and SKY130A. **Predict** which way the crossing moves if you double only the PMOS width.
+
+1. Follow the [inverter circuit](labs/02-inverter/README.md) from the supply to ground. Each device lists drain, gate, source and body (D, G, S, B). Both gates see Vin. The drains meet at Vout. Each body connects to its source rail.
+
+![SKY130A inverter. PMOS source and body connect to 1.8 V. NMOS source and body connect to ground. Both lengths are 0.15 µm. NMOS width is 1 µm and PMOS width changes from 2 to 4 µm.](docs/first-lab/inverter.svg)
+
+2. Sweep Vin from 0 to 1.8 V in 10 mV steps at the typical (TT) corner and 27 °C. Run this entire block. Bash expands the model path in the deck. In `w4`, change only the PMOS width from 2 to 4 µm.
+
+```bash
+(
+set -eu
+run=$(mktemp -d /tmp/sc-inverter.XXXXXXXX)
+echo "Results: $run"
+mkdir "$run/w2" "$run/w4"
+cat > "$run/w2/inverter.sp" <<SPICE
+Silicon Craft VLSI - SKY130A inverter DC transfer
+.lib "$SKY130A/libs.tech/ngspice/sky130.lib.spice" tt
+.temp 27
+Vdd vdd 0 1.8
+Vin in 0 0
+Xp out in vdd vdd sky130_fd_pr__pfet_01v8 W=2 L=0.15
+Xn out in 0 0 sky130_fd_pr__nfet_01v8 W=1 L=0.15
+.control
+dc Vin 0 1.8 0.01
+set wr_singlescale
+set wr_vecnames
+wrdata transfer.dat v(out)
+meas dc high find v(out) at=0
+meas dc low find v(out) at=1.8
+meas dc crossing when v(out)=v(in) cross=1
+quit
+.endc
+.end
+SPICE
+sed '/^Xp /s/W=2 /W=4 /' "$run/w2/inverter.sp" > "$run/w4/inverter.sp"
+for dir in "$run/w2" "$run/w4"; do
+  echo "$dir"
+  cd "$dir"
+  ngspice -n -b inverter.sp > run.log 2>&1
+  awk 'NR > 1 && NF {n++} END {print n, "samples"; exit(n != 181)}' transfer.dat
+  grep -E '^(high|low|crossing)[[:space:]]+=' run.log
+  grep -Eq '^crossing[[:space:]]+=[[:space:]]*[0-9]' run.log
+done
+)
+```
+
+3. Check each `transfer.dat` for **181 samples** after the header. Both endpoints count. At Vin = 0 V the PMOS pulls Vout near 1.8 V. At Vin = 1.8 V the NMOS pulls Vout near ground. Read `crossing` from each `run.log`. It estimates the first intersection with the grey unity line. This plot uses both measured `transfer.dat` files from Ngspice 42.
+
+![Measured Ngspice 42 data. Vout falls as Vin rises. The 2 µm curve meets Vout = Vin near 0.870 V and the 4 µm curve near 0.906 V. Both axes are in volts.](docs/first-lab/transfer.svg)
+
+| PMOS width | Your first crossing (V) | [Published reference](VALIDATION.md#lab-results) (V) |
+| --- | --- | --- |
+| 2 µm | _____ | 0.869827 |
+| 4 µm | _____ | 0.905816 |
+
+Use these values as references, never as pass limits. A wider PMOS pulls up more strongly. Vin must rise further for the NMOS to balance it.
+
+**Missing data?** Check `run.log` for a model error. Verify `test -r "$SKY130A/libs.tech/ngspice/sky130.lib.spice"` after activation. Repeat step 2 in a fresh run.
+
+**Interpret.** Why can a crossing fall between two 10 mV samples?
 
 ### SKY130 analog tools
+
+<details>
+<summary>Optional Magic and Xschem launchers</summary>
 
 For these launchers, install the `--analog` profile or the full native suite and source `activate`. The activation file exports `PDK_ROOT`, `PDK`, `SKY130A`, `SKY130B`, `ASAP7_PDK`, `ASAP7_PLATFORM`, `SKY130HD_PLATFORM` and `ORFS_ROOT` for installed components. ORFS uses its own pinned digital views. The separate Open_PDKs installation serves Magic, Xschem, Ngspice, Netgen and OpenLane.
 
@@ -163,13 +228,161 @@ SC_SKY130_VARIANT=sky130B magic-sky130
 
 The original `magic` and `xschem` commands remain available without menus. The SKY130 launchers forward command-line arguments.
 
+</details>
+
+### SKY130HD and ASAP7 layouts
+
+**03 · Can the same greatest common divisor (GCD) circuit look different?** Use `--physical` and a graphical desktop for KLayout. **Predict** whether the top cell name or its dimensions will change.
+
+1. Trace the two OpenROAD Flow Scripts (ORFS) builds. SKY130HD and predictive 7 nm ASAP7 each supply a cell library and timing constraints (SDC).
+
+```mermaid
+flowchart TD
+  accTitle: One GCD design on two platforms
+  accDescr: Shared GCD RTL feeds separate SKY130HD and predictive ASAP7 builds. Each has its own library, timing constraints and GDS.
+  R["Shared GCD RTL"] --> S["SKY130HD"]
+  R --> A["Predictive ASAP7"]
+  S --> SL["HD cells + SDC"]
+  A --> AL["ASAP7 cells + SDC"]
+  SL --> SG["SKY130HD GDS"]
+  AL --> AG["ASAP7 GDS"]
+```
+
+2. Run both launchers in the same new directory. Each writes to a different platform folder. Back at the repository root, use [KLayout’s Python reader](labs/inspect_gds.py) to print the top cell and bounding box. For a headless run, omit the `klayout` line.
+
+```bash
+(
+set -eu
+command -v sc-gcd
+run=$(mktemp -d /tmp/sc-gcd.XXXXXXXX)
+echo "Results: $run"
+(cd "$run" && sc-gcd sky130hd && sc-gcd asap7)
+sky="$run/results/sky130hd/gcd/base/6_final.gds"
+asap="$run/results/asap7/gcd/base/6_final.gds"
+"$SC_EDA_ROOT/python/bin/python3" labs/inspect_gds.py \
+  gcd "$sky" "$asap"
+klayout "$sky" "$asap"
+)
+```
+
+3. Select each layout tab. In **Cells**, double-click the root `gcd` and choose **Zoom Fit**. Expand the triangle beside `gcd` to see the child cells. Show all hierarchy levels. Record the width and height from the terminal in µm. Note one visible feature of each layout.
+
+| SKY130HD | Predictive ASAP7 |
+| --- | --- |
+| ![SKY130HD GCD in KLayout. Five broad horizontal stripes span the layout.](docs/first-lab/sky130hd.png) | ![ASAP7 GCD in KLayout. Two pairs of broad horizontal stripes sit near the edges.](docs/first-lab/asap7.png) |
+| `gcd` · 80.040 × 81.600 µm. Five evenly spaced green stripes. | `gcd` · 8.694 × 8.640 µm. Paired green stripes near the top and bottom. |
+
+These [v3.2.0 reference views](VALIDATION.md#lab-results) show selected routing layers in KLayout. Each view is fitted separately. Your layer colours and dimensions may differ.
+
+| Your run | SKY130HD | ASAP7 |
+| --- | --- | --- |
+| Top cell | _____ | _____ |
+| Width × height (µm) | _____ × _____ | _____ × _____ |
+| One visible difference | _____ | _____ |
+
+**Blank view?** Select the top cell again, show all layers and fit the view. On a headless machine the reader still checks both files. Leave the visual comparison unverified until you have a display.
+
+**Interpret.** Why can’t the smaller box prove a faster design? Consider the different cells, loads and timing constraints. You would need comparable timing reports.
+
+The [physical design guide](labs/03-asap7/README.md) also covers the separate ASAP7 **counter**. Its seven open KLayout markers belong to that exercise.
+
 ### SKY130 counter layout
 
-The [SKY130 guide](labs/04-sky130/README.md) uses the [shared RTL](examples/counter/counter.v), [timing constraints](examples/counter/counter.sdc) and [OpenLane configuration](examples/counter/config.json). Find the last successful layout at `labs/build/sky130-final/gds/counter.gds` and the checks in `labs/build/sky130-final/metrics.json`.
+**04 · Does the routed counter match its netlist?** Use `--openlane` with rootless Podman. **Predict** whether a wire connected to the wrong pin could pass a spacing check.
 
-For your own design, keep configuration and inputs in a dedicated project folder and run `sc-openlane path/to/project/config.json`. The container mounts the project read-write and SKY130 read-only with runtime networking disabled. Check user namespaces and subordinate UID/GID assignments if `podman info` fails.
+1. Follow the [shared RTL](examples/counter/counter.v) through the flow. The [configuration](examples/counter/config.json) sets a 20 ns clock target (50 MHz). The [SDC](examples/counter/counter.sdc) supplies the timing constraints. You need timing reports to show whether the design meets that target. The testbench uses simulation delays and checks. Only the counter hardware goes into synthesis.
 
-The [pin map](labs/04-sky130/pin-map.csv) describes a core without bond pads. A shuttle or package has yet to be selected. Neither layout is ready for fabrication.
+```mermaid
+flowchart TD
+  accTitle: SKY130A counter implementation and checks
+  accDescr: Synthesis creates a netlist. Floorplanning, placement, clock tree synthesis and routing produce the layout. DRC checks geometry. LVS compares extracted connectivity with the netlist.
+  S[Synthesis] --> F[Floorplan] --> P[Placement]
+  P --> C["Clock tree synthesis (CTS)"] --> R[Routing]
+  R --> G[GDS]
+  R --> D["Routing DRC"]
+  G --> M["DRC (Magic, KLayout)"]
+  G --> L["LVS"]
+```
+
+2. Check the launcher and require rootless mode. Copy just the three inputs. The launcher mounts this project read-write and SKY130 read-only. Container networking is disabled.
+
+```bash
+(
+set -eu
+command -v sc-openlane
+rootless=$(podman info --format '{{.Host.Security.Rootless}}')
+echo "Rootless: $rootless"
+test "$rootless" = true
+project=$(mktemp -d /tmp/sc-sky130.XXXXXXXX)
+echo "Project: $project"
+cp examples/counter/{counter.v,counter.sdc,config.json} "$project/"
+sc-openlane "$project/config.json" -j 1
+
+shopt -s nullglob
+set -- "$project"/runs/*/final
+if (( $# != 1 )); then
+  echo "Unverified. Expected one final directory."
+  exit 1
+fi
+final=$1
+for file in "$final/gds/counter.gds" "$final/metrics.json"; do
+  echo "$file"
+  test -s "$file" || { echo "Missing or empty. Unverified."; exit 1; }
+done
+python3 - "$final/metrics.json" <<'PY'
+import json, sys
+with open(sys.argv[1]) as f:
+    metrics = json.load(f)
+keys = ("route__drc_errors", "magic__drc_error__count",
+        "klayout__drc_error__count", "design__lvs_error__count")
+complete = True
+for key in keys:
+    value = metrics.get(key)
+    if type(value) is not int or value < 0:
+        value = "UNVERIFIED"
+        complete = False
+    print(key, value)
+if not complete:
+    sys.exit("Check the metric names and the run logs.")
+PY
+)
+```
+
+3. Use only the printed `runs/<run>/final/gds/counter.gds` and `final/metrics.json` from this project. Copy the four final counts below. Ignore intermediate keys ending in `__iter:N`. Zero means that check reported no errors. A failed run, missing file, absent key or invalid count is **unverified**. Never fill a blank with zero.
+
+| Check and metric key | Errors |
+| --- | --- |
+| Routing DRC<br>`route__drc_errors` | _____ |
+| Magic DRC<br>`magic__drc_error__count` | _____ |
+| KLayout DRC<br>`klayout__drc_error__count` | _____ |
+| LVS<br>`design__lvs_error__count` | _____ |
+
+**Podman fails?** Run `podman info` as a regular user. Check user namespaces and subordinate UID/GID assignments.
+
+- **Design rule checking (DRC)** checks geometry such as width and spacing. In this run, inspect the `*-openroad-detailedrouting`, `*-magic-drc` or `*-klayout-drc` reports.
+- **Layout versus schematic (LVS)** compares extracted connections with the netlist. Check `*-netgen-lvs` for opens, shorts or device mismatches.
+
+**Interpret.** What evidence would you check if all DRC counts were zero but LVS found a short?
+
+**Scope.** The [SKY130 guide](labs/04-sky130/README.md) and [pin map](labs/04-sky130/pin-map.csv) describe a teaching core without bond pads. No shuttle or package has been selected. None of these exercises provides fabrication signoff.
+
+**Release evidence.** The [v3.0.0 layout baseline](VALIDATION.md#gds-tests) used fallback constraints for the counter. The [v3.1.0 release checks](VALIDATION.md#version-310-checks) did not repeat those layout flows. The [v3.2.0 results](VALIDATION.md#lab-results) used the explicit counter SDC. Keep your measurements separate.
+
+<details>
+<summary>Optional Makefile exercises and their output paths</summary>
+
+Use a separate checkout for these longer runs. The Makefile reuses `labs/build`. Choose only your installed profile.
+
+| Profile | Run one command |
+| --- | --- |
+| `--digital` | `make -C labs rtl` (20 ns) |
+| `--analog` | `make -C labs inverter` |
+| `--physical` | `make -C labs gcd` |
+| `--openlane` | `make -C labs sky130` |
+
+The Makefile’s last successful SKY130 result is at `labs/build/sky130-final/gds/counter.gds` with `labs/build/sky130-final/metrics.json`. For the predictive counter extension use `make -C labs asap7` and `make -C labs asap7-drc`.
+
+</details>
 
 ## Recovery and verification
 

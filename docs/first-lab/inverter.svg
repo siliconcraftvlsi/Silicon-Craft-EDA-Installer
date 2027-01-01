@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="436" viewBox="0 0 590 436" role="img" aria-labelledby="title desc">
+  <title id="title">SKY130A CMOS inverter at 1.8 V</title>
+  <desc id="desc">Vin drives both gates. The PMOS body and source connect to 1.8 V. The NMOS body and source connect to ground. Both drains share Vout. Only the PMOS width changes in the second sweep.</desc>
+  <rect width="590" height="436" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#13283e">
+    <g stroke="#162d45" stroke-width="3.5" fill="none" stroke-linejoin="round">
+      <path d="M159 46H330 M235 46V81H179 M179 149H235V283H179 M179 351H235V391"/>
+      <path d="M210 391H260 M219 400H251 M228 409H242"/>
+      <path stroke="#006354" d="M179 115H297V46 M179 317H297V372H235"/>
+      <path stroke="#0056a4" d="M30 216H106 M106 115V317H156 M106 115H138"/>
+      <circle cx="147" cy="115" r="9" stroke="#0056a4"/>
+      <path stroke="#0056a4" d="M156 76V154 M156 278V356"/>
+      <path stroke-width="6" d="M179 69V93 M179 103V127 M179 137V161 M179 271V295 M179 305V329 M179 339V363"/>
+      <path d="M235 216H423"/>
+    </g>
+    <g fill="#006354">
+      <path d="M201 106L220 115L201 124Z M220 308L201 317L220 326Z"/>
+      <circle cx="297" cy="46" r="5"/><circle cx="235" cy="372" r="5"/>
+      <text x="314" y="122">B</text><text x="314" y="324">B</text>
+    </g>
+    <g font-weight="bold">
+      <text x="235" y="30" text-anchor="middle">VDD = 1.8 V</text>
+      <text x="263" y="415">GND = 0 V</text>
+      <text x="29" y="201" fill="#0056a4">Vin</text><text x="437" y="223">Vout</text>
+      <text x="365" y="87">PMOS</text><text x="365" y="289">NMOS</text>
+    </g>
+    <g fill="#0056a4">
+      <circle cx="106" cy="216" r="5"/>
+      <text x="80" y="122">G</text><text x="80" y="324">G</text>
+    </g>
+    <circle cx="235" cy="46" r="5"/><circle cx="235" cy="216" r="5"/>
+    <text x="247" y="87">S</text><text x="247" y="156">D</text>
+    <text x="247" y="289">D</text><text x="247" y="358">S</text>
+    <text x="365" y="120">W = 2 → 4 µm</text><text x="365" y="151">L = 0.15 µm</text>
+    <text x="365" y="322">W = 1 µm</text><text x="365" y="353">L = 0.15 µm</text>
+  </g>
+</svg>

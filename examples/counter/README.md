@@ -2,62 +2,69 @@
 
 [Silicon Craft VLSI](../../README.md) · [20 ns lab and specification](../../labs/01-counter/README.md) · [SKY130 integration](../../labs/04-sky130/README.md)
 
-This short exercise uses the default 10 ns clock. The full lab uses a 20 ns period.
+**You need** Icarus Verilog (`iverilog` and `vvp`) or the [digital profile](../../README.md#choose-a-profile). No PDK or display is needed. Start in Bash at the repository root. Use the [shared setup](../../README.md#first-lab) only for a managed installation.
 
-An unsigned 8-bit register can represent 256 values, from 0 through 255. In this lab you’ll use a waveform to tell whether the counter returned to zero because it rolled over or because the clock sampled a reset.
-
-Read the `always` block in [counter.v](counter.v). Before running the test, predict what happens in each case.
-
-1. The count is 255 and `rst` is low. What value appears after the next rising clock edge?
-2. The count is 1 and `rst` goes high halfway between rising edges. Does the count change immediately?
+**Predict.** Read [counter.v](counter.v). What follows 255 with `rst=0`? If reset rises between rising clock edges when the count is 1, when should it clear?
 
 ## Run the experiment
 
-Use Icarus Verilog (`iverilog` and `vvp`). The [digital installation profile](../../README.md#choose-a-profile) includes both. You can also use an existing Icarus installation. This simulation needs no PDK, container or graphical desktop.
-
-From the repository root, run the following commands in Bash. They put the simulation and waveform in a new temporary directory.
+1. Compile the design under test (DUT) and [SystemVerilog testbench](counter_tb.sv). Run only if compilation succeeds. Keep this terminal open.
 
 ```bash
-lab=$(mktemp -d)
+lab=$(mktemp -d /tmp/sc-counter.XXXXXXXX) &&
+src=examples/counter &&
 iverilog -g2012 -s counter_tb -o "$lab/sim" \
-  examples/counter/counter.v examples/counter/counter_tb.sv
-(cd "$lab" && vvp ./sim +trace)
+  "$src/counter.v" "$src/counter_tb.sv" &&
+(cd "$lab" && vvp ./sim +trace) &&
+test -s "$lab/counter.vcd" &&
+printf 'Trace: %s/counter.vcd\n' "$lab"
 ```
 
-A successful run prints this line.
+2. **Headless check.** Expect this line and a path to a nonempty VCD waveform.
 
 ```text
 PASS: count sequence, 255-to-0 rollover and synchronous reset
 ```
 
-The [testbench](counter_tb.sv) checks every count from 1 to 255. It samples on falling edges so that the design has finished updating after each rising edge. If an observation is wrong, the simulation reports the time, expected value and actual value.
-
 ## Read the waveform
 
-If GTKWave is installed, run `gtkwave "$lab/counter.vcd"` in the same terminal. Expand `counter_tb`, add `clk`, `rst` and `count`, then display `count` as unsigned decimal. Zoom in on the final 40 ns.
+3. Follow the blue bus. The testbench toggles `clk` every 5 ns. Its default period is **10 ns**. The DUT writes on rising edges. The testbench checks counts 1 through 255 on falling edges. This lets the register update settle first.
 
-| Time | Observation | Explanation |
-| --- | --- | --- |
-| 2555 ns | `count` becomes 255 | All eight bits are high. |
-| 2565 ns | `count` becomes 0 while `rst` is low | The sum is 256. Only the low eight bits fit in the register. |
-| 2575 ns | `count` becomes 1 | Counting continues. |
-| 2580 ns | `rst` rises and `count` stays at 1 | The reset is synchronous. |
-| 2585 ns | `count` becomes 0 | The rising edge samples the asserted reset. |
+![Timing in ns. The correct and faulty buses wrap from 255 to 0 at 2565 and reach 1 at 2575. Reset rises at 2580. At 2582 the correct bus is 1 and the faulty bus is 0. The correct bus clears at 2585.](../../docs/first-lab/counter.svg)
+
+| Time (ns) | Evidence |
+| --- | --- |
+| 2555 → 2565 | With reset low, 255 + 1 needs nine bits. The low eight bits are zero. |
+| 2575 → 2580 | The count reaches 1. Reset rises at the falling edge. The count stays at 1. |
+| 2582 → 2585 | The extra check still sees 1 after 2 ns. A synchronous reset takes effect only at the next rising edge. |
+
+**Optional GTKWave.** Run `gtkwave "$lab/counter.vcd"`. Expand `counter_tb`. Add `clk`, `rst` and `count[7:0]`. Set the bus to unsigned decimal. Zoom to 2550–2590 ns. The orange bus is from the separate fault run below.
 
 ## Try to break the test
 
-What would change if reset took effect immediately? In the same terminal, add `posedge rst` to the sensitivity list of a temporary copy. The original design stays unchanged.
+4. Make reset **asynchronous** in a temporary copy. Adding `posedge rst` clears the register as soon as reset rises at 2580 ns. The trace in `$bad/counter.vcd` ends at the failed check.
 
 ```bash
+bad=$(mktemp -d /tmp/sc-async.XXXXXXXX) &&
 sed 's/@(posedge clk)/@(posedge clk or posedge rst)/' \
-  examples/counter/counter.v > "$lab/async.v"
-iverilog -g2012 -s counter_tb -o "$lab/async" \
-  "$lab/async.v" examples/counter/counter_tb.sv
-(cd "$lab" && vvp ./async)
+  examples/counter/counter.v > "$bad/async.v" &&
+iverilog -g2012 -s counter_tb -o "$bad/sim" \
+  "$bad/async.v" examples/counter/counter_tb.sv &&
+(cd "$bad" && vvp ./sim +trace)
 ```
 
-**This run should fail at 2582 ns.** The modified circuit clears its output as soon as reset rises. The test checks two nanoseconds later, before the next rising clock edge. That one check distinguishes the two reset behaviours.
+**Expected failure.** The simulator exits nonzero. Look for this exact part of the fatal message.
+
+```text
+At 2582 ns, expected 1 but saw 0
+```
+
+**If compilation fails**, the detector has not run. Check your working directory and keep `-g2012`. Only the timed mismatch above confirms the injected fault.
+
+Run step 1 again with the original DUT to confirm the repair.
+
+**Interpret.** Why would a check only after the 2585 ns rising edge miss this bug?
 
 ## Next experiment
 
-Use the [OpenLane counter instructions](../../README.md#sky130-counter-layout) to turn the original counter into a SKY130 layout. The [configuration](config.json) selects only `counter.v` for synthesis. The testbench stays in the simulator.
+The [OpenLane counter instructions](../../README.md#sky130-counter-layout) use a **20 ns** target. The [configuration](config.json) selects only `counter.v` for synthesis. The [full lab](../../labs/01-counter/README.md) uses 20 ns in its Makefile. With that period, the [published fault check](../../VALIDATION.md#lab-results) occurs at 5162 ns.

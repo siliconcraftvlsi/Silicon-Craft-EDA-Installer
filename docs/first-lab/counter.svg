@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="365" viewBox="0 0 610 365" role="img" aria-labelledby="title desc">
+  <title id="title">Synchronous and asynchronous resets, 2550–2590 ns</title>
+  <desc id="desc">At 2565 ns both 8-bit counts wrap. The faulty register clears at 2580 ns, fails at 2582 ns and stops. The synchronous register clears at 2585 ns.</desc>
+  <rect width="610" height="365" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#13283e">
+    <g font-weight="bold">
+      <text x="14" y="32">Time (ns)</text>
+      <text x="14" y="89">clk</text>
+      <text x="14" y="154">rst</text>
+      <text x="14" y="222" fill="#0056a4">count[7:0]</text>
+      <text x="14" y="287" fill="#a23905">Faulty</text>
+    </g>
+    <g text-anchor="middle" font-weight="bold">
+      <text x="181" y="32">2555</text><text x="291" y="32">2565</text>
+      <text x="401" y="32">2575</text><text x="511" y="32">2585</text>
+    </g>
+    <path d="M181 40V305 M291 40V305 M401 40V305 M511 40V245" fill="none" stroke="#8294a5" stroke-width="1.8" stroke-dasharray="5 5"/>
+    <path d="M456 102V305 M478 187V305" fill="none" stroke="#8a3911" stroke-width="2" stroke-dasharray="4 4"/>
+    <g fill="none" stroke-width="3.5" stroke-linejoin="round">
+      <path stroke="#13283e" d="M126 100H181V62H236V100H291V62H346V100H401V62H456V100H511V62H566V100H566"/>
+      <path stroke="#006354" d="M126 165H456V127H566"/>
+      <path stroke="#0056a4" d="M126 194H175L187 234H285L297 194H395L407 234H505L517 194H566 M126 234H175L187 194H285L297 234H395L407 194H505L517 234H566"/>
+      <path stroke="#a23905" d="M126 259H175L187 299H285L297 259H395L407 299H450L462 259H478 M126 299H175L187 259H285L297 299H395L407 259H450L462 299H478 M478 259V299"/>
+    </g>
+    <g font-size="22" text-anchor="middle" font-weight="bold">
+      <g fill="#0056a4">
+        <text x="151" y="222">254</text><text x="236" y="222">255</text>
+        <text x="346" y="222">0</text><text x="433" y="222">1</text><text x="546" y="222">0</text>
+      </g>
+      <g fill="#a23905">
+        <text x="151" y="287">254</text><text x="236" y="287">255</text>
+        <text x="346" y="287">0</text><text x="429" y="287">1</text>
+        <text x="539" y="287">0</text>
+      </g>
+    </g>
+    <circle cx="478" cy="279" r="5" fill="#a23905"/>
+    <path d="M478 279H521 M456 305L384 326 M478 305L517 326" fill="none" stroke="#a23905" stroke-width="2"/>
+    <text x="384" y="351" text-anchor="end">2580 · reset rises</text>
+    <text x="516" y="351" text-anchor="middle" fill="#a23905">2582 · fail</text>
+  </g>
+</svg>
