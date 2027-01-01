@@ -32,6 +32,10 @@ The [testbench](counter_tb.sv) checks every count from 1 to 255. It samples on f
 
 ## Read the waveform
 
+![At 2582 ns the original holds 1 while the faulty copy has cleared.](timing.svg)
+
+*Expected timing from the testbench. The bottom trace shows the temporary fault introduced below.*
+
 If GTKWave is installed, run `gtkwave "$lab/counter.vcd"` in the same terminal. Expand `counter_tb`, add `clk`, `rst` and `count`, then display `count` as unsigned decimal. Zoom in on the final 40 ns.
 
 | Time | Observation | Explanation |
@@ -55,6 +59,8 @@ iverilog -g2012 -s counter_tb -o "$lab/async" \
 ```
 
 **This run should fail at 2582 ns.** The modified circuit clears its output as soon as reset rises. The test checks two nanoseconds later, before the next rising clock edge. That one check distinguishes the two reset behaviours.
+
+**Record** the PASS line, the two rising edges that produce zero and the failure time. If the faulty copy passes, run `diff -u examples/counter/counter.v "$lab/async.v"` and confirm only the sensitivity list changed. A difference returns status 1.
 
 ## Next experiment
 
