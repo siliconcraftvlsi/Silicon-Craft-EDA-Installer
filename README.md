@@ -121,7 +121,9 @@ Use `--prefix "$HOME/eda-sc"` for another installation. Repeat that prefix whene
 
 ## First lab
 
-Choose an exercise based on the tools you have installed. All four are free to complete independently.
+Choose any one of these four free, independent labs. Start each in a new Bash terminal at the repository root. For installer profiles, source the [activation file](#install) and verify the matching profile before you begin. Use your own prefix if you changed it.
+
+**Lab record** — Save the command, one result or annotated screenshot, and one sentence explaining what it proves. The [published measurements](VALIDATION.md) are reference values. Record your own results separately.
 
 | Goal | What you need | What to check |
 | --- | --- | --- |
@@ -132,22 +134,41 @@ Choose an exercise based on the tools you have installed. All four are free to c
 
 ### SKY130HD and ASAP7 layouts
 
+**Question** — Does the design name change when you change platforms?
+
+```mermaid
+flowchart TD
+  A["GCD RTL"] --> B["SKY130HD cells and constraints"]
+  A --> C["ASAP7 cells and constraints"]
+  B --> D["SKY130HD GDS"]
+  C --> E["ASAP7 GDS"]
+  D --> F["KLayout • check each hierarchy"]
+  E --> F
+```
+
 Activate the environment, create a fresh project directory, and run the two reference designs. The commands use the same GCD RTL and each platform's own constraints.
 
 ```bash
 source "$HOME/.local/share/silicon-craft-eda/activate"
-mkdir -p "$HOME/sc-labs/gcd"
-cd "$HOME/sc-labs/gcd"
-sc-gcd sky130hd
-sc-gcd asap7
-klayout results/sky130hd/gcd/base/6_final.gds results/asap7/gcd/base/6_final.gds
+mkdir -p "$HOME/sc-labs"
+work=$(mktemp -d "$HOME/sc-labs/gcd.XXXXXX") &&
+  cd "$work" &&
+  sc-gcd sky130hd &&
+  sc-gcd asap7 &&
+  klayout results/sky130hd/gcd/base/6_final.gds results/asap7/gcd/base/6_final.gds
 ```
+
+In KLayout, select each layout in turn. Find the root of the **Cells** tree, expand it and use Zoom Fit to check for visible geometry. Record both root names and one visible difference. If a file is missing, inspect that platform’s logs under `logs/` before opening KLayout again.
 
 Both layouts should have a top cell named `gcd`. Their libraries and constraints differ, so layout area alone cannot tell you which process performs better. See the [reference results](VALIDATION.md#gds-tests).
 
 The launcher uses two threads by default. Set `SC_JOBS=4 sc-gcd sky130hd` to override it. Results, reports, intermediate files and logs stay in the current directory. Use a space-free path. ORFS may reuse previous results, so start in a new directory for an independent experiment. The selected ORFS revision contains experimental optimizations. Review routing, timing and verification reports separately.
 
 ### SKY130 inverter
+
+![PMOS pull-up and NMOS pull-down with common gates and drains. The falling transfer curve intersects the unity line near 0.87 V.](examples/inverter.svg)
+
+At low input, the PMOS pulls the output high. At high input, the NMOS pulls it low. The diagonal marks equal input and output voltages.
 
 After installing `--analog` and sourcing `activate`, use Ngspice to see how a CMOS inverter switches. Predict the output at 0 V and 1.8 V input. Then sweep the input in 10 mV steps and find where the output equals the input.
 
@@ -176,7 +197,19 @@ SPICE
 head "$lab/transfer.dat"
 ```
 
+Read `high`, `low` and `crossing` in the terminal. Check the number of data rows with `awk 'END {print NR-1}' "$lab/transfer.dat"` (one header). If the model fails to load, check `ls "$SKY130A/libs.tech/ngspice/sky130.lib.spice"` after activation.
+
 The [reference run](VALIDATION.md#release-checks) produced 181 samples. The output fell from about 1.8 V to nearly 0 V. Input and output were equal near 0.87 V. Try doubling the PMOS width from 2 to 4 µm. Which way does the crossing move? Compare both runs at the same supply voltage and model corner.
+
+Run the wider device in a separate directory to preserve the original data.
+
+```bash
+wide=$(mktemp -d)
+sed 's/W=2 L=/W=4 L=/' "$lab/inverter.sp" > "$wide/inverter.sp"
+(cd "$wide" && ngspice -n -b inverter.sp)
+```
+
+Record both crossings and their difference. The stronger pull-up requires a higher input to balance the pull-down. The published typical-corner run shifted from 0.869827 V to 0.905816 V.
 
 ### SKY130 analog tools
 
@@ -192,6 +225,17 @@ The original `magic` and `xschem` commands remain available without menus. The S
 
 ### SKY130 counter layout
 
+**Goal** — Trace the counter RTL to a layout and check its geometry and connectivity. The [configuration](examples/counter/config.json) selects only `counter.v` and targets a 20 ns clock. The simulation uses a separate 10 ns clock.
+
+```mermaid
+flowchart TD
+  A["RTL and configuration"] --> B["Synthesis and floorplan"]
+  B --> C["Placement and clock tree"]
+  C --> D["Routing and GDS export"]
+  D --> E["DRC • geometry rules"]
+  D --> F["LVS • extracted vs intended circuit"]
+```
+
 For OpenLane, place the configuration and all its design inputs in a dedicated project directory and use paths relative to the configuration. Run `sc-openlane path/to/project/config.json`. The container receives the project directory read-write and the SKY130 tree read-only. Runtime networking is disabled. If `podman info` fails, ask the system administrator to check user namespaces and subordinate UID/GID assignments. You can still run the native profiles.
 
 The repository includes a small SKY130 counter. Run these commands from the repository root after installing `--openlane` or `--all`.
@@ -199,11 +243,34 @@ The repository includes a small SKY130 counter. Run these commands from the repo
 ```bash
 source "$HOME/.local/share/silicon-craft-eda/activate"
 mkdir -p "$HOME/sc-labs"
-cp -r examples/counter "$HOME/sc-labs/"
-sc-openlane "$HOME/sc-labs/counter/config.json"
+project=$(mktemp -d "$HOME/sc-labs/counter.XXXXXX") &&
+  cp examples/counter/{counter.v,config.json} "$project/" &&
+  sc-openlane "$project/config.json"
 ```
 
-Look in the latest run under `~/sc-labs/counter/runs/`. If you have KLayout, open `final/gds/counter.gds` to inspect the layout. Check the design rule check (DRC) and layout versus schematic (LVS) counts in `final/metrics.json` against the [validation report](VALIDATION.md#gds-tests).
+After a successful flow, inspect the single run in this fresh project.
+
+```bash
+python3 - "$project" <<'PY'
+import json, pathlib, sys
+final, = pathlib.Path(sys.argv[1]).glob("runs/*/final")
+gds = final / "gds/counter.gds"
+print(gds, gds.stat().st_size, "bytes")
+metrics = json.loads((final / "metrics.json").read_text())
+for key, value in sorted(metrics.items()):
+    if "drc" in key.lower() or "lvs" in key.lower():
+        print(key, value)
+PY
+```
+
+Record the nonempty GDS path and the error counts below. Open the GDS in KLayout if available. If the final directory is missing, inspect the failed stage in `"$project/runs"`.
+
+| Check | Routing DRC | Magic DRC | KLayout DRC | LVS |
+| --- | ---: | ---: | ---: | ---: |
+| [v3.0.0 baseline](VALIDATION.md#gds-tests) | 0 | 0 | 0 | 0 |
+| Your run | ___ | ___ | ___ | ___ |
+
+Treat missing checks as **unverified**. Investigate nonzero counts in the corresponding stage reports. This example uses fallback timing constraints and does not establish fabrication readiness.
 
 ## Recovery and verification
 
