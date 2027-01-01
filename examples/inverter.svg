@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="724" height="326" viewBox="0 0 724 326">
+<title>Inverter schematic and conceptual transfer curve at typical corner</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" font-size="16" fill="#142d48"><text x="25" y="27">SKY130A CMOS inverter</text>
+<text x="384" y="27">DC transfer • illustrative</text>
+<path d="M212 60V99H180V137H212V198H180V236H212V267M180 118H212V99M180 217H212V236M199 113L207 118L199 123M193 212L185 217L193 222 M168 92V144M168 191V244M60 167H120V118H150M120 167V217H168M212 167H292 M192 267H232M200 274H224M206 281H218 M192 60H232" fill="none" stroke="#142d48" stroke-width="2.5"/>
+<circle cx="159" cy="118" r="8" fill="white" stroke="#142d48" stroke-width="2.5"/><text x="175" y="51">1.8 V</text>
+<text x="16" y="172">Vin</text>
+<text x="296" y="173">Vout</text>
+<text x="225" y="120">PMOS 2 µm</text>
+<text x="225" y="224">NMOS 1 µm</text>
+<text x="20" y="310">Both L = 0.15 µm • bodies tied to sources</text>
+<path d="M458 54V264H668" fill="none" stroke="#142d48" stroke-width="2.5"/>
+<path d="M458 264L668 54" fill="none" stroke="#93a2b0" stroke-width="2.5"/>
+<path d="M458 54C548 54 552 54 560 162S574 264 668 264" fill="none" stroke="#007768" stroke-width="2.5"/>
+<circle cx="560" cy="162" r="5" fill="#ad3514"/><text x="380" y="50">Vout (V)</text>
+<text x="420" y="66">1.8</text>
+<text x="441" y="282">0</text>
+<text x="652" y="283">1.8</text>
+<text x="532" y="310">Vin (V)</text>
+<text x="574" y="166">Vin = Vout</text>
+<text x="574" y="188">≈ 0.87 V</text>
+</g></svg>
