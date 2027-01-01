@@ -1,10 +1,12 @@
-# Silicon Craft VLSI · Open-source EDA installer 3.1.0
+# Silicon Craft VLSI · Open-source EDA installer 3.2.0
 
 **Dr. K. Swaminathan** · Silicic Innova Technologies Pvt Ltd, Chennai
 
-[Download v3.1.0](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/tag/v3.1.0) · [Install](#install) · [Choose tools](#choose-a-profile) · [Free labs](#first-lab) · [Test results](VALIDATION.md) · [Training and support](SUPPORT.md)
+[Download v3.2.0](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/tag/v3.2.0) · [Install](#install) · [Choose tools](#choose-a-profile) · [Free labs](#first-lab) · [Test results](VALIDATION.md) · [Training and support](SUPPORT.md)
 
 **One installer for Ubuntu 24.04 LTS on x86-64.** Use [sc-eda.sh](sc-eda.sh) to set up a Verilog workstation, a SKY130 analog lab or an RTL-to-GDSII flow with SKY130HD and predictive ASAP7. You can combine tool groups in one command.
+
+**[Start here · Four hands-on labs and five PDF manuals](#first-lab)**
 
 ## Our commitment to open VLSI education
 
@@ -16,30 +18,32 @@ We aim to earn the VLSI community’s trust by sharing working designs, practica
 
 Use a regular Ubuntu 24.04 x86-64 account with sudo access for APT. Choose one way to get the project, then run the installer from the extracted or cloned directory.
 
-**Download the installer and labs.** Save the [v3.1.0 archive](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/download/v3.1.0/Silicon-Craft-EDA-Installer-3.1.0.tar.gz) and [SHA256SUMS](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/download/v3.1.0/SHA256SUMS) in the same directory. Check the archive before extracting it.
+**Download the installer and labs.** Save the [v3.2.0 archive](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/download/v3.2.0/Silicon-Craft-EDA-Installer-3.2.0.tar.gz) and [SHA256SUMS](https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer/releases/download/v3.2.0/SHA256SUMS) in the same directory. Check the archive before extracting it.
 
 ```bash
-grep '  Silicon-Craft-EDA-Installer-3.1.0.tar.gz$' SHA256SUMS | sha256sum --check - &&
-  tar -xzf Silicon-Craft-EDA-Installer-3.1.0.tar.gz &&
-  cd Silicon-Craft-EDA-Installer-3.1.0
+grep '  Silicon-Craft-EDA-Installer-3.2.0.tar.gz$' SHA256SUMS | sha256sum --check - &&
+  tar -xzf Silicon-Craft-EDA-Installer-3.2.0.tar.gz &&
+  cd Silicon-Craft-EDA-Installer-3.2.0
 ```
 
 **Or clone the release with Git.**
 
 ```bash
-git clone --depth 1 --branch v3.1.0 https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer.git
+git clone --depth 1 --branch v3.2.0 https://github.com/siliconcraftvlsi/Silicon-Craft-EDA-Installer.git
 cd Silicon-Craft-EDA-Installer
 ```
 
 ### Start with digital design
 
-Preview the packages, then install the [digital profile](#choose-a-profile). Each install automatically verifies the requested components. If you already have Icarus Verilog, you can skip installation and [try the counter](examples/counter/README.md).
+Preview the packages, then install the [digital profile](#choose-a-profile). Each install automatically verifies the requested components. If you already have Icarus Verilog, you can skip installation and [try the counter](labs/01-counter/README.md).
 
 ```bash
 bash sc-eda.sh --digital --dry-run
 bash sc-eda.sh --digital
 source "$HOME/.local/share/silicon-craft-eda/activate"
 ```
+
+After each new tool installation, look for a message such as `The tool Yosys installed successfully`. An existing matching component reports reuse. Wait for the final verification result before starting a lab.
 
 ### Install the full suite
 
@@ -77,7 +81,7 @@ Combine flags in one command. Repeat the same flags when verifying a partial ins
 | `--riscv` | Bare-metal GCC and binutils for RISC-V |
 | `--sky130` | SKY130A/B common technology files, primitive models, I/O and high-density cells |
 | `--asap7` | ASAP7 r1p7 models, design rule manual and ORFS 7.5-track digital views |
-| `--openlane` | OpenLane 2.3.10 container, rootless Podman prerequisites and SKY130 |
+| `--openlane` | OpenLane 2.3.10, Podman, SKY130, Make, Python 3, Icarus and KLayout |
 
 The PDK-only choices install data. Choose `--physical` to run both digital flows. The SKY130 bundle intentionally selects the HD library, I/O and primitives from [Ciel's Open_PDKs build](https://github.com/fossi-foundation/ciel-releases/releases/tag/sky130-0fe599b2afb6708d281543108caf8310912f54af).
 
@@ -121,62 +125,31 @@ Use `--prefix "$HOME/eda-sc"` for another installation. Repeat that prefix whene
 
 ## First lab
 
-Choose an exercise based on the tools you have installed. All four are free to complete independently.
+[Choose a lab](labs/README.md) · [Setup manual](manuals/00-workstation.pdf) · [Worked results](VALIDATION.md#lab-results)
 
-| Goal | What you need | What to check |
-| --- | --- | --- |
-| [Simulate an 8-bit counter](examples/counter/README.md) | Icarus Verilog or `--digital` | Distinguish rollover from a synchronous reset and catch an intentional bug |
-| [Simulate a SKY130 inverter](#sky130-inverter) | `--analog` | Measure the input voltage where input and output are equal |
-| [Compare two digital layouts](#sky130hd-and-asap7-layouts) | `--physical` | Open both layouts and identify the top cell in KLayout |
-| [Build the SKY130 counter layout](#sky130-counter-layout) | `--openlane` | Locate the final GDS and review the DRC and LVS results |
+All four exercises are free and independent. Install your chosen profile and source the activation file. Run the commands from the repository root, using a path without spaces. Lab 01 includes a direct Icarus-only option.
+
+| Goal | What you need | What to check | User manual |
+| --- | --- | --- | --- |
+| [01 · Simulate an 8-bit counter](labs/01-counter/README.md) | Icarus Verilog or `--digital` | Distinguish rollover from a synchronous reset and catch an intentional bug. | [PDF](manuals/01-counter.pdf) |
+| [02 · Simulate a SKY130 inverter](labs/02-inverter/README.md) | `--analog` | Measure the input voltage where input and output are equal. | [PDF](manuals/02-inverter.pdf) |
+| [03 · Compare two digital layouts](labs/03-asap7/README.md) | `--physical` | Open both GCD layouts and identify the top cell in KLayout. | [PDF](manuals/03-asap7.pdf) |
+| [04 · Build the SKY130 counter layout](labs/04-sky130/README.md) | `--openlane` | Locate the final GDS and review the DRC and LVS results. | [PDF](manuals/04-sky130.pdf) |
+
+```bash
+make -C labs rtl       # Lab 01 with --digital
+make -C labs inverter  # Lab 02
+make -C labs gcd       # Lab 03
+make -C labs sky130    # Lab 04
+```
 
 ### SKY130HD and ASAP7 layouts
 
-Activate the environment, create a fresh project directory, and run the two reference designs. The commands use the same GCD RTL and each platform's own constraints.
-
-```bash
-source "$HOME/.local/share/silicon-craft-eda/activate"
-mkdir -p "$HOME/sc-labs/gcd"
-cd "$HOME/sc-labs/gcd"
-sc-gcd sky130hd
-sc-gcd asap7
-klayout results/sky130hd/gcd/base/6_final.gds results/asap7/gcd/base/6_final.gds
-```
-
-Both layouts should have a top cell named `gcd`. Their libraries and constraints differ, so layout area alone cannot tell you which process performs better. See the [reference results](VALIDATION.md#gds-tests).
-
-The launcher uses two threads by default. Set `SC_JOBS=4 sc-gcd sky130hd` to override it. Results, reports, intermediate files and logs stay in the current directory. Use a space-free path. ORFS may reuse previous results, so start in a new directory for an independent experiment. The selected ORFS revision contains experimental optimizations. Review routing, timing and verification reports separately.
+The [physical design guide](labs/03-asap7/README.md) compares the bundled ORFS GCD designs and extends the counter exercise to predictive ASAP7. Use `make -C labs asap7` for the counter and `make -C labs asap7-drc` to inspect the seven KLayout markers. The GCD reference commands `sc-gcd sky130hd` and `sc-gcd asap7` remain available. Work in a fresh project directory for an independent run.
 
 ### SKY130 inverter
 
-After installing `--analog` and sourcing `activate`, use Ngspice to see how a CMOS inverter switches. Predict the output at 0 V and 1.8 V input. Then sweep the input in 10 mV steps and find where the output equals the input.
-
-```bash
-lab=$(mktemp -d)
-cat > "$lab/inverter.sp" <<SPICE
-Silicon Craft VLSI - SKY130 inverter DC transfer
-.lib "$SKY130A/libs.tech/ngspice/sky130.lib.spice" tt
-Vdd vdd 0 1.8
-Vin in 0 0
-Xp out in vdd vdd sky130_fd_pr__pfet_01v8 W=2 L=0.15
-Xn out in 0 0 sky130_fd_pr__nfet_01v8 W=1 L=0.15
-.control
-dc Vin 0 1.8 0.01
-set wr_singlescale
-set wr_vecnames
-wrdata transfer.dat v(out)
-meas dc high find v(out) at=0
-meas dc low find v(out) at=1.8
-meas dc crossing when v(out)=v(in) cross=1
-quit
-.endc
-.end
-SPICE
-(cd "$lab" && ngspice -n -b inverter.sp)
-head "$lab/transfer.dat"
-```
-
-The [reference run](VALIDATION.md#release-checks) produced 181 samples. The output fell from about 1.8 V to nearly 0 V. Input and output were equal near 0.87 V. Try doubling the PMOS width from 2 to 4 µm. Which way does the crossing move? Compare both runs at the same supply voltage and model corner.
+The [inverter lab](labs/02-inverter/README.md) includes a SPICE template and sweep program. The [reference measurements](VALIDATION.md#lab-results) show the crossing shift when the PMOS width doubles.
 
 ### SKY130 analog tools
 
@@ -192,18 +165,11 @@ The original `magic` and `xschem` commands remain available without menus. The S
 
 ### SKY130 counter layout
 
-For OpenLane, place the configuration and all its design inputs in a dedicated project directory and use paths relative to the configuration. Run `sc-openlane path/to/project/config.json`. The container receives the project directory read-write and the SKY130 tree read-only. Runtime networking is disabled. If `podman info` fails, ask the system administrator to check user namespaces and subordinate UID/GID assignments. You can still run the native profiles.
+The [SKY130 guide](labs/04-sky130/README.md) uses the [shared RTL](examples/counter/counter.v), [timing constraints](examples/counter/counter.sdc) and [OpenLane configuration](examples/counter/config.json). Find the last successful layout at `labs/build/sky130-final/gds/counter.gds` and the checks in `labs/build/sky130-final/metrics.json`.
 
-The repository includes a small SKY130 counter. Run these commands from the repository root after installing `--openlane` or `--all`.
+For your own design, keep configuration and inputs in a dedicated project folder and run `sc-openlane path/to/project/config.json`. The container mounts the project read-write and SKY130 read-only with runtime networking disabled. Check user namespaces and subordinate UID/GID assignments if `podman info` fails.
 
-```bash
-source "$HOME/.local/share/silicon-craft-eda/activate"
-mkdir -p "$HOME/sc-labs"
-cp -r examples/counter "$HOME/sc-labs/"
-sc-openlane "$HOME/sc-labs/counter/config.json"
-```
-
-Look in the latest run under `~/sc-labs/counter/runs/`. If you have KLayout, open `final/gds/counter.gds` to inspect the layout. Check the design rule check (DRC) and layout versus schematic (LVS) counts in `final/metrics.json` against the [validation report](VALIDATION.md#gds-tests).
+The [pin map](labs/04-sky130/pin-map.csv) describes a core without bond pads. A shuttle or package has yet to be selected. Neither layout is ready for fabrication.
 
 ## Recovery and verification
 

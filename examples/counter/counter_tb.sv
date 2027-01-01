@@ -1,12 +1,12 @@
 // Silicon Craft VLSI | Simulation only. The hardware is in counter.v.
 `timescale 1ns/1ps
-module counter_tb;
+module counter_tb #(parameter integer HALF_NS = 5);
     reg clk = 0;
     reg rst = 1;
     wire [7:0] count;
 
     counter dut (.clk(clk), .rst(rst), .count(count));
-    always #5 clk = ~clk;
+    always #(HALF_NS) clk = ~clk;
 
     task automatic check_count(input [7:0] expected);
         if (count !== expected)

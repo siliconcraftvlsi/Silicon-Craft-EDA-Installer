@@ -53,6 +53,50 @@ class InstallerTests(unittest.TestCase):
             with self.subTest(args=args):
                 self.assertIn("ERROR:", self.command("--dry-run", *args.split(), ok=False))
 
+    def test_tool_messages(self):
+        # Exercise the real staging and publication functions without downloads.
+        fixture = r'''
+source "$1"
+root=$2
+work="$root/work"
+mkdir -p "$root/releases" "$work"
+fixture_builder() {
+    mkdir -p "$1/bin"
+    for exe in "${suite_bins[@]}"; do
+        if [[ $3 == broken && $exe == z3 ]]; then continue; fi
+        ln -s /bin/true "$1/bin/$exe"
+    done
+}
+build_fixture() { fixture_builder "$1" "$2" "$mode"; }
+mode=$3
+component oss "$4" build_fixture bin/yosys
+'''
+        def probe(mode, revision, ok):
+            result = subprocess.run(
+                ["bash", "-c", fixture, "fixture", str(INSTALLER), str(self.prefix), mode, revision],
+                env=self.env, cwd=self.home, text=True, capture_output=True, timeout=10)
+            self.assertEqual(result.returncode == 0, ok, result.stderr)
+            return result.stdout
+
+        output = probe("fresh", "1", True)
+        for name in ("Icarus Verilog", "vvp", "Verilator", "GTKWave", "Yosys", "ABC", "SymbiYosys", "Z3"):
+            self.assertEqual(output.count(f"The tool {name} installed successfully\n"), 1)
+        self.assertNotIn("installed successfully", probe("reuse", "1", True))
+        self.assertNotIn("installed successfully", probe("broken", "2", False))
+        self.assertEqual((self.prefix / "oss" / ".revision").read_text().strip(), "1")
+
+    def test_lab_inputs(self):
+        import json
+        for folder in ("01-counter", "02-inverter", "03-asap7", "04-sky130"):
+            self.assertTrue((ROOT / "labs" / folder / "README.md").is_file())
+        example = ROOT / "examples" / "counter"
+        config = json.loads((example / "config.json").read_text())
+        self.assertEqual(config["CLOCK_PERIOD"], 20)
+        for key in ("PNR_SDC_FILE", "SIGNOFF_SDC_FILE"):
+            self.assertTrue((example / config[key].removeprefix("dir::")).is_file())
+        self.assertIn("-period 20000", (ROOT / "labs/03-asap7/counter.sdc").read_text())
+        self.assertIn("@WIDTH@", (ROOT / "labs/02-inverter/inverter.sp").read_text())
+
     def test_profile_plans(self):
         requirements = {
             "native": "digital analog physical timing riscv",
@@ -63,7 +107,7 @@ class InstallerTests(unittest.TestCase):
             "timing": "cmake swig flex bison libeigen3-dev",
             "riscv": "gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf",
             "sky130": "zstd", "asap7": "orfs git",
-            "openlane": "sky130 podman uidmap slirp4netns",
+            "openlane": "sky130 podman uidmap slirp4netns make python3 iverilog klayout",
         }
         for group, expected in requirements.items():
             with self.subTest(group=group):

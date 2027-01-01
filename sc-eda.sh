@@ -5,7 +5,7 @@
 set -Eeuo pipefail
 umask 022
 
-version=3.1.0
+version=3.2.0
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 note() { printf '\n==> %s\n' "$*"; }
 usage() {
@@ -22,7 +22,7 @@ Usage: bash sc-eda.sh [groups...] [options]
   --riscv      Bare-metal RISC-V compiler and binutils
   --sky130     SKY130A/B Open_PDKs, primitives, I/O and HD standard cells
   --asap7      Predictive ASAP7 r1p7 PDK and ORFS 7.5-track digital platform
-  --openlane   OpenLane 2, rootless Podman and SKY130 (requires user namespaces)
+  --openlane   OpenLane 2, Podman, SKY130, Icarus, KLayout and lab prerequisites
 Options:
   --dry-run    Print plan and dependencies only. No writes, sudo or downloads.
   --check-deps Check Ubuntu package status only. No writes, sudo or downloads.
@@ -130,7 +130,7 @@ resolve_packages() {
                    libboost-dev libfmt-dev libfl-dev)
     fi
     if has riscv; then packages+=(gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf); fi
-    if has openlane; then packages+=(podman uidmap slirp4netns fuse-overlayfs passt); fi
+    if has openlane; then packages+=(podman uidmap slirp4netns fuse-overlayfs passt make python3 iverilog klayout); fi
     mapfile -t packages < <(printf '%s\n' "${packages[@]}" | LC_ALL=C sort -u)
 }
 
@@ -155,8 +155,31 @@ check_host() {
     [[ $ID == ubuntu && $VERSION_ID == 24.04 ]] || die 'Supported host: Ubuntu 24.04 (including WSL2 and VMs).'
 }
 
+installed() {
+    local label
+    for label in "$@"; do
+        printf 'The tool %s installed successfully\n' "$label"
+    done
+}
+
+package_present() {
+    [[ $(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null) == installed ]]
+}
+
 install_deps() {
+    local pkg
+    local -a new_tools=()
+    # Only report user-facing programs that APT actually had to install.
+    local -A names=([ngspice]=Ngspice [irsim]=IRSIM [klayout]=KLayout [podman]=Podman
+        [graphviz]=Graphviz [xdot]=xdot [iverilog]='Icarus Verilog (Ubuntu)' [gcc-riscv64-unknown-elf]='RISC-V GCC'
+        [binutils-riscv64-unknown-elf]='RISC-V binutils')
     if (( !no_apt )); then
+        for pkg in "${packages[@]}"; do
+            if [[ $pkg == iverilog ]] && has digital && (( !deps_only )); then continue; fi
+            if [[ -v names[$pkg] ]] && ! package_present "$pkg"; then
+                new_tools+=("${names[$pkg]}")
+            fi
+        done
         command -v sudo >/dev/null || die 'Ask an administrator to install sudo or provision the --dry-run package list.'
         sudo apt-get -o Acquire::Retries=3 -o APT::Update::Error-Mode=any update
         apt-get -s --no-remove install "${packages[@]}" >/dev/null ||
@@ -164,13 +187,14 @@ install_deps() {
         sudo apt-get -o Acquire::Retries=3 -y --no-remove install "${packages[@]}"
     fi
     check_packages
+    installed "${new_tools[@]}"
 }
 
 check_packages() {
     local pkg
     local -a missing=()
     for pkg in "${packages[@]}"; do
-        [[ $(dpkg-query -W -f='${db:Status-Status}' "$pkg" 2>/dev/null) == installed ]] || missing+=("$pkg")
+        package_present "$pkg" || missing+=("$pkg")
     done
     if (( ${#missing[@]} )); then
         die "Missing Ubuntu packages (${#missing[@]}): ${missing[*]}. Run --deps-only with the same groups."
@@ -222,6 +246,30 @@ unpack() {
     tar --no-same-owner --strip-components="$strip" -xf "$archive" -C "$target"
 }
 
+# Check each tool in the suite before publishing a single success message.
+suite_bins=(iverilog vvp verilator gtkwave yosys yosys-abc sby z3)
+check_suite() {
+    local exe
+    for exe in "${suite_bins[@]}"; do check_bin "$1/bin/$exe"; done
+}
+
+report_component() {
+    case $1 in
+        oss) installed 'Icarus Verilog' vvp Verilator GTKWave Yosys ABC SymbiYosys Z3 ;;
+        pdks) installed 'SKY130A PDK' 'SKY130B PDK' ;;
+        asap7) installed 'ASAP7 PDK' ;;
+        magic) installed Magic ;;
+        netgen) installed 'Netgen LVS' ;;
+        xschem) installed Xschem ;;
+        cudd) installed CUDD ;;
+        sta) installed OpenSTA ;;
+        timer) installed OpenTimer ;;
+        orfs) installed 'OpenROAD Flow Scripts' ;;
+        openroad) installed OpenROAD ;;
+        python) installed 'ORFS Python environment' ;;
+    esac
+}
+
 # Use a unique output path per completed build. This also keeps embedded Tcl
 # and Python paths valid. Only publish the new symlink after all steps succeed.
 component() {
@@ -233,11 +281,13 @@ component() {
     note "Installing $name ($revision)"
     dest=$(mktemp -d "$root/releases/$name.XXXXXXXX")
     "$builder" "$dest" "$name"
-    check_file "$dest/$probe"
+    if [[ $probe == bin/* ]]; then check_bin "$dest/$probe"; else check_file "$dest/$probe"; fi
+    if [[ $name == oss ]]; then check_suite "$dest"; fi
     printf '%s\n' "$revision" > "$dest/.revision"
     tmp_link="$work/link-$name"
     ln -s "$dest" "$tmp_link"
     mv -Tf "$tmp_link" "$root/$name"
+    report_component "$name"
 }
 
 build_binary() { unpack "$2.tgz" "$1"; }
@@ -402,9 +452,15 @@ LAUNCH
 install_openlane() {
     note 'Installing OpenLane 2.3.10 with rootless Podman'
     podman info >/dev/null || die 'Rootless Podman cannot start. Check user namespaces and /etc/subuid and /etc/subgid. The native suite can run independently.'
-    podman image exists "$ol_image" || podman pull "$ol_image"
+    local fresh=1
+    if podman image exists "$ol_image"; then
+        if [[ -f $root/openlane-image && $(<"$root/openlane-image") == "$ol_image" ]]; then fresh=0; fi
+    else
+        podman pull "$ol_image"
+    fi
     echo "$ol_image" > "$work/openlane-image"
     mv -fT "$work/openlane-image" "$root/openlane-image"
+    if (( fresh )); then installed 'OpenLane 2'; else echo 'Reusing OpenLane 2'; fi
 }
 
 verify_sky130() {
@@ -439,9 +495,8 @@ verify_asap7() {
 }
 
 verify_digital() {
-    local tool
     note 'RTL simulation, lint and synthesis'
-    for tool in iverilog vvp verilator gtkwave yosys yosys-abc sby z3; do check_bin "$root/oss/bin/$tool"; done
+    check_suite "$root/oss"
     "$root/oss/bin/yosys" -V
     "$root/oss/bin/verilator" --version
     "$root/oss/bin/sby" --version
@@ -679,4 +734,4 @@ main() {
     if has physical; then echo 'In your project directory, run sc-gcd sky130hd or sc-gcd asap7.'; fi
 }
 
-main "$@"
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then main "$@"; fi

@@ -1,0 +1,13 @@
+core_port,direction,layer,center_x_um,center_y_um,role
+clk,input,met3,2.000,34.340,50 MHz rising edge
+rst,input,met3,2.000,27.540,active high synchronous reset
+count[0],output,met2,16.330,2.000,least significant bit
+count[1],output,met2,19.550,2.000,bit 1
+count[2],output,met3,45.460,17.340,bit 2
+count[3],output,met3,45.460,20.740,bit 3
+count[4],output,met3,45.460,34.340,bit 4
+count[5],output,met3,45.460,37.740,bit 5
+count[6],output,met2,25.990,56.180,bit 6
+count[7],output,met3,2.000,30.940,most significant bit
+VPWR,inout,met4,21.840,28.560,nominal 1.8 V core
+VGND,inout,met4,25.140,28.560,core ground

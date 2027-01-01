@@ -13,3 +13,4 @@ examples/**/runs/
 *.gds
 *.odb
 __pycache__/
+/labs/build/

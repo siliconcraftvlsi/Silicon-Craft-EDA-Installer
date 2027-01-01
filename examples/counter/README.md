@@ -1,6 +1,8 @@
 # When does an 8-bit counter return to zero?
 
-[Silicon Craft VLSI](../../README.md) · Free digital design lab
+[Silicon Craft VLSI](../../README.md) · [20 ns lab and specification](../../labs/01-counter/README.md) · [SKY130 integration](../../labs/04-sky130/README.md)
+
+This short exercise uses the default 10 ns clock. The full lab uses a 20 ns period.
 
 An unsigned 8-bit register can represent 256 values, from 0 through 255. In this lab you’ll use a waveform to tell whether the counter returned to zero because it rolled over or because the clock sampled a reset.
 

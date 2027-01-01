@@ -6,7 +6,7 @@
 
 Individuals, colleges and companies can use the complete installer, examples, verification checks and documentation for education, independent R&D and commercial work under the [MIT License](LICENSE). Silicon Craft requires no registration, subscription or per-seat fee. Each downloaded tool and PDK retains its own license.
 
-Start with the [free counter lesson](examples/counter/README.md) or [measure a SKY130 inverter](README.md#sky130-inverter). The counter lesson includes a working design, a testbench, expected results and a deliberate fault to diagnose. You can teach it in a classroom or work through it on your own.
+Start with the [free counter lesson](labs/01-counter/README.md) or [measure a SKY130 inverter](README.md#sky130-inverter). The counter lesson includes a working design, a testbench, expected results and a deliberate fault to diagnose. You can teach it in a classroom or work through it on your own.
 
 A college can [set up a lab](README.md#lab-setup-and-dependencies) on 40 machines using its own staff and run [both reference designs](README.md#sky130hd-and-asap7-layouts) without buying a service. The college can also hire Silicon Craft to handle deployment or train instructors.
 

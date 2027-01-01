@@ -2,7 +2,44 @@
 
 **Dr. K. Swaminathan** · Silicic Innova Technologies Pvt Ltd, Chennai
 
-## Release checks
+## Lab results
+
+The 3.2.0 labs use the same synchronous 8-bit counter RTL at a 20 ns target on SKY130A and ASAP7. The independent GCD reference designs use their own constraints. Commands below assume an activated installation. The generated file paths are relative to the checkout.
+
+| Lab | Evidence from the run |
+| --- | --- |
+| [01](labs/01-counter/README.md) | At 50 MHz the count wrapped at 5130 ns. Reset rose at 5160 ns and cleared the count at 5170 ns. The deliberate asynchronous fault was caught at 5162 ns. Verilator lint and Yosys synthesis passed. |
+| [02](labs/02-inverter/README.md) | Ngspice 42, typical SKY130A models, 1.8 V, 27 °C. Two sweeps of 181 samples each produced crossings of 0.869827 V and 0.905816 V, a 35.99 mV increase. |
+| [03](labs/03-asap7/README.md) | KLayout read both GCD streams and verified one nonempty top named `gcd` in each. SKY130HD measured 80.040 × 81.600 µm with 73 cell definitions. ASAP7 measured 8.694 × 8.640 µm with 52. |
+| [04](labs/04-sky130/README.md) | OpenLane 2.3.10 completed the Classic flow with explicit SDC files. Magic DRC, KLayout DRC, routing errors, antenna violations and LVS errors were all zero. Both setup and hold TNS were zero. |
+
+### Two counter layouts
+
+| Check | SKY130A HD | ASAP7 RVT |
+| --- | ---: | ---: |
+| Top read back with KLayout | counter | counter |
+| GDS dimensions (µm) | 47.460 × 58.180 | 10.800 × 10.800 |
+| GDS bytes | 184,330 | 252,728 |
+| Final router DRC errors | 0 | 0 |
+| Independent KLayout markers | 0 | **7 open** |
+| LVS errors | 0 | No LVS result |
+| Worst setup slack | +16.379 ns | +17,796 ps |
+| Worst hold slack | +0.274 ns | +39.81 ps |
+| Routed functional simulation | Passed | Passed |
+
+SKY130 timing covers nine combinations of three process corners and three extraction corners. ASAP7 timing here is single-corner, using fast cells at 0.77 V and 25 °C. Loads and timing budgets differ. These data do not establish relative process performance. Both simulations used functional library models without SDF back-annotation. Icarus reported unsupported edge-sensitive `ifnone` paths in the ASAP7 models.
+
+The ASAP7 KLayout report contains two LIG.S.4-5 and two V1.S.4 entries in flip-flop contexts, one V2.M3.AUX.2 and two V4.M5.AUX.2 entries in via contexts. Keep the report and investigate each item. No exclusions or waivers were added. SKY130 warnings included interim routing, an unsupported LEF58 enclosure syntax, no long-wire limit and no voltage-source coordinates. No package-level IR result is claimed.
+
+Both outputs are teaching blocks. No pad ring, provider precheck or fabrication approval is included. Review the [SKY130 integration checklist](labs/04-sky130/README.md#review-before-tapeout) when a target becomes available.
+
+### Reproduce the labs
+
+Run `./tests/test_eda.py` for nine offline tests. Optional tests can skip when their tools or host are unavailable. Run `make -C labs all`, `make -C labs gcd` and `make -C labs asap7-drc` with `--all` active. The reference runs used separate host and isolated Ubuntu environments for these targets. The installed tool profiles were checked independently. A combined full-suite install on a single new machine was not repeated.
+
+New installations report each installed tool by name. The tests check that failed and reused components do not print success. A real fresh SKY130 install printed both variant names, and the repeat run reported reuse.
+
+## Version 3.1.0 checks
 
 The following checks cover the single [sc-eda.sh](sc-eda.sh) installer, version `3.1.0`. The full physical-design results below were measured with v3.0.0.
 
